@@ -20,6 +20,7 @@ Every website we have actually extracted tax information from. Nothing planned o
   - `backend/rules_db.py`: `load_rules_from_db()` reads it back.
   - `backend/calculator.py`: `bracket_tax()`, `calculate_tax()`.
   - `backend/core_tax.py`: all functions (tax, breakdown, rates, what-ifs, province comparison).
+  - Watched by the agents (`data/sources.yaml`, id `cra_brackets_current_year`): `backend/Agents/ingestion_agent.py`, `backend/Agents/verification_agent.py`.
   - `backend/capital_gains.py`, `backend/payroll.py` (`self_employment_tax`), `backend/scenarios.py`, `backend/tax_years.py`: call `calculate_tax()`.
   - `backend/tools.py`: most tools, for example `calculate_income_tax`.
 
@@ -28,7 +29,7 @@ Every website we have actually extracted tax information from. Nothing planned o
 - **URL:** https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/
 - **Purpose:** Quebec's own provincial brackets and rates, because Quebec runs a separate tax system.
 - **Stored in:** `data/tax_rules_2026.json` (QC), then the database tables `jurisdictions` and `brackets`.
-- **Code usage:** same as source 1 whenever the province is `QC`.
+- **Code usage:** same as source 1 whenever the province is `QC`. Watched by the agents as `revenu_quebec_brackets`.
 
 ## 3. CRA: MP, DB, RRSP, DPSP, ALDA, TFSA limits, YMPE and the YAMPE
 
@@ -39,6 +40,7 @@ Every website we have actually extracted tax information from. Nothing planned o
   - `backend/savings_accounts.py`: `rrsp_deduction_limit()`, `tfsa_contribution_room()`.
   - `backend/reference.py`: `verified_parameters()`, `verify_source()`.
   - `backend/tools.py`: `get_verified_tax_parameters`, `calculate_rrsp_deduction_limit`, `calculate_tfsa_contribution_room`.
+  - Watched by the agents as `cra_registered_plan_limits` (RRSP 2026 and 2027 dollar limits, TFSA 2026 limit).
 
 ## 4. CRA: How contributions affect your RRSP deduction limit
 
@@ -59,6 +61,7 @@ Every website we have actually extracted tax information from. Nothing planned o
   - `backend/payroll.py`: `employee_payroll_deductions()`, `self_employment_tax()`.
   - `backend/reference.py`: `verified_parameters()`, `verify_source()`.
   - `backend/tools.py`: `calculate_employee_payroll_deductions`, `calculate_self_employment_tax_and_cpp`, `get_verified_tax_parameters`.
+  - Watched by the agents as `cra_cpp_rates` (YMPE, basic exemption, rate, employee and self-employed maximums).
 
 ## 6. ESDC: Maximum benefit amounts and related figures, CPP 2026
 
@@ -76,6 +79,7 @@ Every website we have actually extracted tax information from. Nothing planned o
   - `backend/payroll.py`: `employee_payroll_deductions()`.
   - `backend/reference.py`: `verified_parameters()`, `verify_source()`.
   - `backend/tools.py`: `calculate_employee_payroll_deductions`, `get_verified_tax_parameters`.
+  - Watched by the agents as `cra_ei_rates` (maximum insurable earnings, rates and maximum premiums inside and outside Quebec).
 
 ## 8. CRA: Update on the administration of the proposed capital gains changes
 

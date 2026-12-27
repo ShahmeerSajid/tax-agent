@@ -18,6 +18,11 @@ different prompt, which must give exactly the same brackets. Soft checks catch
 unusual changes: a limit moving more than 15%, a rate moving more than 3
 points, or a different number of brackets. The functions do no downloading or
 Gemini calls themselves (those are passed in), so they can be fully tested.
+The second half of the file holds the same kind of checks for single values
+("parameters" such as the CPP maximum): the value must be on the page, on the
+same line as its row label (usually the tax year), match a second read, and
+an amount moving more than 15% or a rate moving more than half a point is
+flagged.
 """
 
 import hashlib
@@ -245,6 +250,148 @@ def verify_proposal(proposal, page_text, sources, rules, second_read):
         check_plausible(proposal),
     ]
     if stored is None or not same_brackets(stored, proposal["old"]):
+        status = "stale"
+    elif any(not c.passed and c.severity == HARD for c in checks):
+        status = "rejected"
+    elif any(not c.passed for c in checks):
+        status = "flagged"
+    else:
+        status = "verified"
+    return {
+        "status": status,
+        "checks": [asdict(c) for c in checks],
+        "page_sha256": hashlib.sha256(page_text.encode("utf-8")).hexdigest(),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Checks for single-value proposals ("parameters", such as cpp.ympe).
+# ---------------------------------------------------------------------------
+
+MAX_RATE_CHANGE_POINTS_PARAMETER = 0.5
+
+
+# Returns True if a line contains the given text as a whole word or number
+# (so "2026" matches "2026 | $74,600" but not "$2,026" or "20265").
+def line_has_text(line, text):
+    return re.search(r"(?<![\w,.])" + re.escape(text) + r"(?![\w])", line) is not None
+
+
+# Checks that the proposal's source is in sources.yaml with the same address,
+# year, target and data file, and that it lists this key with the same kind.
+def check_parameter_source(proposal, sources):
+    source = next((s for s in sources if s["id"] == proposal["source_id"]), None)
+    if source is None:
+        return Check("source_in_allowlist", False, f"source {proposal['source_id']} is not in sources.yaml")
+    field = next((f for f in source.get("fields", []) if f["key"] == proposal["key"]), None)
+    problems = []
+    if source["url"] != proposal["source_url"]:
+        problems.append("address differs from sources.yaml")
+    if source["tax_year"] != proposal["tax_year"]:
+        problems.append("tax year differs from sources.yaml")
+    if source.get("target") != "parameters" or source.get("file") != proposal["file"]:
+        problems.append("target or data file differs from sources.yaml")
+    if field is None:
+        problems.append(f"{proposal['key']} is not a field of this source")
+    elif field["kind"] != proposal["kind"]:
+        problems.append("kind differs from sources.yaml")
+    if problems:
+        return Check("source_in_allowlist", False, "; ".join(problems))
+    return Check("source_in_allowlist", True, "source, address, year, file and field match sources.yaml")
+
+
+# Checks the value itself: it changes something, it is positive, and a rate is
+# below 100%.
+def check_parameter_integrity(proposal):
+    new, old = proposal["new"], proposal["old"]
+    if abs(float(new) - float(old)) < 1e-9:
+        return Check("proposal_integrity", False, "new value is the same as the old value")
+    if new <= 0:
+        return Check("proposal_integrity", False, "new value is not positive")
+    if proposal["kind"] == "percent" and new >= 1:
+        return Check("proposal_integrity", False, "a rate of 100% or more is not possible")
+    return Check("proposal_integrity", True, "new value is valid and differs from old")
+
+
+# Returns the value as it should be written on the page (5.95 for a rate
+# stored as 0.0595, 74600 for an amount).
+def written_value(proposal):
+    stored = proposal["new"]
+    return round(stored * 100, 4) if proposal["kind"] == "percent" else round(float(stored), 4)
+
+
+# Checks that the value appears somewhere on the page (with or without a %).
+def check_value_on_page(proposal, lines):
+    written = written_value(proposal)
+    for line in lines:
+        amounts, percents = numbers_on_line(line)
+        if written in amounts or written in percents:
+            return Check("numbers_on_page", True, f"{written:g} appears on the page")
+    return Check("numbers_on_page", False, f"{written:g} not found on the page")
+
+
+# Checks that the value sits on a line together with the required text (by
+# default the tax year, i.e. the right row of a one-row-per-year table).
+def check_value_same_line(proposal, lines, same_text):
+    written = written_value(proposal)
+    for line in lines:
+        amounts, percents = numbers_on_line(line)
+        if (written in amounts or written in percents) and line_has_text(line, same_text):
+            return Check("rows_in_section", True, f"{written:g} is on a line with '{same_text}'")
+    return Check("rows_in_section", False, f"{written:g} is not on any line with '{same_text}'")
+
+
+# Compares the proposal with the independent second read of the same field.
+# second_values is key -> number as written, or None if the read failed.
+def check_second_read_value(proposal, second_values):
+    if second_values is None:
+        return Check("second_read_matches", False, "the second read failed")
+    if proposal["key"] not in second_values:
+        return Check("second_read_matches", False, "the second read did not find this value")
+    seen = second_values[proposal["key"]]
+    if abs(seen - written_value(proposal)) > 1e-6:
+        return Check("second_read_matches", False, f"second read found {seen:g}, not {written_value(proposal):g}")
+    return Check("second_read_matches", True, "second independent read found the same value")
+
+
+# Soft check: flags an amount moving more than 15%, or a rate moving more than
+# half a percentage point, since yearly updates are usually smaller.
+def check_parameter_plausible(proposal):
+    old, new = float(proposal["old"]), float(proposal["new"])
+    if proposal["kind"] == "percent":
+        points = abs(new - old) * 100
+        if points > MAX_RATE_CHANGE_POINTS_PARAMETER:
+            return Check("plausible_change", False, f"rate moves {points:.2f} points", SOFT)
+    elif old and abs(new - old) / old > MAX_LIMIT_CHANGE:
+        return Check("plausible_change", False, f"amount moves {abs(new - old) / old:.0%}", SOFT)
+    return Check("plausible_change", True, "change size is within normal yearly limits", SOFT)
+
+
+# Runs every check on one parameter proposal and returns the outcome, in the
+# same shape as verify_proposal(). data_files maps a file name to its data;
+# second_values is the second read for this page (key -> number as written).
+def verify_parameter_proposal(proposal, page_text, sources, data_files, second_values):
+    from backend.ingestion.parameters import get_by_key, same_line_text
+
+    source = next((s for s in sources if s["id"] == proposal["source_id"]), None)
+    field = next((f for f in (source or {}).get("fields", []) if f["key"] == proposal["key"]), {})
+    same_text = same_line_text(field, source) if source else str(proposal["tax_year"])
+    lines = page_text.splitlines()
+    checks = [
+        check_parameter_source(proposal, sources),
+        check_parameter_integrity(proposal),
+        check_page_year(page_text, proposal["tax_year"]),
+        check_value_on_page(proposal, lines),
+        check_value_same_line(proposal, lines, same_text),
+        check_second_read_value(proposal, second_values),
+        check_parameter_plausible(proposal),
+    ]
+    try:
+        stored = get_by_key(data_files[proposal["file"]], proposal["key"])
+        is_stale = abs(float(stored) - float(proposal["old"])) > 1e-9
+    except (KeyError, TypeError):
+        is_stale = True
+    if is_stale:
         status = "stale"
     elif any(not c.passed and c.severity == HARD for c in checks):
         status = "rejected"

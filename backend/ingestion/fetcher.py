@@ -1,11 +1,4 @@
 """
-
-
-Fetcher.py is the part of Agent 1 that reads the official web pages. For each page in sources.yaml 
-it checks that the address is an allowed official site and that robots.txt allows it, 
-downloads the page while waiting 5 seconds between pages, and turns the HTML into plain 
-text for Gemini to read. It never changes our data.
-
 This file is the first piece of the ingestion agent (Agent 1): it reads the
 official pages listed in data/sources.yaml and turns each one into plain text.
 It only fetches pages that are in that allowlist and on an allowed official
@@ -46,8 +39,9 @@ load_dotenv()
 
 
 # Reads data/sources.yaml and returns (list of sources, settings). Raises an
-# error if two sources share an id, so every proposal can name its source, or
-# if a jurisdiction code is not text (YAML turns an unquoted ON into true).
+# error if two sources share an id, so every proposal can name its source, if
+# a jurisdiction code is not text (YAML turns an unquoted ON into true), or if
+# a parameters source is badly written.
 def load_sources(path=SOURCES_PATH):
     with open(path) as f:
         data = yaml.safe_load(f)
@@ -56,6 +50,7 @@ def load_sources(path=SOURCES_PATH):
     if len(ids) != len(set(ids)):
         raise ValueError("Every source in sources.yaml needs a unique id")
     for source in sources:
+        _check_parameter_source(source)
         codes = source.get("jurisdictions", [])
         if not all(isinstance(code, str) for code in codes):
             raise ValueError(
@@ -63,6 +58,23 @@ def load_sources(path=SOURCES_PATH):
                 "(YAML reads a bare ON as true)"
             )
     return sources, settings
+
+
+# For a "parameters" source, checks that the data file is known and that each
+# field has a key, a label, a kind of amount or percent, and that same_line
+# (if given) is text. Raises ValueError with the source id otherwise.
+def _check_parameter_source(source):
+    if source.get("target") != "parameters":
+        return
+    if source.get("file") not in ("tax_parameters", "tax_credits"):
+        raise ValueError(f"{source['id']}: file must be tax_parameters or tax_credits")
+    for field in source.get("fields", []):
+        if not {"key", "label", "kind"} <= set(field):
+            raise ValueError(f"{source['id']}: every field needs key, label and kind")
+        if field["kind"] not in ("amount", "percent"):
+            raise ValueError(f"{source['id']}: {field['key']} kind must be amount or percent")
+        if "same_line" in field and not isinstance(field["same_line"], str):
+            raise ValueError(f"{source['id']}: {field['key']} same_line must be in quotes")
 
 
 # Checks that a link uses https and belongs to one of the allowed official

@@ -12,8 +12,10 @@ apply_proposal() writes to the data, and only for a proposal you approved. It
 first checks that the stored value is still the "old" value the proposal was
 built from; if the data changed in the meantime, the proposal is marked
 "stale" and nothing is written. The same change is never saved twice while an
-earlier copy is still waiting for a decision. Right now only bracket changes
-(written to data/tax_rules_2026.json) are supported.
+earlier copy is still waiting for a decision. Two kinds are supported:
+bracket changes (written to data/tax_rules_2026.json) and single values
+("parameters", written to tax_parameters_2026.json or tax_credits_2026.json at
+their key, such as cpp.ympe).
 """
 
 import json
@@ -48,14 +50,23 @@ def _now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-# Returns True if an open proposal (new or verified) already describes the
-# same change: same target, jurisdiction, tax year and new value.
+# Returns what a proposal changes, as one text: the jurisdiction for brackets
+# (e.g. "ON") or the file and key for a single value (e.g.
+# "tax_parameters:cpp.ympe").
+def subject(proposal):
+    if proposal["target"] == "brackets":
+        return proposal["jurisdiction"]
+    return f"{proposal['file']}:{proposal['key']}"
+
+
+# Returns True if an open proposal (new, verified or flagged) already
+# describes the same change: same target, subject, tax year and new value.
 def _already_open(change, proposals):
     for p in proposals:
         if (
             p["status"] in OPEN_STATUSES
             and p["target"] == change["target"]
-            and p["jurisdiction"] == change["jurisdiction"]
+            and subject(p) == subject(change)
             and p["tax_year"] == change["tax_year"]
             and p["new"] == change["new"]
         ):
@@ -100,32 +111,78 @@ def set_status(proposal_id, status, note="", path=PROPOSALS_PATH, extra=None):
     raise ValueError(f"No proposal with id {proposal_id}")
 
 
-# Writes an approved bracket proposal into the rules file. It refuses a
-# proposal that is not open (rejected, stale, declined or already approved).
-# It then checks
-# that the stored brackets still equal the proposal's "old" value; if not, the
-# proposal is marked "stale" and nothing is written. On success the brackets
-# and source link are replaced and the proposal is marked "approved".
-def apply_proposal(proposal_id, path=PROPOSALS_PATH, rules_path=RULES_PATH):
-    proposal = next((p for p in load_proposals(path) if p["id"] == proposal_id), None)
-    if proposal is None:
-        raise ValueError(f"No proposal with id {proposal_id}")
-    if proposal["status"] not in OPEN_STATUSES:
-        raise ValueError(f"Proposal {proposal_id} is '{proposal['status']}' and cannot be applied")
-    if proposal["target"] != "brackets":
-        raise ValueError(f"Applying '{proposal['target']}' changes is not supported yet")
+# Writes JSON data back to a file in the project's standard format.
+def _write_json(path, data):
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+# Writes an approved bracket proposal into the rules file. Returns False (and
+# marks the proposal stale) if the stored brackets are no longer the "old"
+# value; otherwise replaces the brackets and source link.
+def _apply_brackets(proposal, rules_path):
     with open(rules_path) as f:
         rules = json.load(f)
     if rules["tax_year"] != proposal["tax_year"]:
         raise ValueError("The proposal is for a different tax year than the rules file")
     entry = rules["jurisdictions"][proposal["jurisdiction"]]
     if entry["brackets"] != proposal["old"]:
-        set_status(proposal_id, "stale", "Stored brackets changed since the proposal was made.", path)
         return False
     entry["brackets"] = proposal["new"]
     entry["source_url"] = proposal["source_url"]
-    with open(rules_path, "w") as f:
-        json.dump(rules, f, indent=2)
-        f.write("\n")
-    set_status(proposal_id, "approved", "Applied to the rules file.", path)
+    _write_json(rules_path, rules)
+    return True
+
+
+# Writes an approved single-value proposal into its data file. Returns False
+# if the stored value is no longer the "old" value; otherwise sets the value
+# and adds the source page to that section's source list if it is missing.
+def _apply_parameter(proposal, data_paths):
+    from backend.ingestion.parameters import get_by_key, same_value, set_by_key
+
+    path = data_paths[proposal["file"]]
+    with open(path) as f:
+        data = json.load(f)
+    if data["tax_year"] != proposal["tax_year"]:
+        raise ValueError("The proposal is for a different tax year than the data file")
+    if not same_value(get_by_key(data, proposal["key"]), proposal["old"]):
+        return False
+    set_by_key(data, proposal["key"], proposal["new"])
+    section = data.get(proposal["key"].split(".")[0], {})
+    if isinstance(section, dict) and isinstance(section.get("source_urls"), list):
+        if proposal["source_url"] not in section["source_urls"]:
+            section["source_urls"].append(proposal["source_url"])
+    _write_json(path, data)
+    return True
+
+
+# Returns where each data file lives, so a test can pass temporary copies.
+def default_data_paths():
+    from backend.common import PARAMETERS_PATH
+    from backend.credits import CREDITS_PATH
+
+    return {"tax_parameters": PARAMETERS_PATH, "tax_credits": CREDITS_PATH}
+
+
+# Applies an approved proposal (brackets or a single value). It refuses a
+# proposal that is not open (rejected, stale, declined or already approved).
+# If the stored value is no longer the proposal's "old" value, it marks the
+# proposal "stale" and writes nothing. On success it marks it "approved".
+def apply_proposal(proposal_id, path=PROPOSALS_PATH, rules_path=RULES_PATH, data_paths=None):
+    proposal = next((p for p in load_proposals(path) if p["id"] == proposal_id), None)
+    if proposal is None:
+        raise ValueError(f"No proposal with id {proposal_id}")
+    if proposal["status"] not in OPEN_STATUSES:
+        raise ValueError(f"Proposal {proposal_id} is '{proposal['status']}' and cannot be applied")
+    if proposal["target"] == "brackets":
+        applied = _apply_brackets(proposal, rules_path)
+    elif proposal["target"] == "parameter":
+        applied = _apply_parameter(proposal, data_paths or default_data_paths())
+    else:
+        raise ValueError(f"Applying '{proposal['target']}' changes is not supported")
+    if not applied:
+        set_status(proposal_id, "stale", "Stored value changed since the proposal was made.", path)
+        return False
+    set_status(proposal_id, "approved", "Applied to the data file.", path)
     return True

@@ -5,9 +5,18 @@
 #   url:          the exact public page (never a login page)
 #   tax_year:     the year our stored data is for; if the page shows another
 #                 year, the agent warns and proposes nothing
-#   target:       which data it updates (see backend/ingestion/sources.py)
+#   target:       "brackets" (a list of brackets per jurisdiction) or
+#                 "parameters" (single values such as the CPP maximum)
 #   jurisdictions: for brackets, which codes to read from the page. Always put
 #                 codes in quotes: YAML reads a bare ON as the value true.
+#   file:         for parameters, the data file: tax_parameters or tax_credits
+#   fields:       for parameters, each value to watch:
+#                   key: where it is stored, e.g. cpp.ympe
+#                   label: what Gemini should look for on the page
+#                   kind: amount (dollars) or percent (a rate such as 5.95)
+#                   same_line: optional text that must be on the same line as
+#                              the value (default: the tax year, because CRA
+#                              tables have one row per year)
 
 sources:
   - id: cra_brackets_current_year
@@ -21,6 +30,69 @@ sources:
     tax_year: 2026
     target: brackets
     jurisdictions: ["QC"]
+
+  - id: cra_cpp_rates
+    url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html
+    tax_year: 2026
+    target: parameters
+    file: tax_parameters
+    fields:
+      - key: cpp.ympe
+        label: "2026 maximum annual pensionable earnings"
+        kind: amount
+      - key: cpp.basic_exemption
+        label: "2026 basic exemption amount"
+        kind: amount
+      - key: cpp.employee_rate
+        label: "2026 employee and employer contribution rate (%)"
+        kind: percent
+      - key: cpp.employee_max
+        label: "2026 maximum annual employee and employer contribution"
+        kind: amount
+      - key: cpp.self_employed_max
+        label: "2026 maximum annual self-employed contribution"
+        kind: amount
+
+  - id: cra_ei_rates
+    url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html
+    tax_year: 2026
+    target: parameters
+    file: tax_parameters
+    fields:
+      - key: ei.max_insurable_earnings
+        label: "2026 maximum annual insurable earnings"
+        kind: amount
+      - key: ei.rate_outside_quebec
+        label: "2026 employee premium rate for provinces other than Quebec (per $100)"
+        kind: percent
+      - key: ei.max_premium_outside_quebec
+        label: "2026 maximum annual employee premium for provinces other than Quebec"
+        kind: amount
+      - key: ei.rate_quebec
+        label: "2026 employee premium rate for Quebec (per $100)"
+        kind: percent
+      - key: ei.max_premium_quebec
+        label: "2026 maximum annual employee premium for Quebec"
+        kind: amount
+
+  - id: cra_registered_plan_limits
+    url: https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html
+    tax_year: 2026
+    target: parameters
+    file: tax_parameters
+    fields:
+      - key: rrsp.dollar_limit_by_year.2026
+        label: "RRSP dollar limit in the row for the year 2026"
+        kind: amount
+        same_line: "2026"
+      - key: rrsp.dollar_limit_by_year.2027
+        label: "RRSP dollar limit in the row for the year 2027"
+        kind: amount
+        same_line: "2027"
+      - key: tfsa.annual_limit_by_year.2026
+        label: "TFSA dollar limit in the row for the year 2026"
+        kind: amount
+        same_line: "2026"
 
 settings:
   allowed_domains: [canada.ca, gc.ca, revenuquebec.ca]

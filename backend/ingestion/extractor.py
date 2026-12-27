@@ -13,7 +13,9 @@ model can still find "the federal brackets" in new wording where fixed parsing
 rules would break. Because a model can also misread, nothing here changes our
 data: the result is checked in code (brackets must go up in order, the last
 one must have no upper limit, rates must be between 0% and 100%) and anything
-odd is returned as a warning. Agent 2 uses second_read() for an independent
+odd is returned as a warning. Gemini is also asked to list, separately, any
+upcoming or mid-year change the page only mentions in a sentence; those are
+shown to you as notices and never become proposals. Agent 2 uses second_read() for an independent
 second copy of one jurisdiction, checks every number against the page text,
 and you approve each change.
 """
@@ -32,6 +34,11 @@ Rules:
 - rate_percent: the rate exactly as written, as a percent number (for example
   14 or 20.5). Do not convert it.
 - If a jurisdiction is not on the page, leave it out. Never guess a number.
+- announced_changes: if the page mentions any upcoming, proposed, future or
+  mid-year change to these rates or amounts (for example "will change on
+  July 1" or "proposed for 2027"), describe each one in one short sentence,
+  with its effective date if given. Use an empty list if there are none. Do
+  NOT use these to fill the other fields.
 Requested jurisdictions: {jurisdictions}
 Codes: federal, NL, PE, NS, NB, QC, ON, MB, SK, AB, BC, YT, NT, NU.
 
@@ -52,6 +59,10 @@ class ExtractedJurisdiction(BaseModel):
 class ExtractedPage(BaseModel):
     tax_year: int = Field(description="Tax year the rates on the page are for.")
     jurisdictions: list[ExtractedJurisdiction]
+    announced_changes: list[str] = Field(
+        default_factory=list,
+        description="Upcoming, proposed or mid-year changes mentioned on the page, one short sentence each.",
+    )
 
 
 class SingleJurisdictionRead(BaseModel):

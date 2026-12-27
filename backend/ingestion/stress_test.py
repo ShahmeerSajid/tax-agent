@@ -9,8 +9,11 @@ and runs Agent 2's checks on each one:
 - five broken proposals, which must all be rejected: a made-up rate, a
   made-up limit, a rate taken from another province's table, two rates
   swapped, and a missing bracket.
-Finally it prints a scoreboard with every case that did not behave as
-expected and the checks that failed.
+For pages with single values (CPP, EI, RRSP and TFSA figures) it does the
+same per value: a correct fix must pass, while a made-up value and another
+field's value from the same page must be rejected. Finally it prints a
+scoreboard with every case that did not behave as expected and the checks
+that failed.
 
 We need this because the unit tests use pages we wrote ourselves, while this
 uses the real CRA and Revenu Quebec pages and the real Gemini, so it shows
@@ -26,7 +29,8 @@ import copy
 from backend.common import get_rules
 from backend.ingestion.extractor import second_read
 from backend.ingestion.fetcher import fetch_all, load_sources
-from backend.ingestion.verifier import verify_proposal
+from backend.ingestion.parameters import as_written, get_by_key, load_data_files, second_read_parameters, set_by_key
+from backend.ingestion.verifier import verify_parameter_proposal, verify_proposal
 
 ACCEPTED = ("verified", "flagged")
 
@@ -80,10 +84,72 @@ def run_case(code, source, page_text, rules, old, new, second, sources):
     return verify_proposal(proposal, page_text, sources, rules_copy, second)
 
 
-# Runs every case for every jurisdiction and prints the scoreboard.
+# Builds the test cases for one single value: a correct fix (must pass), a
+# made-up value and another field's value from the same page (both must be
+# rejected). Each case is (name, old, new, expected).
+def build_parameter_cases(field, stored, other_values):
+    nudge = 0.0001 if field["kind"] == "percent" else 7
+    old_wrong = round(stored * 0.98, 6) if field["kind"] == "percent" else round(stored * 0.98)
+    cases = [
+        ("correct fix", old_wrong, stored, "accept"),
+        ("made-up value", stored, round(stored + nudge, 6), "reject"),
+    ]
+    others = [v for v in other_values if abs(v - stored) > 1e-9]
+    if others:
+        cases.append(("another field's value", stored, others[0], "reject"))
+    return cases
+
+
+# Runs Agent 2 on one single-value case, with a data copy that stores `old`.
+def run_parameter_case(source, field, page_text, data_files, old, new, second, sources):
+    files = copy.deepcopy(data_files)
+    set_by_key(files[source["file"]], field["key"], old)
+    proposal = {
+        "id": "stress", "status": "new", "source_id": source["id"], "source_url": source["url"],
+        "tax_year": source["tax_year"], "target": "parameter", "file": source["file"],
+        "key": field["key"], "kind": field["kind"], "old": old, "new": new,
+    }
+    return verify_parameter_proposal(proposal, page_text, sources, files, second)
+
+
+# Runs every single-value case for one "parameters" page. Returns
+# (number of cases, number that behaved as expected, problems).
+def stress_parameters(source, page_text, data_files, sources):
+    total = passed = 0
+    problems = []
+    try:
+        second = second_read_parameters(page_text, source["fields"])
+    except Exception as error:
+        print(f"  second read failed for {source['id']}: {error}")
+        second = None
+    data = data_files[source["file"]]
+    stored_values = {f["key"]: get_by_key(data, f["key"]) for f in source["fields"]}
+    for field in source["fields"]:
+        stored = stored_values[field["key"]]
+        if second is not None and abs(second.get(field["key"], -1) - as_written(field["kind"], stored)) > 1e-6:
+            problems.append(f"{field['key']}: the second read itself differs from our stored value")
+        others = [v for k, v in stored_values.items() if k != field["key"] and source_kind(source, k) == field["kind"]]
+        for case, old, new, expected in build_parameter_cases(field, stored, others):
+            outcome = run_parameter_case(source, field, page_text, data_files, old, new, second, sources)
+            ok = (outcome["status"] in ACCEPTED) == (expected == "accept")
+            total += 1
+            passed += ok
+            if not ok:
+                fails = [f"{c['name']} ({c['detail']})" for c in outcome["checks"] if not c["passed"]]
+                problems.append(f"{field['key']} / {case}: expected {expected}, got {outcome['status']}; failed: {fails or 'none'}")
+    return total, passed, problems
+
+
+# Returns the kind (amount or percent) of a field of a source, by key.
+def source_kind(source, key):
+    return next(f["kind"] for f in source["fields"] if f["key"] == key)
+
+
+# Runs every case for every jurisdiction and value, and prints the scoreboard.
 def main():
     sources, _ = load_sources()
     rules = get_rules()
+    data_files = load_data_files()
     pages, errors = fetch_all()
     for source_id, reason in errors.items():
         print(f"[{source_id}] could not fetch, skipped: {reason}")
@@ -92,6 +158,13 @@ def main():
     for source in sources:
         page_text = pages.get(source["id"])
         if page_text is None:
+            continue
+        if source["target"] == "parameters":
+            count, good, found = stress_parameters(source, page_text, data_files, sources)
+            total += count
+            passed += good
+            problems.extend(found)
+            print(f"{source['id']}: done")
             continue
         all_rates = {b["rate"] for code in source["jurisdictions"] for b in rules["jurisdictions"][code]["brackets"]}
         for code in source["jurisdictions"]:

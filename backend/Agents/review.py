@@ -21,8 +21,8 @@ with python -m backend.Agents.review.
 import os
 import sys
 
-from backend.Agents.ingestion_agent import describe_brackets
-from backend.ingestion.proposals import apply_proposal, load_proposals, set_status
+from backend.Agents.ingestion_agent import describe_value
+from backend.ingestion.proposals import apply_proposal, load_proposals, set_status, subject
 
 
 # Returns the proposals to review: "verified" and "flagged" ones (checked by
@@ -35,10 +35,10 @@ def reviewable(include_unverified):
 # Prints one proposal in a readable form: id, status, what it changes, the old
 # and new values, the source link and Agent 2's result (any warning in full).
 def show(proposal):
-    print(f"\n[{proposal['id']}] {proposal['status']}: {proposal['jurisdiction']} "
+    print(f"\n[{proposal['id']}] {proposal['status']}: {subject(proposal)} "
           f"{proposal['target']} ({proposal['tax_year']})")
-    print(f"  old: {describe_brackets(proposal['old'])}")
-    print(f"  new: {describe_brackets(proposal['new'])}")
+    print(f"  old: {describe_value(proposal, proposal['old'])}")
+    print(f"  new: {describe_value(proposal, proposal['new'])}")
     print(f"  source: {proposal['source_url']}")
     checks = proposal.get("verification", {}).get("checks", [])
     if not checks:

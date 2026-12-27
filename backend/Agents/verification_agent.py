@@ -2,8 +2,9 @@
 This file runs the verification agent (Agent 2). It takes every proposal with
 status "new" from data/proposals.json, downloads a fresh copy of each source
 page (once per page, with the same safety rules as Agent 1), asks Gemini for
-a second, independent read of the proposal's jurisdiction, and runs all the
-checks in backend/ingestion/verifier.py. Each proposal is then marked
+a second, independent read (of the proposal's jurisdiction for brackets, or of
+all the page's fields for single values), and runs all the checks in
+backend/ingestion/verifier.py. Each proposal is then marked
 "verified", "flagged" (unusual but possibly real), "rejected" or "stale", and
 the result of every check, the time and a fingerprint of the page are stored
 on the proposal so the decision can be audited later.
@@ -25,8 +26,9 @@ import httpx
 from backend.common import get_rules
 from backend.ingestion.extractor import second_read
 from backend.ingestion.fetcher import TIMEOUT_SECONDS, fetch_source_text, load_sources
-from backend.ingestion.proposals import load_proposals, set_status
-from backend.ingestion.verifier import verify_proposal
+from backend.ingestion.parameters import load_data_files, second_read_parameters
+from backend.ingestion.proposals import load_proposals, set_status, subject
+from backend.ingestion.verifier import verify_parameter_proposal, verify_proposal
 
 
 # Downloads a fresh copy of every page that has new proposals, waiting
@@ -57,11 +59,36 @@ def safe_second_read(page_text, name):
         return None
 
 
+# Asks Gemini for the independent second read of every field of one source
+# (one call per page), returning None if the call fails.
+def safe_second_read_parameters(page_text, fields):
+    try:
+        return second_read_parameters(page_text, fields)
+    except Exception:
+        return None
+
+
+# Runs the right set of checks for one proposal: bracket checks with a
+# second read of its jurisdiction, or value checks with the page's second
+# read of all its fields (cached so each page is read once).
+def verify_one(proposal, page_text, sources, rules, data_files, cache):
+    if proposal["target"] == "brackets":
+        name = rules["jurisdictions"][proposal["jurisdiction"]]["name"]
+        return verify_proposal(proposal, page_text, sources, rules, safe_second_read(page_text, name))
+    source_id = proposal["source_id"]
+    if source_id not in cache:
+        source = next((s for s in sources if s["id"] == source_id), {})
+        cache[source_id] = safe_second_read_parameters(page_text, source.get("fields", []))
+    return verify_parameter_proposal(proposal, page_text, sources, data_files, cache[source_id])
+
+
 # Verifies every "new" proposal and stores the outcome on it. Returns a list
 # of (proposal, outcome) pairs and a list of pages that could not be fetched.
 def run_verification():
     sources, settings = load_sources()
     rules = get_rules()
+    data_files = load_data_files()
+    cache = {}
     pending = [p for p in load_proposals() if p["status"] == "new"]
     pages, errors = fetch_pages({p["source_id"] for p in pending}, sources, settings)
     results = []
@@ -69,8 +96,7 @@ def run_verification():
         page_text = pages.get(proposal["source_id"])
         if page_text is None:
             continue
-        name = rules["jurisdictions"][proposal["jurisdiction"]]["name"]
-        outcome = verify_proposal(proposal, page_text, sources, rules, safe_second_read(page_text, name))
+        outcome = verify_one(proposal, page_text, sources, rules, data_files, cache)
         failed = [c["name"] for c in outcome["checks"] if not c["passed"]]
         note = "All checks passed." if not failed else "Failed: " + ", ".join(failed)
         verification = {**outcome, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
@@ -86,7 +112,7 @@ def main():
     if not results and not errors:
         print("No new proposals to verify.")
     for proposal, outcome in results:
-        print(f"\n[{proposal['id']}] {proposal['jurisdiction']} {proposal['target']}: {outcome['status'].upper()}")
+        print(f"\n[{proposal['id']}] {subject(proposal)} {proposal['target']}: {outcome['status'].upper()}")
         for check in outcome["checks"]:
             mark = "ok  " if check["passed"] else ("FAIL" if check["severity"] == "hard" else "WARN")
             print(f"  {mark} {check['name']}: {check['detail']}")
