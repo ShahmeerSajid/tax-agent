@@ -14,10 +14,13 @@ We need this because it is where the main rules of the project are enforced in
 the prompt: every number must come from a tool, missing facts must be asked
 for and never guessed, estimates must be called estimates, citations must come
 from tool results, unsupported topics must be admitted, and the agent stays on
-Canadian income tax. These prompt rules are soft guardrails, so later we will
-add hard checks in code (guardrails.py). The conversation history is kept and
+Canadian income tax. These prompt rules are soft guardrails; ask() also runs the
+hard checks in guardrails.py, which catch any reply whose numbers or links
+did not come from a tool. A failing reply gets one retry, with the problems
+sent back to Gemini, before it is withheld. The conversation history is kept and
 sent back on every question, so the agent remembers earlier answers, which is
-needed when it asks you for a missing detail and you reply. A recursion limit
+needed when it asks you for a missing detail and you reply. By default, tax questions
+use the tool that applies the basic personal amount credit. A recursion limit
 stops the loop from running forever. Run it with python -m backend.user_agent
 and chat with it in the terminal.
 """
@@ -25,6 +28,7 @@ and chat with it in the terminal.
 from langchain.agents import create_agent
 from langchain.messages import AIMessage
 
+from backend.guardrails import check_answer, check_question, finalize_answer
 from backend.llm import get_model
 from backend.tools import ALL_TOOLS
 
@@ -40,8 +44,12 @@ Core rules. Follow them every time.
    tool returns a figure, say it is not available.
 
 2. Choose the right tool:
-   - Tax on an income: calculate_income_tax (bracket tax before credits).
-     Tax after the basic personal amount credit: calculate_tax_after_basic_personal_credit. Bracket detail: get_tax_breakdown_by_bracket.
+   - Salary or employment income (tax, take-home or net pay):
+     calculate_employee_income_tax, the most complete tool (CPP, EI, credits).
+   - "How much tax do I pay" on an income that is not clearly a salary: use
+     calculate_tax_after_basic_personal_credit by default, because it subtracts
+     the basic personal amount. Use calculate_income_tax only when the user asks
+     for tax before credits. Bracket detail: get_tax_breakdown_by_bracket.
      Average and marginal rates: get_tax_rates. Distance to the next bracket:
      get_next_bracket_threshold. Deduction needed to drop a bracket:
      calculate_deduction_to_drop_bracket.
@@ -99,6 +107,9 @@ Keep answers short and clear. Give the key number first, then one or two
 sentences of explanation, then the caveats and sources."""
 
 
+# Creates the agent once at startup: joins the Gemini model from llm.py, every
+# tool from tools.py (ALL_TOOLS) and the SYSTEM_PROMPT rules into one LangChain
+# agent that can decide which tool to call.
 def build_agent():
     return create_agent(
         model=get_model(),
@@ -107,20 +118,69 @@ def build_agent():
     )
 
 
-def ask(agent, history, question):
-    messages = history + [{"role": "user", "content": question}]
+# Sends the messages to the agent and lets it run its loop (Gemini picks tools,
+# LangChain runs them, Gemini writes the answer). Returns the full message
+# list, the final answer text, the tool calls made in this run, and the text
+# of every tool result in the conversation (used by the guardrails).
+def _run_agent(agent, messages):
     result = agent.invoke(
         {"messages": messages},
         config={"recursion_limit": RECURSION_LIMIT},
     )
-    new_messages = result["messages"][len(messages):]
+    all_messages = result["messages"]
+    new_messages = all_messages[len(messages):]
     tool_calls = []
     for message in new_messages:
         if isinstance(message, AIMessage) and message.tool_calls:
             tool_calls.extend(message.tool_calls)
-    return new_messages[-1].text, tool_calls, result["messages"]
+    tool_results = [str(m.content) for m in all_messages if getattr(m, "type", "") == "tool"]
+    return all_messages, new_messages[-1].text, tool_calls, tool_results
 
 
+# Builds the message sent back to Gemini when its answer fails a guardrail
+# check: it lists the problems and tells Gemini to copy numbers and links
+# exactly from the tool results.
+def _retry_note(problems):
+    listed = "\n".join(f"- {p}" for p in problems)
+    return (
+        "Your previous answer failed an automatic check:\n"
+        f"{listed}\n"
+        "Rewrite the answer. Copy every number and link exactly as it appears in the "
+        "tool results. Do not add numbers or links that no tool returned."
+    )
+
+
+# Answers one question. Steps: 1) check_question rejects empty or very long
+# input; 2) the agent runs; 3) check_answer compares the answer with the tool
+# results; 4) if it fails, Gemini gets one retry with the problems listed;
+# 5) finalize_answer returns the answer with the disclaimer, or the blocked
+# message. Returns the answer, the tool calls, the updated history and the
+# guardrail problems.
+def ask(agent, history, question):
+    rejected = check_question(question)
+    if rejected:
+        return rejected, [], history, []
+    messages = history + [{"role": "user", "content": question}]
+    user_texts = [m["content"] if isinstance(m, dict) else str(m.content)
+                  for m in messages
+                  if (m.get("role") if isinstance(m, dict) else getattr(m, "type", "")) in ("user", "human")]
+
+    all_messages, draft, tool_calls, tool_results = _run_agent(agent, messages)
+    problems = check_answer(draft, tool_results, user_texts, len(tool_calls))
+    if problems:
+        retry_messages = all_messages + [{"role": "user", "content": _retry_note(problems)}]
+        all_messages, draft, retry_calls, tool_results = _run_agent(agent, retry_messages)
+        tool_calls = tool_calls + retry_calls
+        first_problems = [f"(fixed on retry) {p}" for p in problems]
+        problems = check_answer(draft, tool_results, user_texts, len(tool_calls))
+        if not problems:
+            return finalize_answer(draft, []), tool_calls, all_messages, first_problems
+    return finalize_answer(draft, problems), tool_calls, all_messages, problems
+
+
+# The terminal chat loop. Builds the agent, reads your questions until you
+# type quit, prints each tool call and guardrail problem, then the answer.
+# The history is kept so the agent remembers earlier questions.
 def main():
     agent = build_agent()
     history = []
@@ -131,9 +191,11 @@ def main():
             break
         if not question:
             continue
-        answer, tool_calls, history = ask(agent, history, question)
+        answer, tool_calls, history, problems = ask(agent, history, question)
         for call in tool_calls:
             print(f"  [tool call] {call['name']}({call['args']})")
+        for problem in problems:
+            print(f"  [guardrail] {problem}")
         print(f"\nAssistant: {answer}")
 
 

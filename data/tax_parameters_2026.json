@@ -83,5 +83,58 @@
       "https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2025/update-cra-administration-proposed-capital-gains-taxation-changes.html",
       "https://www.pm.gc.ca/en/news/news-releases/2025/03/21/prime-minister-mark-carney-cancels-proposed-capital-gains-tax-increase"
     ]
+  },
+  "ontario": {
+    "surtax": {
+      "first_threshold": 5818,
+      "first_rate": 0.2,
+      "second_threshold": 7446,
+      "second_rate": 0.36
+    },
+    "tax_reduction": {
+      "basic_amount": 300,
+      "amount_per_dependant": 554
+    },
+    "health_premium": [
+      {
+        "over": 20000,
+        "up_to": 36000,
+        "base": 0,
+        "rate": 0.06,
+        "cap": 300
+      },
+      {
+        "over": 36000,
+        "up_to": 48000,
+        "base": 300,
+        "rate": 0.06,
+        "cap": 450
+      },
+      {
+        "over": 48000,
+        "up_to": 72000,
+        "base": 450,
+        "rate": 0.25,
+        "cap": 600
+      },
+      {
+        "over": 72000,
+        "up_to": 200000,
+        "base": 600,
+        "rate": 0.25,
+        "cap": 750
+      },
+      {
+        "over": 200000,
+        "up_to": null,
+        "base": 750,
+        "rate": 0.25,
+        "cap": 900
+      }
+    ],
+    "note": "From CRA T4127 (122nd edition, 2026), Ontario formulas V1 (surtax), S (tax reduction) and V2 (Health Premium). The surtax is on basic Ontario tax after non-refundable credits. The tax reduction is applied here without dependants. The Health Premium is based on taxable income and is not indexed.",
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html"
+    ]
   }
 }

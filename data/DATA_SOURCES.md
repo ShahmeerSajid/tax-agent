@@ -105,17 +105,26 @@ Every website we have actually extracted tax information from. Nothing planned o
 
 ## 11. CRA: T4127 Payroll Deductions Formulas (January 2026, 122nd edition)
 
-- **URL:** https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
-- **Purpose:** Federal basic personal amount (maximum, minimum and the income range where it phases down), the federal credit rate, and the credit-rate and Manitoba high-income rules.
-- **Stored in:** `data/tax_credits_2026.json` under `federal` and `note`.
+- **URL:** https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html
+- **Note:** the old address of this page now shows the 2027 edition, so we use the edition-specific address above.
+- **Purpose:** Federal basic personal amount (maximum, minimum and phase-down range), the Canada employment amount (1,501), the CPP and EI credit formulas (base CPP share 0.0495/0.0595, maximums 3,519.45 and 1,123.07), the enhanced CPP deduction, the rule that provinces use their lowest rate, the Manitoba high-income rule, and Ontario's surtax thresholds (5,818 and 7,446), tax reduction (300) and Health Premium bands.
+- **Stored in:** `data/tax_credits_2026.json` under `federal`, `employment_credits` and `note`; `data/tax_parameters_2026.json` under `ontario`.
 - **Code usage:**
-  - `backend/credits.py`: `tax_after_basic_personal_credit()`, `federal_bpa()`.
+  - `backend/credits.py`: `tax_after_basic_personal_credit()`, `employment_income_tax()`, `federal_bpa()`.
+  - `backend/ontario.py`: `ontario_additions()`.
   - `backend/reference.py`: `verify_source()`.
-  - `backend/tools.py`: `calculate_tax_after_basic_personal_credit`.
+  - `backend/tools.py`: `calculate_tax_after_basic_personal_credit`, `calculate_employee_income_tax`, `get_verified_tax_parameters` (topic `ontario`).
 
 ## 12. CRA: T4032 Payroll Deductions Tables, general information (one page per province or territory)
 
 - **URL pattern:** `https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032{xx}-{jan|july}/t4032{xx}-{january|july}-general-information.html`, where `{xx}` is on, ab, bc, sk, ns, nb, nt, nu, pe, yt or mb. The exact page for each is stored in the JSON file.
-- **Purpose:** The 2026 provincial or territorial basic personal amount. Newfoundland and Labrador and Quebec are not stored because the amount is unclear or the system differs.
+- **Purpose:** The 2026 provincial or territorial basic personal amount. Quebec is not stored because its system differs. Newfoundland and Labrador comes from source 13.
 - **Stored in:** `data/tax_credits_2026.json` under `provinces` (`source_url` for each).
+- **Code usage:** same as source 11.
+
+## 13. CRA: T4127 Payroll Deductions Formulas (July 2026, 123rd edition)
+
+- **URL:** https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html
+- **Purpose:** Newfoundland and Labrador's 2026 basic personal amount (13,094), announced April 29, 2026 and effective January 1, 2026.
+- **Stored in:** `data/tax_credits_2026.json` under `provinces.NL`.
 - **Code usage:** same as source 11.

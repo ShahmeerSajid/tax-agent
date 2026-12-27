@@ -141,18 +141,24 @@ INCLUDED_IN_RESULTS = [
     "Federal and provincial/territorial bracket tax for the 2026 tax year.",
     "CPP, CPP2 and EI amounts outside Quebec, from verified 2026 figures.",
     "RRSP, TFSA and capital gains figures from verified CRA pages.",
-    "The basic personal amount credit (federal and most provinces) in one dedicated tool.",
+    "The basic personal amount credit (federal and all provinces except Quebec).",
+    "Ontario surtax, Ontario tax reduction (without dependants) and Ontario Health Premium, "
+    "in the two after-credit tools.",
+    "For employees outside Quebec: base CPP, EI and Canada employment amount credits, the "
+    "enhanced CPP deduction and take-home pay (calculate_employee_income_tax).",
 ]
 
 NOT_INCLUDED_IN_RESULTS = [
-    "Tax credits other than the basic personal amount (employment amount, CPP/EI, age, "
-    "tuition, medical, donations, etc.). Missing dependency: verified amounts for each credit. "
-    "The basic personal amount is only available in calculate_tax_after_basic_personal_credit, "
-    "and not for Newfoundland and Labrador, Quebec, or Manitoba incomes above 200,000.",
+    "Credits other than the basic personal amount, CPP, EI and the Canada employment amount "
+    "(age, tuition, medical, donations, pension, disability, etc.). Missing dependency: "
+    "verified amounts for each credit. The provincial basic personal amount is not applied "
+    "for Quebec or for Manitoba incomes above 200,000.",
     "Refund or balance-owing estimates. "
     "Missing dependency: tax credits, plus withholding and deduction inputs.",
     "QPP and QPIP (Quebec). Missing dependency: verified Quebec contribution figures.",
-    "The Ontario surtax and the Ontario Health Premium.",
+    "The Ontario surtax, Ontario tax reduction and Ontario Health Premium in the bracket-only "
+    "tools. They are included in calculate_tax_after_basic_personal_credit and "
+    "calculate_employee_income_tax.",
     "The Quebec abatement on federal tax, so combined Quebec totals are not final.",
     "Dividends, the dividend tax credit, foreign income and other special income types.",
     "The principal residence exemption and the lifetime capital gains exemption.",
@@ -164,6 +170,8 @@ NOT_INCLUDED_IN_RESULTS = [
 ]
 
 
+# Loads the tax brackets: from data/tax_rules_2026.json by default, or from the
+# Neon database when RULES_SOURCE=db is set in .env.
 def get_rules():
     if os.environ.get("RULES_SOURCE", "json").strip().lower() == "db":
         from backend.rules_db import load_rules_from_db
@@ -172,11 +180,15 @@ def get_rules():
     return load_rules()
 
 
+# Loads data/tax_parameters_2026.json (RRSP, TFSA, CPP, EI and capital gains
+# figures with their source pages) and returns it as a dictionary.
 def get_parameters():
     with open(PARAMETERS_PATH) as f:
         return json.load(f)
 
 
+# Checks that a dollar amount is a real number, finite and not negative, and
+# returns it as a float. Raises ValueError with a clear message otherwise.
 def check_amount(value, label):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{label} must be a number")
@@ -187,6 +199,8 @@ def check_amount(value, label):
     return float(value)
 
 
+# Checks that a year is a whole number between low and high, and returns it
+# as an int. Raises ValueError otherwise.
 def check_year(value, label, low, high):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{label} must be a whole year such as 2026")
@@ -198,6 +212,9 @@ def check_year(value, label, low, high):
     return year
 
 
+# Turns what the user typed (a code like "ON", a name like "Ontario", an alias,
+# or a city like "Toronto, ON") into a two-letter province code. Raises
+# ValueError if nothing matches.
 def normalize_province(value, rules):
     if not isinstance(value, str) or not value.strip():
         raise ValueError("Province is required")
@@ -224,6 +241,8 @@ def normalize_province(value, rules):
     )
 
 
+# Returns warnings that apply to a province, such as the missing Ontario surtax
+# and Health Premium, or the missing Quebec abatement.
 def caveats(code):
     notes = []
     if code == "ON":
@@ -236,5 +255,7 @@ def caveats(code):
     return notes
 
 
+# Adds the result_type label (calculation, formula_estimate or reference) and
+# the tax year to the front of every result dictionary.
 def finish(data, kind, tax_year):
     return {"result_type": kind, "tax_year": tax_year, **data}

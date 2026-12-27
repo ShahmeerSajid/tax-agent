@@ -62,7 +62,8 @@ from our files). The tools are grouped into lists (LOOKUP_TOOLS, CORE_TAX_TOOLS,
 WHAT_IF_TOOLS, SAVINGS_TOOLS, INCOME_TOOLS, TAX_YEAR_TOOLS) and joined in
 ALL_TOOLS, which the agent imports; to add a tool later, write the logic in a
 module, add a small @tool wrapper here, and append it to one group. Features
-that cannot be built honestly yet (credits other than the basic personal amount, refund estimates, QPP and QPIP,
+that cannot be built honestly yet (credits beyond the basic personal amount, CPP, EI and the Canada
+employment amount, refund estimates, QPP and QPIP,
 document search with RAG, prior-year rules) are not faked: they are listed by
 get_calculator_limitations as missing dependencies.
 """
@@ -76,6 +77,9 @@ from backend.capital_gains import capital_gains_tax
 from backend.scenarios import Scenario, simulate_scenarios
 
 
+# Calls a logic-module function with the tool's inputs. If the inputs are bad
+# (the function raises ValueError), returns {"error": message} instead of
+# crashing, so Gemini can explain the problem and ask the user to fix it.
 def _run(function, *args):
     try:
         return function(*args)
@@ -86,6 +90,7 @@ def _run(function, *args):
 
 
 
+# List every jurisdiction the calculator supports.
 @tool
 def list_jurisdictions() -> dict:
     """List every jurisdiction the calculator supports.
@@ -105,6 +110,7 @@ def list_jurisdictions() -> dict:
 
 
 
+# Turn a city, province name or code into a two-letter jurisdiction code.
 @tool
 def resolve_province(location: str) -> dict:
     """Turn a city, province name or code into a two-letter jurisdiction code.
@@ -123,6 +129,7 @@ def resolve_province(location: str) -> dict:
 
 
 
+# Return the 2026 income tax brackets of the federal government or one province.
 @tool
 def get_tax_brackets(jurisdiction: str) -> dict:
     """Return the 2026 income tax brackets of the federal government or one province.
@@ -141,13 +148,15 @@ def get_tax_brackets(jurisdiction: str) -> dict:
 
 
 
+# Return what the assistant's tools include and what they do NOT include.
 @tool
 def get_calculator_limitations() -> dict:
     """Return what the assistant's tools include and what they do NOT include.
 
     Purpose: gives the honest list of known gaps and missing dependencies, such
     as other tax credits, refund estimates, QPP and QPIP,
-    the Ontario surtax, the Quebec abatement, prior years and document search.
+    the Ontario surtax outside the after-credit tools, the Quebec abatement,
+    prior years and document search.
     Use when: the user asks how accurate a result is, whether it is their real
     tax bill, or asks for something that may not be supported.
     Inputs: none.
@@ -160,9 +169,10 @@ def get_calculator_limitations() -> dict:
 
 
 
+# Return verified 2026 figures: RRSP, TFSA, CPP, EI, capital gains and Ontario rules.
 @tool
 def get_verified_tax_parameters(topic: str) -> dict:
-    """Return verified 2026 figures: RRSP, TFSA, CPP, EI and capital gains inclusion rate.
+    """Return verified 2026 figures: RRSP, TFSA, CPP, EI, capital gains and Ontario rules.
 
     Purpose: the only allowed source for limits, ceilings, premium rates, the
     capital gains inclusion rate and the TFSA tax treatment (growth and
@@ -170,7 +180,8 @@ def get_verified_tax_parameters(topic: str) -> dict:
     pages it was read from.
     Use when: the user asks for a limit or rate, for example 'what is the RRSP
     limit' or 'what is the CPP maximum'.
-    Inputs: topic, one of 'rrsp', 'tfsa', 'cpp', 'ei', 'capital_gains', 'all'.
+    Inputs: topic, one of 'rrsp', 'tfsa', 'cpp', 'ei', 'capital_gains',
+    'ontario' (surtax thresholds, tax reduction, Health Premium bands), 'all'.
     Returns: result_type "reference" with the stored parameters and a note.
     Limits: only the figures stored in the project; anything else is not
     available.
@@ -182,6 +193,7 @@ def get_verified_tax_parameters(topic: str) -> dict:
 
 
 
+# Check whether a link is an official source that the project actually stored.
 @tool
 def verify_official_source(url: str) -> dict:
     """Check whether a link is an official source that the project actually stored.
@@ -204,6 +216,7 @@ def verify_official_source(url: str) -> dict:
 
 
 
+# Calculate 2026 federal plus provincial income tax before credits.
 @tool
 def calculate_income_tax(income: float, province: str) -> dict:
     """Calculate 2026 federal plus provincial income tax before credits.
@@ -226,6 +239,7 @@ def calculate_income_tax(income: float, province: str) -> dict:
 
 
 
+# Calculate 2026 federal plus provincial tax after the basic personal amount credit.
 @tool
 def calculate_tax_after_basic_personal_credit(income: float, province: str) -> dict:
     """Calculate 2026 federal plus provincial tax after the basic personal amount credit.
@@ -238,12 +252,49 @@ def calculate_tax_after_basic_personal_credit(income: float, province: str) -> d
     Inputs: income (taxable income in dollars), province (code, name or city).
     Returns: result_type "calculation" with before/after tax, the BPA used and
     the credit for each level, incomplete and missing, notes and sources.
-    Instructions: if incomplete is true (Newfoundland and Labrador, Quebec,
-    Manitoba above 200,000), say the provincial credit was not applied. Say
-    other credits, the Ontario surtax and Health Premium are not included."""
+    For Ontario it also adds the surtax and Health Premium and subtracts the
+    Ontario tax reduction (shown in the "ontario" field).
+    Instructions: for Ontario, always list the basic Ontario tax, surtax,
+    Ontario tax reduction and Health Premium from the "ontario" field, even
+    when a value is 0. If incomplete is true (Quebec, Manitoba above 200,000),
+    say the provincial credit was not applied. Say other credits are not
+    included. For a salary from a job, use calculate_employee_income_tax
+    instead."""
     return _run(credits.tax_after_basic_personal_credit, income, province)
 
 
+# Calculate 2026 income tax, CPP, EI and take-home pay for an employee's salary.
+@tool
+def calculate_employee_income_tax(employment_income: float, province: str) -> dict:
+    """Calculate 2026 income tax, CPP, EI and take-home pay for an employee's salary.
+
+    Purpose: the most complete answer for someone paid a salary. It works out
+    CPP, CPP2 and EI, deducts the enhanced CPP part from income, then applies
+    the basic personal amount, base CPP, EI and Canada employment amount
+    credits, federal and provincial, and returns the take-home pay.
+    Use when: the user gives a salary or employment income and asks how much
+    tax they pay, what they take home, or their net pay. Not for Quebec.
+    Inputs: employment_income (yearly gross salary in dollars), province
+    (code, name or city).
+    Returns: result_type "calculation" with contributions (cpp, cpp2, ei,
+    cpp_total and total), taxable_income, the credits at each level,
+    federal_tax, provincial_tax, total_income_tax, total_deductions (tax plus
+    all contributions), take_home_pay, incomplete and missing, notes, caveats
+    and sources.
+    For Ontario, provincial_tax includes the surtax and Health Premium minus
+    the Ontario tax reduction (each shown in the "ontario" field).
+    Instructions: give total_income_tax and take_home_pay first. For any
+    total, quote cpp_total, contributions.total or total_deductions; never add
+    numbers yourself. For Ontario, always list the basic Ontario tax, surtax,
+    Ontario tax reduction and Health Premium from the "ontario" field, even
+    when a value is 0. Say it assumes
+    one employer for the full year and no other income or deductions, and that
+    other credits are not included. If
+    the tool returns an error for Quebec, say Quebec is not supported yet."""
+    return _run(credits.employment_income_tax, employment_income, province)
+
+
+# Show how the tax is built up bracket by bracket, federal and provincial.
 @tool
 def get_tax_breakdown_by_bracket(income: float, province: str) -> dict:
     """Show how the tax is built up bracket by bracket, federal and provincial.
@@ -265,6 +316,7 @@ def get_tax_breakdown_by_bracket(income: float, province: str) -> dict:
 
 
 
+# Return the average tax rate and the marginal rates at an income.
 @tool
 def get_tax_rates(income: float, province: str) -> dict:
     """Return the average tax rate and the marginal rates at an income.
@@ -286,6 +338,7 @@ def get_tax_rates(income: float, province: str) -> dict:
 
 
 
+# Tell how many dollars of income remain before the next bracket starts.
 @tool
 def get_next_bracket_threshold(income: float, province: str) -> dict:
     """Tell how many dollars of income remain before the next bracket starts.
@@ -305,6 +358,7 @@ def get_next_bracket_threshold(income: float, province: str) -> dict:
 
 
 
+# Find how large a deduction must be so no income is taxed in the current bracket.
 @tool
 def calculate_deduction_to_drop_bracket(income: float, province: str) -> dict:
     """Find how large a deduction must be so no income is taxed in the current bracket.
@@ -327,6 +381,7 @@ def calculate_deduction_to_drop_bracket(income: float, province: str) -> dict:
 
 
 
+# Compare total income tax at the same income across provinces, ranked low to high.
 @tool
 def compare_provinces(income: float, provinces: list[str] | None = None) -> dict:
     """Compare total income tax at the same income across provinces, ranked low to high.
@@ -374,6 +429,7 @@ def annualize_income(
 
 
 
+# Compare tax with and without a deduction, and report the tax saved.
 @tool
 def compare_tax_with_deduction(income: float, province: str, deduction: float) -> dict:
     """Compare tax with and without a deduction, and report the tax saved.
@@ -416,6 +472,7 @@ def calculate_tax_on_additional_income(
 
 
 
+# Return income minus bracket tax per year, month and two weeks.
 @tool
 def calculate_after_tax_income(income: float, province: str) -> dict:
     """Return income minus bracket tax per year, month and two weeks.
@@ -436,6 +493,7 @@ def calculate_after_tax_income(income: float, province: str) -> dict:
 
 
 
+# Find the yearly income needed to be left with a target amount after bracket tax.
 @tool
 def calculate_income_needed_for_target(target_after_tax_income: float, province: str) -> dict:
     """Find the yearly income needed to be left with a target amount after bracket tax.
@@ -649,6 +707,7 @@ def calculate_self_employment_tax_and_cpp(
     )
 
 
+# List the tax years that have brackets stored in the database.
 @tool
 def list_available_tax_years() -> dict:
     """List the tax years that have brackets stored in the database.
@@ -696,6 +755,7 @@ LOOKUP_TOOLS = [
 CORE_TAX_TOOLS = [
     calculate_income_tax,
     calculate_tax_after_basic_personal_credit,
+    calculate_employee_income_tax,
     get_tax_breakdown_by_bracket,
     get_tax_rates,
     get_next_bracket_threshold,

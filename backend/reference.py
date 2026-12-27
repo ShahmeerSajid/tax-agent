@@ -2,8 +2,8 @@
 This file answers two kinds of questions without any calculation: "what is the
 official figure for X" and "is this source link trustworthy". The first,
 verified_parameters(), returns the figures stored in
-data/tax_parameters_2026.json (RRSP limits, TFSA limits, CPP, CPP2, EI and the
-capital gains inclusion rate) exactly as stored, with the official pages they
+data/tax_parameters_2026.json (RRSP limits, TFSA limits, CPP, CPP2, EI, the
+capital gains inclusion rate and the Ontario surtax and Health Premium rules) exactly as stored, with the official pages they
 came from. The second, verify_source(), checks a link against two things: an
 allowlist of official government domains, and the list of source links that are
 actually stored in our rules and parameters.
@@ -22,14 +22,18 @@ from urllib.parse import urlparse
 from backend.common import get_parameters, get_rules
 
 OFFICIAL_DOMAINS = ("canada.ca", "gc.ca", "revenuquebec.ca")
-TOPICS = ("rrsp", "tfsa", "cpp", "ei", "capital_gains")
+TOPICS = ("rrsp", "tfsa", "cpp", "ei", "capital_gains", "ontario")
 
 
+# Puts a link into one standard form (scheme, lower-case host, path without a
+# trailing slash) so two spellings of the same page compare as equal.
 def _normalize(url):
     parsed = urlparse(url.strip())
     return f"{parsed.scheme}://{parsed.netloc.lower()}{parsed.path.rstrip('/')}"
 
 
+# Builds a lookup of every source link stored in our data files (brackets,
+# parameters and credits) and what each link was used for.
 def _stored_sources():
     labels = {}
     rules = get_rules()
@@ -49,6 +53,8 @@ def _stored_sources():
     return labels
 
 
+# Returns the stored verified figures for one topic (rrsp, tfsa, cpp, ei,
+# capital_gains, ontario) or for all of them, exactly as stored, with the note.
 def verified_parameters(topic):
     key = topic.strip().lower() if isinstance(topic, str) else ""
     params = get_parameters()
@@ -57,7 +63,7 @@ def verified_parameters(topic):
     elif key in TOPICS:
         data = {key: params[key]}
     else:
-        raise ValueError("Topic must be one of: rrsp, tfsa, cpp, ei, capital_gains, all")
+        raise ValueError("Topic must be one of: rrsp, tfsa, cpp, ei, capital_gains, ontario, all")
     return {
         "result_type": "reference",
         "tax_year": params["tax_year"],
@@ -66,6 +72,9 @@ def verified_parameters(topic):
     }
 
 
+# Checks one link: is it on an official government domain, and is it one of
+# the pages we stored? Returns a status and what the page was used for. It
+# never opens the page.
 def verify_source(url):
     if not isinstance(url, str) or not url.strip():
         raise ValueError("A URL is required")
