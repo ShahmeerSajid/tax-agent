@@ -1,0 +1,28 @@
+# Allowlist of official pages the ingestion agent may read.
+# Only these pages are ever fetched. Each source says which tax year we expect
+# it to show and which part of our data it updates.
+#   id:           short unique name
+#   url:          the exact public page (never a login page)
+#   tax_year:     the year our stored data is for; if the page shows another
+#                 year, the agent warns and proposes nothing
+#   target:       which data it updates (see backend/ingestion/sources.py)
+#   jurisdictions: for brackets, which codes to read from the page. Always put
+#                 codes in quotes: YAML reads a bare ON as the value true.
+
+sources:
+  - id: cra_brackets_current_year
+    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years/current-year.html
+    tax_year: 2026
+    target: brackets
+    jurisdictions: ["federal", "NL", "PE", "NS", "NB", "ON", "MB", "SK", "AB", "BC", "YT", "NT", "NU"]
+
+  - id: revenu_quebec_brackets
+    url: https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/
+    tax_year: 2026
+    target: brackets
+    jurisdictions: ["QC"]
+
+settings:
+  allowed_domains: [canada.ca, gc.ca, revenuquebec.ca]
+  seconds_between_requests: 5
+  user_agent: "RatiosTaxBot/0.1 (personal research project; reads public pages only)"

@@ -1,0 +1,186 @@
+[
+  {
+    "id": "9979f730",
+    "status": "approved",
+    "created_at": "2026-12-27T21:59:48+00:00",
+    "source_id": "cra_brackets_current_year",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years/current-year.html",
+    "tax_year": 2026,
+    "target": "brackets",
+    "jurisdiction": "ON",
+    "old": [
+      {
+        "up_to": 53891,
+        "rate": 0.06
+      },
+      {
+        "up_to": 107785,
+        "rate": 0.0915
+      },
+      {
+        "up_to": 150000,
+        "rate": 0.1116
+      },
+      {
+        "up_to": 220000,
+        "rate": 0.1216
+      },
+      {
+        "up_to": null,
+        "rate": 0.1316
+      }
+    ],
+    "new": [
+      {
+        "up_to": 53891,
+        "rate": 0.0505
+      },
+      {
+        "up_to": 107785,
+        "rate": 0.0915
+      },
+      {
+        "up_to": 150000,
+        "rate": 0.1116
+      },
+      {
+        "up_to": 220000,
+        "rate": 0.1216
+      },
+      {
+        "up_to": null,
+        "rate": 0.1316
+      }
+    ],
+    "history": [
+      {
+        "status": "new",
+        "at": "2026-12-27T21:59:48+00:00"
+      },
+      {
+        "status": "approved",
+        "at": "2026-12-27T22:02:04+00:00",
+        "note": "Applied to the rules file."
+      }
+    ]
+  },
+  {
+    "id": "835455c2",
+    "status": "approved",
+    "created_at": "2026-12-27T22:33:30+00:00",
+    "source_id": "cra_brackets_current_year",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years/current-year.html",
+    "tax_year": 2026,
+    "target": "brackets",
+    "jurisdiction": "ON",
+    "old": [
+      {
+        "up_to": 53891,
+        "rate": 0.0789
+      },
+      {
+        "up_to": 107785,
+        "rate": 0.0915
+      },
+      {
+        "up_to": 150000,
+        "rate": 0.1116
+      },
+      {
+        "up_to": 220000,
+        "rate": 0.1216
+      },
+      {
+        "up_to": null,
+        "rate": 0.1316
+      }
+    ],
+    "new": [
+      {
+        "up_to": 53891,
+        "rate": 0.0505
+      },
+      {
+        "up_to": 107785,
+        "rate": 0.0915
+      },
+      {
+        "up_to": 150000,
+        "rate": 0.1116
+      },
+      {
+        "up_to": 220000,
+        "rate": 0.1216
+      },
+      {
+        "up_to": null,
+        "rate": 0.1316
+      }
+    ],
+    "history": [
+      {
+        "status": "new",
+        "at": "2026-12-27T22:33:30+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2026-12-27T22:34:00+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2026-12-27T22:34:33+00:00",
+        "note": "Applied to the rules file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year and jurisdiction match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new brackets are well formed and differ from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2026",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "every new limit and rate appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "every rate is on the same line as its limit in the Ontario section",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read gave the same brackets",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "10c1b60a19d95d105cfc32871e49fbd9482d056f836012599831466a7dfa4458",
+      "at": "2026-12-27T22:34:00+00:00"
+    }
+  }
+]

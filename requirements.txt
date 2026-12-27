@@ -41,3 +41,12 @@ psycopg[binary]
 langchain
 langchain-google-genai
 
+
+fastapi
+uvicorn
+pydantic
+python-dotenv
+pytest
+httpx
+beautifulsoup4
+pyyaml
