@@ -10,6 +10,12 @@ SCRAPER_USER_AGENT_SOURCES; remove both lines to go back). The HTML is cleaned w
 BeautifulSoup: scripts, styles, menus, headers and footers are removed, and the
 remaining text (with table cells kept on their lines) is returned.
 
+Sources in data/sources.yaml are year-independent templates: {year} and
+{next_year} in labels, keys and row texts are filled in for the tax year being
+checked, and a page whose address changes every year lists one address per
+year (urls_by_year). load_sources(year) returns the concrete sources for one
+year.
+
 We need plain text because the next step sends the page to Gemini and asks it
 to pull out specific numbers, such as the brackets. Working on text instead of
 the page's HTML layout means a redesign of the page usually does not break
@@ -32,49 +38,104 @@ from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 
 SOURCES_PATH = Path(__file__).parent.parent.parent / "data" / "sources.yaml"
+TEMPLATE_FIELD_KEYS = ("key", "label", "same_line", "section", "section_end")
+FIELD_KINDS = ("amount", "percent", "decimal")
+DATA_FILE_NAMES = ("tax_parameters", "tax_credits")
 REMOVED_TAGS = ["script", "style", "nav", "header", "footer", "noscript", "form"]
 TIMEOUT_SECONDS = 30
 
 load_dotenv()
 
 
-# Reads data/sources.yaml and returns (list of sources, settings). Raises an
-# error if two sources share an id, so every proposal can name its source, if
-# a jurisdiction code is not text (YAML turns an unquoted ON into true), or if
-# a parameters source is badly written.
-def load_sources(path=SOURCES_PATH):
+# Fills the {year} and {next_year} placeholders in one piece of text, for
+# example "{year} maximum pensionable earnings" -> "2027 maximum ...".
+def _fill(text, year):
+    return str(text).replace("{year}", str(year)).replace("{next_year}", str(year + 1))
+
+
+# Turns one source template from sources.yaml into the concrete source for a
+# tax year: picks the page address (url, or the year's entry in urls_by_year),
+# fills {year} in field keys, labels and same_line, leaves out fields outside
+# their from_year / to_year range, and adds tax_year. Returns None if the
+# source has no page for that year.
+def render_source(template, year):
+    if "urls_by_year" in template:
+        urls = {int(k): v for k, v in template["urls_by_year"].items()}
+        url = urls.get(year)
+    else:
+        url = template.get("url")
+    if not url:
+        return None
+    source = {k: v for k, v in template.items() if k not in ("url", "urls_by_year", "fields")}
+    source.update({"url": url, "tax_year": year})
+    if "fields" in template:
+        source["fields"] = []
+        for field in template["fields"]:
+            if year < field.get("from_year", year) or year > field.get("to_year", year):
+                continue
+            filled = {k: _fill(v, year) if k in TEMPLATE_FIELD_KEYS else v for k, v in field.items()}
+            source["fields"].append(filled)
+    return source
+
+
+# Reads data/sources.yaml and returns (list of sources for one tax year,
+# settings). With no year, the default year is used. Sources without a page
+# for that year are left out. Raises an error if two sources share an id (so
+# every proposal can name its source), if a jurisdiction code is not text
+# (YAML turns an unquoted ON into true), or if a parameters source is badly
+# written.
+def load_sources(year=None, path=SOURCES_PATH):
+    from backend.years import default_year
+
+    year = default_year() if year is None else year
     with open(path) as f:
         data = yaml.safe_load(f)
-    sources, settings = data["sources"], data["settings"]
-    ids = [s["id"] for s in sources]
+    templates, settings = data["sources"], data["settings"]
+    ids = [s["id"] for s in templates]
     if len(ids) != len(set(ids)):
         raise ValueError("Every source in sources.yaml needs a unique id")
-    for source in sources:
-        _check_parameter_source(source)
-        codes = source.get("jurisdictions", [])
+    sources = []
+    for template in templates:
+        if "tax_year" in template:
+            raise ValueError(f"{template['id']}: remove tax_year; the year now comes from the command (--year)")
+        if "url" not in template and "urls_by_year" not in template:
+            raise ValueError(f"{template['id']}: needs url or urls_by_year")
+        _check_parameter_source(template)
+        codes = template.get("jurisdictions", [])
         if not all(isinstance(code, str) for code in codes):
             raise ValueError(
-                f"{source['id']}: every jurisdiction code must be in quotes in sources.yaml "
+                f"{template['id']}: every jurisdiction code must be in quotes in sources.yaml "
                 "(YAML reads a bare ON as true)"
             )
+        source = render_source(template, year)
+        if source is not None:
+            sources.append(source)
     return sources, settings
 
 
-# For a "parameters" source, checks that the data file is known and that each
-# field has a key, a label, a kind of amount or percent, and that same_line
-# (if given) is text. Raises ValueError with the source id otherwise.
+# For a "parameters" source, checks that the data file is known (for the
+# source, or a field's own "file") and that each field has a key, a label and
+# a kind of amount, percent or decimal, and that same_line, section and
+# section_end (if given) are text. Raises ValueError with the source id
+# otherwise.
 def _check_parameter_source(source):
     if source.get("target") != "parameters":
         return
-    if source.get("file") not in ("tax_parameters", "tax_credits"):
+    if source.get("file") not in DATA_FILE_NAMES:
         raise ValueError(f"{source['id']}: file must be tax_parameters or tax_credits")
     for field in source.get("fields", []):
         if not {"key", "label", "kind"} <= set(field):
             raise ValueError(f"{source['id']}: every field needs key, label and kind")
-        if field["kind"] not in ("amount", "percent"):
-            raise ValueError(f"{source['id']}: {field['key']} kind must be amount or percent")
-        if "same_line" in field and not isinstance(field["same_line"], str):
-            raise ValueError(f"{source['id']}: {field['key']} same_line must be in quotes")
+        if field["kind"] not in FIELD_KINDS:
+            raise ValueError(f"{source['id']}: {field['key']} kind must be amount, percent or decimal")
+        if field.get("file", source["file"]) not in DATA_FILE_NAMES:
+            raise ValueError(f"{source['id']}: {field['key']} file must be tax_parameters or tax_credits")
+        for name in ("same_line", "section", "section_end"):
+            if name in field and not isinstance(field[name], str):
+                raise ValueError(f"{source['id']}: {field['key']} {name} must be in quotes")
+        for name in ("from_year", "to_year"):
+            if name in field and (isinstance(field[name], bool) or not isinstance(field[name], int)):
+                raise ValueError(f"{source['id']}: {field['key']} {name} must be a year such as 2027")
 
 
 # Checks that a link uses https and belongs to one of the allowed official
@@ -166,11 +227,12 @@ def user_agent_for(source, settings):
     return settings["user_agent"]
 
 
-# Fetches every source, waiting between requests, and returns a dictionary of
-# source id -> clean text. A source that fails is reported in errors and
+# Fetches every source for one tax year (the default year when none is
+# given), waiting between requests, and returns a dictionary of source id ->
+# clean text. A source that fails is reported in errors and
 # skipped; the others still run.
-def fetch_all():
-    sources, settings = load_sources()
+def fetch_all(year=None):
+    sources, settings = load_sources(year)
     pages, errors = {}, {}
     with httpx.Client(timeout=TIMEOUT_SECONDS, follow_redirects=True) as client:
         for index, source in enumerate(sources):
@@ -183,9 +245,29 @@ def fetch_all():
     return pages, errors
 
 
-# Command-line check: fetches all sources and prints a short summary of each.
+# Saves each page's clean text to data/pages/<source id>_<year>.txt, so the
+# exact text the agents read can be inspected (used to set up new fields).
+def save_pages(pages, year):
+    folder = SOURCES_PATH.parent / "pages"
+    folder.mkdir(exist_ok=True)
+    for source_id, text in pages.items():
+        path = folder / f"{source_id}_{year}.txt"
+        path.write_text(text)
+        print(f"saved {path}")
+
+
+# Command-line check: fetches all sources (for --year, or the default year)
+# and prints a short summary of each. With --save it also writes each page's
+# text to data/pages/.
 def main():
-    pages, errors = fetch_all()
+    import sys
+
+    from backend.years import default_year, year_from_args
+
+    year = year_from_args(sys.argv) or default_year()
+    pages, errors = fetch_all(year)
+    if "--save" in sys.argv:
+        save_pages(pages, year)
     for source_id, text in pages.items():
         print(f"\n[{source_id}] {len(text):,} characters")
         print(f"  years mentioned (most first): {years_mentioned(text)[:5]}")

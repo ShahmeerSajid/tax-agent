@@ -112,7 +112,7 @@ Every website we have actually extracted tax information from. Nothing planned o
 - **URL:** https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html
 - **Note:** the old address of this page now shows the 2027 edition, so we use the edition-specific address above.
 - **Purpose:** Federal basic personal amount (maximum, minimum and phase-down range), the Canada employment amount (1,501), the CPP and EI credit formulas (base CPP share 0.0495/0.0595, maximums 3,519.45 and 1,123.07), the enhanced CPP deduction, the rule that provinces use their lowest rate, the Manitoba high-income rule, and Ontario's surtax thresholds (5,818 and 7,446), tax reduction (300) and Health Premium bands.
-- **Stored in:** `data/tax_credits_2026.json` under `federal`, `employment_credits` and `note`; `data/tax_parameters_2026.json` under `ontario`.
+- **Stored in:** `data/tax_credits_2026.json` under `federal`, `employment_credits` and `note`; `data/tax_parameters_2026.json` under `ontario`. Watched by the agents for 2026 as `cra_t4127_payroll_formulas`.
 - **Code usage:**
   - `backend/credits.py`: `tax_after_basic_personal_credit()`, `employment_income_tax()`, `federal_bpa()`.
   - `backend/ontario.py`: `ontario_additions()`.
@@ -132,3 +132,10 @@ Every website we have actually extracted tax information from. Nothing planned o
 - **Purpose:** Newfoundland and Labrador's 2026 basic personal amount (13,094), announced April 29, 2026 and effective January 1, 2026.
 - **Stored in:** `data/tax_credits_2026.json` under `provinces.NL`.
 - **Code usage:** same as source 11.
+
+## 14. CRA: T4127 Payroll Deductions Formulas (January 2027, 124th edition)
+
+- **URL:** https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+- **Purpose:** 2027 figures for the draft 2027 year: federal basic personal amount formula, Manitoba BPA formula, provincial basic amounts and the Canada employment amount (Table 8.2), base and first additional CPP rates, YAMPE and CPP2 maximum (Tables 8.4 to 8.6), and Ontario's surtax, tax reduction and Health Premium (Ontario section). This address shows the current edition, so it is listed for 2027 only; source 11 is used for 2026.
+- **Stored in:** `data/tax_credits_2027.json` and `data/tax_parameters_2027.json` (only after Agent 2 verifies and you approve).
+- **Code usage:** watched by the agents as `cra_t4127_payroll_formulas` (`data/sources.yaml`, `urls_by_year` 2027): `backend/Agents/ingestion_agent.py`, `backend/Agents/verification_agent.py`.

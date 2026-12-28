@@ -3,7 +3,8 @@ This file holds the small shared helpers that every other tax module uses, so
 that the logic modules and the tool registry (tools.py) never repeat each
 other. It loads the tax rules (from the JSON file by default, or from the Neon
 database when RULES_SOURCE=db is set in .env) and the verified parameter file
-data/tax_parameters_2026.json, which stores only figures read from official
+data/tax_parameters_<year>.json (the year comes from backend/years.py), which
+stores only figures read from official
 Government of Canada pages together with their source links. It also validates
 inputs (amounts must be finite and not negative, years must be whole numbers
 in a sensible range), turns a city, a province name or a code into the
@@ -28,10 +29,11 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from backend.calculator import load_rules
+from backend.years import data_path, resolve_year
 
 load_dotenv()
 
-PARAMETERS_PATH = Path(__file__).parent.parent / "data" / "tax_parameters_2026.json"
+PARAMETERS_PATH = data_path("tax_parameters", 2026)
 
 PROVINCE_ALIASES = {
     "newfoundland": "NL",
@@ -138,8 +140,9 @@ CITY_TO_PROVINCE = {
 }
 
 INCLUDED_IN_RESULTS = [
-    "Federal and provincial/territorial bracket tax for the 2026 tax year.",
-    "CPP, CPP2 and EI amounts outside Quebec, from verified 2026 figures.",
+    "Federal and provincial/territorial bracket tax for the tax years that have data files "
+    "(list_available_tax_years shows them).",
+    "CPP, CPP2 and EI amounts outside Quebec, from verified figures for those years.",
     "RRSP, TFSA and capital gains figures from verified CRA pages.",
     "The basic personal amount credit (federal and all provinces except Quebec).",
     "Ontario surtax, Ontario tax reduction (without dependants) and Ontario Health Premium, "
@@ -162,7 +165,8 @@ NOT_INCLUDED_IN_RESULTS = [
     "The Quebec abatement on federal tax, so combined Quebec totals are not final.",
     "Dividends, the dividend tax credit, foreign income and other special income types.",
     "The principal residence exemption and the lifetime capital gains exemption.",
-    "Tax years other than 2026. Missing dependency: prior-year rules loaded into the database.",
+    "Tax years without data files. Each year needs its own verified data files, created "
+    "from approved agent proposals.",
     "Search of tax guides and CRA documents (RAG). Missing dependency: the "
     "document chunk table, embeddings and the ingestion pipeline are not built yet.",
     "Live checks of web pages. Source checks only compare links with the stored list "
@@ -170,20 +174,23 @@ NOT_INCLUDED_IN_RESULTS = [
 ]
 
 
-# Loads the tax brackets: from data/tax_rules_2026.json by default, or from the
-# Neon database when RULES_SOURCE=db is set in .env.
-def get_rules():
+# Loads the tax brackets of one tax year (the default year from .env when none
+# is given): from data/tax_rules_<year>.json, or from the Neon database when
+# RULES_SOURCE=db is set in .env. A draft year is refused unless allow_draft.
+def get_rules(year=None, allow_draft=False):
     if os.environ.get("RULES_SOURCE", "json").strip().lower() == "db":
         from backend.rules_db import load_rules_from_db
 
-        return load_rules_from_db()
-    return load_rules()
+        return load_rules_from_db(resolve_year(year, "tax_rules", allow_draft))
+    return load_rules(year=year, allow_draft=allow_draft)
 
 
-# Loads data/tax_parameters_2026.json (RRSP, TFSA, CPP, EI and capital gains
-# figures with their source pages) and returns it as a dictionary.
-def get_parameters():
-    with open(PARAMETERS_PATH) as f:
+# Loads data/tax_parameters_<year>.json (RRSP, TFSA, CPP, EI, capital gains
+# and Ontario figures with their source pages) for one tax year, the default
+# year when none is given, and returns it as a dictionary. A draft year is
+# refused unless allow_draft is True.
+def get_parameters(year=None, allow_draft=False):
+    with open(data_path("tax_parameters", resolve_year(year, "tax_parameters", allow_draft))) as f:
         return json.load(f)
 
 

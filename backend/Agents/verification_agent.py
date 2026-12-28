@@ -23,11 +23,11 @@ from datetime import datetime, timezone
 
 import httpx
 
-from backend.common import get_rules
 from backend.ingestion.extractor import second_read
 from backend.ingestion.fetcher import TIMEOUT_SECONDS, fetch_source_text, load_sources
-from backend.ingestion.parameters import load_data_files, second_read_parameters
+from backend.ingestion.parameters import data_for_year, second_read_parameters
 from backend.ingestion.proposals import load_proposals, set_status, subject
+from backend.ingestion.year_status import item_id, mark_confirmed
 from backend.ingestion.verifier import verify_parameter_proposal, verify_proposal
 
 
@@ -70,38 +70,48 @@ def safe_second_read_parameters(page_text, fields):
 
 # Runs the right set of checks for one proposal: bracket checks with a
 # second read of its jurisdiction, or value checks with the page's second
-# read of all its fields (cached so each page is read once).
+# read of all its fields (cached so each page is read once per year).
 def verify_one(proposal, page_text, sources, rules, data_files, cache):
     if proposal["target"] == "brackets":
         name = rules["jurisdictions"][proposal["jurisdiction"]]["name"]
         return verify_proposal(proposal, page_text, sources, rules, safe_second_read(page_text, name))
-    source_id = proposal["source_id"]
-    if source_id not in cache:
-        source = next((s for s in sources if s["id"] == source_id), {})
-        cache[source_id] = safe_second_read_parameters(page_text, source.get("fields", []))
-    return verify_parameter_proposal(proposal, page_text, sources, data_files, cache[source_id])
+    cache_key = (proposal["tax_year"], proposal["source_id"])
+    if cache_key not in cache:
+        source = next((s for s in sources if s["id"] == proposal["source_id"]), {})
+        cache[cache_key] = safe_second_read_parameters(page_text, source.get("fields", []))
+    return verify_parameter_proposal(proposal, page_text, sources, data_files, cache[cache_key])
 
 
-# Verifies every "new" proposal and stores the outcome on it. Returns a list
+# Verifies every "new" proposal, year by year: for each tax year it loads that
+# year's sources and data files, downloads the pages once, runs the checks and
+# stores the outcome on the proposal. Returns a list
 # of (proposal, outcome) pairs and a list of pages that could not be fetched.
 def run_verification():
-    sources, settings = load_sources()
-    rules = get_rules()
-    data_files = load_data_files()
-    cache = {}
+    years, cache, results, errors = {}, {}, [], {}
     pending = [p for p in load_proposals() if p["status"] == "new"]
-    pages, errors = fetch_pages({p["source_id"] for p in pending}, sources, settings)
-    results = []
-    for proposal in pending:
-        page_text = pages.get(proposal["source_id"])
-        if page_text is None:
-            continue
-        outcome = verify_one(proposal, page_text, sources, rules, data_files, cache)
-        failed = [c["name"] for c in outcome["checks"] if not c["passed"]]
-        note = "All checks passed." if not failed else "Failed: " + ", ".join(failed)
-        verification = {**outcome, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-        set_status(proposal["id"], outcome["status"], note, extra={"verification": verification})
-        results.append((proposal, outcome))
+    for year in sorted({p["tax_year"] for p in pending}):
+        sources, settings = load_sources(year)
+        of_year = [p for p in pending if p["tax_year"] == year]
+        pages, failed_pages = fetch_pages({p["source_id"] for p in of_year}, sources, settings)
+        errors.update({f"{source_id} ({year})": reason for source_id, reason in failed_pages.items()})
+        for proposal in of_year:
+            page_text = pages.get(proposal["source_id"])
+            if page_text is None:
+                continue
+            try:
+                rules, data_files = data_for_year(year, years)
+            except ValueError as error:
+                errors[f"{proposal['source_id']} ({year})"] = str(error)
+                continue
+            outcome = verify_one(proposal, page_text, sources, rules, data_files, cache)
+            failed = [c["name"] for c in outcome["checks"] if not c["passed"]]
+            note = "All checks passed." if not failed else "Failed: " + ", ".join(failed)
+            verification = {**outcome, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            set_status(proposal["id"], outcome["status"], note, extra={"verification": verification})
+            if proposal.get("confirm") and outcome["status"] == "verified":
+                set_status(proposal["id"], "confirmed", "Unchanged value confirmed against the page.")
+                mark_confirmed(year, item_id(proposal), proposal["source_url"], "checked by Agent 2")
+            results.append((proposal, outcome))
     return results, errors
 
 
@@ -111,14 +121,20 @@ def main():
     results, errors = run_verification()
     if not results and not errors:
         print("No new proposals to verify.")
+    confirmations = [(p, o) for p, o in results if p.get("confirm")]
+    if confirmations:
+        good = sum(1 for _, o in confirmations if o["status"] == "verified")
+        print(f"Confirmations of unchanged values: {good} confirmed, {len(confirmations) - good} not confirmed (listed below).")
     for proposal, outcome in results:
+        if proposal.get("confirm") and outcome["status"] == "verified":
+            continue
         print(f"\n[{proposal['id']}] {subject(proposal)} {proposal['target']}: {outcome['status'].upper()}")
         for check in outcome["checks"]:
             mark = "ok  " if check["passed"] else ("FAIL" if check["severity"] == "hard" else "WARN")
             print(f"  {mark} {check['name']}: {check['detail']}")
     for source_id, reason in errors.items():
         print(f"\n[{source_id}] could not fetch, proposals stay 'new' for next time: {reason}")
-    if any(o["status"] in ("verified", "flagged") for _, o in results):
+    if any(o["status"] in ("verified", "flagged") and not p.get("confirm") for p, o in results):
         print("\nNext: python -m backend.Agents.review")
 
 

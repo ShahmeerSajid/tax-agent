@@ -1,10 +1,15 @@
-# Allowlist of official pages the ingestion agent may read.
-# Only these pages are ever fetched. Each source says which tax year we expect
-# it to show and which part of our data it updates.
+# Allowlist of official pages the agents may read, written once for every
+# tax year. Only these pages are ever fetched. The agents fill in the year
+# they are working on (python -m backend.Agents.ingestion_agent --year 2027):
+# {year} becomes 2027 and {next_year} becomes 2028 wherever they appear in a
+# field's key, label or same_line. If a page shows a different year than the
+# one being checked, the agents warn and propose nothing.
 #   id:           short unique name
-#   url:          the exact public page (never a login page)
-#   tax_year:     the year our stored data is for; if the page shows another
-#                 year, the agent warns and proposes nothing
+#   url:          the exact public page (never a login page), when the same
+#                 address is updated every year
+#   urls_by_year: instead of url, one address per year for pages that get a
+#                 new address each year (for example a yearly edition);
+#                 a year with no entry simply skips that source
 #   target:       "brackets" (a list of brackets per jurisdiction) or
 #                 "parameters" (single values such as the CPP maximum)
 #   jurisdictions: for brackets, which codes to read from the page. Always put
@@ -13,86 +18,439 @@
 #   fields:       for parameters, each value to watch:
 #                   key: where it is stored, e.g. cpp.ympe
 #                   label: what Gemini should look for on the page
-#                   kind: amount (dollars) or percent (a rate such as 5.95)
+#                   kind: amount (dollars), percent (a rate written like 5.95)
+#                         or decimal (a rate written like 0.0475)
+#                   file: optional, the data file of this field if it differs
+#                         from the source's file
+#                   section / section_end: optional, the value must be inside
+#                         that part of the page (from the line with the section
+#                         text up to section_end, or up to the next "Table ...")
+#                   from_year / to_year: optional, only watch this field
+#                         for years in that range
 #                   same_line: optional text that must be on the same line as
-#                              the value (default: the tax year, because CRA
-#                              tables have one row per year)
+#                              the value (default: the year being checked,
+#                              because CRA tables have one row per year; ""
+#                              means anywhere in the section)
 
 sources:
   - id: cra_brackets_current_year
     url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years/current-year.html
-    tax_year: 2026
     target: brackets
     jurisdictions: ["federal", "NL", "PE", "NS", "NB", "ON", "MB", "SK", "AB", "BC", "YT", "NT", "NU"]
 
   - id: revenu_quebec_brackets
     url: https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/
-    tax_year: 2026
     target: brackets
     jurisdictions: ["QC"]
 
   - id: cra_cpp_rates
     url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html
-    tax_year: 2026
     target: parameters
     file: tax_parameters
     fields:
       - key: cpp.ympe
-        label: "2026 maximum annual pensionable earnings"
+        label: "{year} maximum annual pensionable earnings"
         kind: amount
       - key: cpp.basic_exemption
-        label: "2026 basic exemption amount"
+        label: "{year} basic exemption amount"
         kind: amount
       - key: cpp.employee_rate
-        label: "2026 employee and employer contribution rate (%)"
+        label: "{year} employee and employer contribution rate (%)"
         kind: percent
       - key: cpp.employee_max
-        label: "2026 maximum annual employee and employer contribution"
+        label: "{year} maximum annual employee and employer contribution"
         kind: amount
       - key: cpp.self_employed_max
-        label: "2026 maximum annual self-employed contribution"
+        label: "{year} maximum annual self-employed contribution"
         kind: amount
 
   - id: cra_ei_rates
     url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html
-    tax_year: 2026
     target: parameters
     file: tax_parameters
     fields:
       - key: ei.max_insurable_earnings
-        label: "2026 maximum annual insurable earnings"
+        label: "{year} maximum annual insurable earnings"
         kind: amount
       - key: ei.rate_outside_quebec
-        label: "2026 employee premium rate for provinces other than Quebec (per $100)"
+        label: "{year} employee premium rate for provinces other than Quebec (per $100)"
         kind: percent
       - key: ei.max_premium_outside_quebec
-        label: "2026 maximum annual employee premium for provinces other than Quebec"
+        label: "{year} maximum annual employee premium for provinces other than Quebec"
         kind: amount
       - key: ei.rate_quebec
-        label: "2026 employee premium rate for Quebec (per $100)"
+        label: "{year} employee premium rate for Quebec (per $100)"
         kind: percent
       - key: ei.max_premium_quebec
-        label: "2026 maximum annual employee premium for Quebec"
+        label: "{year} maximum annual employee premium for Quebec"
         kind: amount
 
   - id: cra_registered_plan_limits
     url: https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html
-    tax_year: 2026
     target: parameters
     file: tax_parameters
     fields:
-      - key: rrsp.dollar_limit_by_year.2026
-        label: "RRSP dollar limit in the row for the year 2026"
+      - key: rrsp.dollar_limit_by_year.{year}
+        label: "RRSP dollar limit in the row for the year {year}"
         kind: amount
-        same_line: "2026"
-      - key: rrsp.dollar_limit_by_year.2027
-        label: "RRSP dollar limit in the row for the year 2027"
+        same_line: "{year}"
+      - key: rrsp.dollar_limit_by_year.{next_year}
+        label: "RRSP dollar limit in the row for the year {next_year}"
         kind: amount
-        same_line: "2027"
-      - key: tfsa.annual_limit_by_year.2026
-        label: "TFSA dollar limit in the row for the year 2026"
+        same_line: "{next_year}"
+      - key: tfsa.annual_limit_by_year.{year}
+        label: "TFSA dollar limit in the row for the year {year}"
         kind: amount
-        same_line: "2026"
+        same_line: "{year}"
+
+  - id: cra_t4127_payroll_formulas
+    urls_by_year:
+      2026: https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html
+      2027: https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+    target: parameters
+    file: tax_credits
+    fields:
+      - key: federal.bpa_max
+        label: "Federal Basic Personal Amount (BPAF) when net income is at or below the lower threshold (the maximum BPAF)"
+        kind: amount
+        section: "Federal Basic Personal Amount (BPAF) Formula"
+        section_end: "Manitoba Basic Personal Amount (BPAMB) Formula"
+        same_line: ""
+      - key: federal.bpa_min
+        label: "Federal Basic Personal Amount (BPAF) when net income is at or above the upper threshold (the minimum BPAF)"
+        kind: amount
+        section: "Federal Basic Personal Amount (BPAF) Formula"
+        section_end: "Manitoba Basic Personal Amount (BPAMB) Formula"
+        same_line: ""
+      - key: federal.phase_start_net_income
+        label: "Net income (NI) threshold at or below which the maximum BPAF applies (lower threshold of the BPAF formula)"
+        kind: amount
+        section: "Federal Basic Personal Amount (BPAF) Formula"
+        section_end: "Manitoba Basic Personal Amount (BPAMB) Formula"
+        same_line: ""
+      - key: federal.phase_end_net_income
+        label: "Net income (NI) threshold at or above which the minimum BPAF applies (upper threshold of the BPAF formula)"
+        kind: amount
+        section: "Federal Basic Personal Amount (BPAF) Formula"
+        section_end: "Manitoba Basic Personal Amount (BPAMB) Formula"
+        same_line: ""
+      - key: provinces.MB.bpa
+        label: "Manitoba Basic Personal Amount (BPAMB) when net income is at or below the lower threshold"
+        kind: amount
+        section: "Manitoba Basic Personal Amount (BPAMB) Formula"
+        section_end: "Yukon Basic Personal Amount (BPAYT) Formula"
+        same_line: ""
+      - key: provinces.MB.applied_up_to_net_income
+        label: "Net income (NI) threshold at or below which the full BPAMB applies (lower threshold of the BPAMB formula)"
+        kind: amount
+        section: "Manitoba Basic Personal Amount (BPAMB) Formula"
+        section_end: "Yukon Basic Personal Amount (BPAYT) Formula"
+        same_line: ""
+      - key: provinces.MB.reduced_to_zero_between.0
+        label: "Lower net income (NI) threshold of the BPAMB formula, where BPAMB starts to decrease"
+        kind: amount
+        section: "Manitoba Basic Personal Amount (BPAMB) Formula"
+        section_end: "Yukon Basic Personal Amount (BPAYT) Formula"
+        same_line: ""
+      - key: provinces.MB.reduced_to_zero_between.1
+        label: "Upper net income (NI) threshold of the BPAMB formula, at or above which BPAMB is $0"
+        kind: amount
+        section: "Manitoba Basic Personal Amount (BPAMB) Formula"
+        section_end: "Yukon Basic Personal Amount (BPAYT) Formula"
+        same_line: ""
+      - key: employment_credits.canada_employment_amount
+        label: "Canada employment amount: the number in the CEA column of the Federal row of the table 'Other rates and amounts for {year}' (columns are Basic amount, Index rate, LCP rate, LCP amount, CEA; do not take the LCP amount)"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "Federal"
+      - key: provinces.AB.bpa
+        label: "Basic amount (basic personal amount) in the AB (Alberta) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "AB"
+      - key: provinces.BC.bpa
+        label: "Basic amount (basic personal amount) in the BC (British Columbia) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "BC"
+      - key: provinces.NB.bpa
+        label: "Basic amount (basic personal amount) in the NB (New Brunswick) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "NB"
+      # Payroll tables can show a part-year (prorated) amount when a province
+      # changes its BPA mid-year, as Newfoundland and Labrador did in 2026
+      # (payroll 11,188 then 15,000; annual return 13,094). So NL is only
+      # read from this page from 2027 on.
+      - key: provinces.NL.bpa
+        from_year: 2027
+        label: "Basic amount (basic personal amount) in the NL (Newfoundland and Labrador) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "NL"
+      - key: provinces.NS.bpa
+        label: "Basic amount (basic personal amount) in the NS (Nova Scotia) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "NS"
+      - key: provinces.NT.bpa
+        label: "Basic amount (basic personal amount) in the NT (Northwest Territories) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "NT"
+      - key: provinces.NU.bpa
+        label: "Basic amount (basic personal amount) in the NU (Nunavut) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "NU"
+      - key: provinces.ON.bpa
+        label: "Basic amount (basic personal amount) in the ON (Ontario) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "ON"
+      - key: provinces.PE.bpa
+        label: "Basic amount (basic personal amount) in the PE (Prince Edward Island) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "PE"
+      - key: provinces.SK.bpa
+        label: "Basic amount (basic personal amount) in the SK (Saskatchewan) row of the table 'Other rates and amounts for {year}'"
+        kind: amount
+        section: "Other rates and amounts for {year}"
+        same_line: "SK"
+      - key: employment_credits.cpp_base_rate
+        file: tax_credits
+        label: "Base employee and employer contribution rate in the CPP (Canada except QC) row of the table 'Base Canada Pension Plan / Quebec Pension Plan {year} rates and amounts'"
+        kind: decimal
+        section: "Base Canada Pension Plan / Quebec Pension Plan {year} rates and amounts"
+        same_line: "CPP (Canada except QC)"
+      - key: employment_credits.cpp_first_additional_rate
+        file: tax_credits
+        label: "First additional employee and employer contribution rate in the CPP (Canada except QC) row of the table 'First additional Canada Pension Plan / Quebec Pension Plan {year} rates and amounts'"
+        kind: decimal
+        section: "First additional Canada Pension Plan / Quebec Pension Plan {year} rates and amounts"
+        same_line: "CPP (Canada except QC)"
+      - key: cpp.yampe
+        file: tax_parameters
+        label: "Year's Additional Maximum Pensionable Earnings (YAMPE) in the CPP (Canada except QC) row of the table 'Second additional Canada Pension Plan / Quebec Pension Plan {year} rates and amounts'"
+        kind: amount
+        section: "Second additional Canada Pension Plan / Quebec Pension Plan {year} rates and amounts"
+        same_line: "CPP (Canada except QC)"
+      - key: cpp.cpp2_employee_rate
+        file: tax_parameters
+        label: "Second additional employee and employer contribution rate in the CPP (Canada except QC) row of the table 'Second additional Canada Pension Plan / Quebec Pension Plan {year} rates and amounts'"
+        kind: decimal
+        section: "Second additional Canada Pension Plan / Quebec Pension Plan {year} rates and amounts"
+        same_line: "CPP (Canada except QC)"
+      - key: cpp.cpp2_employee_max
+        file: tax_parameters
+        label: "Maximum second additional employee and employer contribution in the CPP (Canada except QC) row of the table 'Second additional Canada Pension Plan / Quebec Pension Plan {year} rates and amounts'"
+        kind: amount
+        section: "Second additional Canada Pension Plan / Quebec Pension Plan {year} rates and amounts"
+        same_line: "CPP (Canada except QC)"
+      - key: ontario.surtax.first_threshold
+        file: tax_parameters
+        label: "Ontario surtax V1: the first T4 threshold (V1 is $0 where T4 is at or below it)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.surtax.first_rate
+        file: tax_parameters
+        label: "Ontario surtax V1: the first rate, applied to T4 above the first threshold (e.g. 0.20)"
+        kind: decimal
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.surtax.second_threshold
+        file: tax_parameters
+        label: "Ontario surtax V1: the second T4 threshold, above which the second rate is added"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.surtax.second_rate
+        file: tax_parameters
+        label: "Ontario surtax V1: the second rate, applied to T4 above the second threshold (e.g. 0.36)"
+        kind: decimal
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.tax_reduction.basic_amount
+        file: tax_parameters
+        label: "Ontario tax reduction S: the basic dollar amount inside [2 × ($amount + Y)]"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: "Y"
+      - key: ontario.tax_reduction.amount_per_dependant
+        file: tax_parameters
+        label: "Ontario tax reduction: the dollar amount per dependant in factor Y"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: "dependants"
+      - key: ontario.health_premium.0.over
+        file: tax_parameters
+        label: "Ontario Health Premium V2, first income band (the first 'Where ... < A' line, counting from the band that starts at $20,000): the income A above which this band starts"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.0.up_to
+        file: tax_parameters
+        label: "Ontario Health Premium V2, first income band (the first 'Where ... < A' line, counting from the band that starts at $20,000): the income A at or below which this band ends"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.0.rate
+        file: tax_parameters
+        label: "Ontario Health Premium V2, first income band (the first 'Where ... < A' line, counting from the band that starts at $20,000): the rate applied to the income above the band start, in option (ii) (e.g. 0.06 or 0.25)"
+        kind: decimal
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.0.cap
+        file: tax_parameters
+        label: "Ontario Health Premium V2, first income band (the first 'Where ... < A' line, counting from the band that starts at $20,000): the dollar maximum in option (i)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.1.over
+        file: tax_parameters
+        label: "Ontario Health Premium V2, second income band (the second 'Where ... < A' line, counting from the band that starts at $20,000): the income A above which this band starts"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.1.up_to
+        file: tax_parameters
+        label: "Ontario Health Premium V2, second income band (the second 'Where ... < A' line, counting from the band that starts at $20,000): the income A at or below which this band ends"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.1.base
+        file: tax_parameters
+        label: "Ontario Health Premium V2, second income band (the second 'Where ... < A' line, counting from the band that starts at $20,000): the dollar amount added before the rate, in option (ii)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.1.rate
+        file: tax_parameters
+        label: "Ontario Health Premium V2, second income band (the second 'Where ... < A' line, counting from the band that starts at $20,000): the rate applied to the income above the band start, in option (ii) (e.g. 0.06 or 0.25)"
+        kind: decimal
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.1.cap
+        file: tax_parameters
+        label: "Ontario Health Premium V2, second income band (the second 'Where ... < A' line, counting from the band that starts at $20,000): the dollar maximum in option (i)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.2.over
+        file: tax_parameters
+        label: "Ontario Health Premium V2, third income band (the third 'Where ... < A' line, counting from the band that starts at $20,000): the income A above which this band starts"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.2.up_to
+        file: tax_parameters
+        label: "Ontario Health Premium V2, third income band (the third 'Where ... < A' line, counting from the band that starts at $20,000): the income A at or below which this band ends"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.2.base
+        file: tax_parameters
+        label: "Ontario Health Premium V2, third income band (the third 'Where ... < A' line, counting from the band that starts at $20,000): the dollar amount added before the rate, in option (ii)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.2.rate
+        file: tax_parameters
+        label: "Ontario Health Premium V2, third income band (the third 'Where ... < A' line, counting from the band that starts at $20,000): the rate applied to the income above the band start, in option (ii) (e.g. 0.06 or 0.25)"
+        kind: decimal
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.2.cap
+        file: tax_parameters
+        label: "Ontario Health Premium V2, third income band (the third 'Where ... < A' line, counting from the band that starts at $20,000): the dollar maximum in option (i)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.3.over
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fourth income band (the fourth 'Where ... < A' line, counting from the band that starts at $20,000): the income A above which this band starts"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.3.up_to
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fourth income band (the fourth 'Where ... < A' line, counting from the band that starts at $20,000): the income A at or below which this band ends"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.3.base
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fourth income band (the fourth 'Where ... < A' line, counting from the band that starts at $20,000): the dollar amount added before the rate, in option (ii)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.3.rate
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fourth income band (the fourth 'Where ... < A' line, counting from the band that starts at $20,000): the rate applied to the income above the band start, in option (ii) (e.g. 0.06 or 0.25)"
+        kind: decimal
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.3.cap
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fourth income band (the fourth 'Where ... < A' line, counting from the band that starts at $20,000): the dollar maximum in option (i)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.4.over
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fifth income band (the fifth 'Where ... < A' line, counting from the band that starts at $20,000): the income A above which this band starts"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.4.base
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fifth income band (the fifth 'Where ... < A' line, counting from the band that starts at $20,000): the dollar amount added before the rate, in option (ii)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.4.rate
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fifth income band (the fifth 'Where ... < A' line, counting from the band that starts at $20,000): the rate applied to the income above the band start, in option (ii) (e.g. 0.06 or 0.25)"
+        kind: decimal
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
+      - key: ontario.health_premium.4.cap
+        file: tax_parameters
+        label: "Ontario Health Premium V2, fifth income band (the fifth 'Where ... < A' line, counting from the band that starts at $20,000): the dollar maximum in option (i)"
+        kind: amount
+        section: "Ontario"
+        section_end: "Quebec"
+        same_line: ""
 
 settings:
   allowed_domains: [canada.ca, gc.ca, revenuquebec.ca]

@@ -49,3 +49,54 @@ def test_user_agent_only_for_chosen_sources(monkeypatch):
     monkeypatch.setenv("SCRAPER_USER_AGENT_SOURCES", "revenu_quebec_brackets")
     assert user_agent_for({"id": "revenu_quebec_brackets"}, settings) == "Mozilla/5.0"
     assert user_agent_for({"id": "cra_brackets_current_year"}, settings) == "RatiosTaxBot"
+
+
+# A template is filled in for the requested year: {year} and {next_year} in
+# keys, labels and same_line, and tax_year is added.
+def test_render_source_fills_year():
+    from backend.ingestion.fetcher import render_source
+    template = {
+        "id": "limits", "url": "https://www.canada.ca/x", "target": "parameters", "file": "tax_parameters",
+        "fields": [{"key": "rrsp.dollar_limit_by_year.{next_year}", "label": "RRSP {next_year}", "kind": "amount", "same_line": "{next_year}"}],
+    }
+    source = render_source(template, 2027)
+    assert source["tax_year"] == 2027
+    assert source["fields"][0] == {"key": "rrsp.dollar_limit_by_year.2028", "label": "RRSP 2028", "kind": "amount", "same_line": "2028"}
+
+
+# A page with one address per year is skipped for a year it does not list.
+def test_render_source_urls_by_year():
+    from backend.ingestion.fetcher import render_source
+    template = {"id": "t4127", "urls_by_year": {2026: "https://www.canada.ca/2026.html"}, "target": "brackets", "jurisdictions": ["ON"]}
+    assert render_source(template, 2026)["url"] == "https://www.canada.ca/2026.html"
+    assert render_source(template, 2027) is None
+
+
+# The real sources.yaml loads for several years, with the year filled in.
+def test_sources_for_two_years():
+    for year in (2026, 2027):
+        sources, _ = load_sources(year)
+        assert all(s["tax_year"] == year for s in sources)
+        texts = [str(v) for s in sources for f in s.get("fields", []) for v in f.values()]
+        assert texts and not any("{" in text for text in texts)
+        cpp = next(s for s in sources if s["id"] == "cra_cpp_rates")
+        assert all(str(year) in f["label"] for f in cpp["fields"])
+
+
+# --year is read from a command line; a bad value is refused.
+def test_year_from_args():
+    import pytest
+    from backend.years import year_from_args
+    assert year_from_args(["x", "--year", "2027"]) == 2027
+    assert year_from_args(["x"]) is None
+    with pytest.raises(ValueError):
+        year_from_args(["x", "--year", "soon"])
+
+
+# A field with from_year is left out for earlier years.
+def test_from_year():
+    from backend.ingestion.fetcher import render_source
+    template = {"id": "t", "url": "https://www.canada.ca/x", "target": "parameters", "file": "tax_credits",
+                "fields": [{"key": "provinces.NL.bpa", "label": "NL", "kind": "amount", "from_year": 2027}]}
+    assert render_source(template, 2026)["fields"] == []
+    assert render_source(template, 2027)["fields"][0]["key"] == "provinces.NL.bpa"

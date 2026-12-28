@@ -13,9 +13,10 @@ first checks that the stored value is still the "old" value the proposal was
 built from; if the data changed in the meantime, the proposal is marked
 "stale" and nothing is written. The same change is never saved twice while an
 earlier copy is still waiting for a decision. Two kinds are supported:
-bracket changes (written to data/tax_rules_2026.json) and single values
-("parameters", written to tax_parameters_2026.json or tax_credits_2026.json at
-their key, such as cpp.ympe).
+bracket changes (written to data/tax_rules_<year>.json) and single values
+("parameters", written to tax_parameters_<year>.json or tax_credits_<year>.json
+at their key, such as cpp.ympe), always in the files of the proposal's own
+tax year.
 """
 
 import json
@@ -23,7 +24,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from backend.calculator import RULES_PATH
+from backend.ingestion.year_status import item_id, mark_confirmed
+from backend.years import data_path
 
 PROPOSALS_PATH = Path(__file__).parent.parent.parent / "data" / "proposals.json"
 OPEN_STATUSES = ("new", "verified", "flagged")
@@ -136,8 +138,10 @@ def _apply_brackets(proposal, rules_path):
 
 
 # Writes an approved single-value proposal into its data file. Returns False
-# if the stored value is no longer the "old" value; otherwise sets the value
-# and adds the source page to that section's source list if it is missing.
+# if the stored value is no longer the "old" value (for a new entry, old is
+# None and the key must still be absent); otherwise sets the value (creating
+# a new year in a "by year" table if needed) and adds the source page to that
+# section's source list if it is missing.
 def _apply_parameter(proposal, data_paths):
     from backend.ingestion.parameters import get_by_key, same_value, set_by_key
 
@@ -146,9 +150,15 @@ def _apply_parameter(proposal, data_paths):
         data = json.load(f)
     if data["tax_year"] != proposal["tax_year"]:
         raise ValueError("The proposal is for a different tax year than the data file")
-    if not same_value(get_by_key(data, proposal["key"]), proposal["old"]):
+    if proposal["old"] is None:
+        try:
+            get_by_key(data, proposal["key"])
+            return False
+        except KeyError:
+            pass
+    elif not same_value(get_by_key(data, proposal["key"]), proposal["old"]):
         return False
-    set_by_key(data, proposal["key"], proposal["new"])
+    set_by_key(data, proposal["key"], proposal["new"], create=proposal["old"] is None)
     section = data.get(proposal["key"].split(".")[0], {})
     if isinstance(section, dict) and isinstance(section.get("source_urls"), list):
         if proposal["source_url"] not in section["source_urls"]:
@@ -157,32 +167,36 @@ def _apply_parameter(proposal, data_paths):
     return True
 
 
-# Returns where each data file lives, so a test can pass temporary copies.
-def default_data_paths():
-    from backend.common import PARAMETERS_PATH
-    from backend.credits import CREDITS_PATH
-
-    return {"tax_parameters": PARAMETERS_PATH, "tax_credits": CREDITS_PATH}
+# Returns where each data file of one tax year lives, so a test can pass
+# temporary copies instead.
+def default_data_paths(year):
+    return {"tax_parameters": data_path("tax_parameters", year), "tax_credits": data_path("tax_credits", year)}
 
 
-# Applies an approved proposal (brackets or a single value). It refuses a
+# Applies an approved proposal (brackets or a single value) to the data files
+# of the proposal's own tax year. It refuses a
 # proposal that is not open (rejected, stale, declined or already approved).
 # If the stored value is no longer the proposal's "old" value, it marks the
-# proposal "stale" and writes nothing. On success it marks it "approved".
-def apply_proposal(proposal_id, path=PROPOSALS_PATH, rules_path=RULES_PATH, data_paths=None):
+# proposal "stale" and writes nothing. On success it marks it "approved" and,
+# for a draft year, marks the value confirmed in the year's status file.
+def apply_proposal(proposal_id, path=PROPOSALS_PATH, rules_path=None, data_paths=None):
     proposal = next((p for p in load_proposals(path) if p["id"] == proposal_id), None)
     if proposal is None:
         raise ValueError(f"No proposal with id {proposal_id}")
     if proposal["status"] not in OPEN_STATUSES:
         raise ValueError(f"Proposal {proposal_id} is '{proposal['status']}' and cannot be applied")
+    if proposal.get("confirm"):
+        raise ValueError(f"Proposal {proposal_id} is a confirmation; it changes nothing and is not applied")
+    year = proposal["tax_year"]
     if proposal["target"] == "brackets":
-        applied = _apply_brackets(proposal, rules_path)
+        applied = _apply_brackets(proposal, rules_path or data_path("tax_rules", year))
     elif proposal["target"] == "parameter":
-        applied = _apply_parameter(proposal, data_paths or default_data_paths())
+        applied = _apply_parameter(proposal, data_paths or default_data_paths(year))
     else:
         raise ValueError(f"Applying '{proposal['target']}' changes is not supported")
     if not applied:
         set_status(proposal_id, "stale", "Stored value changed since the proposal was made.", path)
         return False
     set_status(proposal_id, "approved", "Applied to the data file.", path)
+    mark_confirmed(year, item_id(proposal), proposal["source_url"], "approved change")
     return True

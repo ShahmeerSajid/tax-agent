@@ -241,3 +241,29 @@ def test_quebec_page_verified():
 def test_quebec_made_up_top_rate_rejected():
     proposal, rules = make_case("QC", QC_BRACKETS, with_rate(QC_BRACKETS, 3, 0.26), source="qc")
     assert run(proposal, rules, page=QC_PAGE)["status"] == "rejected"
+
+
+# Sections: a value is searched only between its section's start and end, so
+# the same number elsewhere on the page (another year's table) does not count.
+def test_section_lines_and_same_line():
+    from backend.ingestion.verifier import check_value_same_line, section_lines
+    page = [
+        "Ontario", "V1", "Where T4 ≤ $5,940", "(ii) [2 × ($306 + Y)] – [T4 + V1]", "Quebec",
+        "Table 8.2 Other rates and amounts for 2027", "Table 8.2 Other rates and amounts for 2027", "ON | 13,261 | 0.021",
+        "Table 8.3 Something else",
+        "Table 8.23 Other rates and amounts for 2026", "ON | 12,989 | 0.019",
+    ]
+    assert section_lines(page, "Ontario", "Quebec") == page[:4]
+    assert section_lines(page, "Other rates and amounts for 2027") == page[5:8]
+    proposal = {"key": "provinces.ON.bpa", "kind": "amount", "new": 13261}
+    assert check_value_same_line(proposal, page, "ON", "Other rates and amounts for 2027").passed
+    old = {"key": "provinces.ON.bpa", "kind": "amount", "new": 12989}
+    assert not check_value_same_line(old, page, "ON", "Other rates and amounts for 2027").passed
+    assert check_value_same_line({"key": "x", "kind": "amount", "new": 306}, page, "Y", "Ontario", "Quebec").passed
+    assert not check_value_same_line({"key": "x", "kind": "amount", "new": 5940}, page, "", "Missing section").passed
+
+
+# A decimal rate (written 0.0475 on the page) is stored as written.
+def test_decimal_kind():
+    from backend.ingestion.parameters import as_written, to_stored
+    assert to_stored("decimal", 0.0475) == 0.0475 and as_written("decimal", 0.0475) == 0.0475

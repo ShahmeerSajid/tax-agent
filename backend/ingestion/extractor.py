@@ -22,7 +22,7 @@ and you approve each change.
 
 from pydantic import BaseModel, Field
 
-from backend.llm import get_model
+from backend.llm import get_model, get_verify_model
 
 INSTRUCTIONS = """You copy Canadian income tax brackets from an official page.
 Rules:
@@ -92,12 +92,12 @@ def extract_brackets(page_text, jurisdictions):
     return model.invoke(prompt)
 
 
-# Second, independent read used by Agent 2: asks Gemini, with a different
-# prompt and for one jurisdiction only, to copy that jurisdiction's table.
+# Second, independent read used by Agent 2: asks a different Gemini model
+# (see get_verify_model), with a different prompt and for one jurisdiction only, to copy that jurisdiction's table.
 # Returns (tax_year, brackets in our JSON format) so it can be compared with
 # the proposal.
 def second_read(page_text, name):
-    model = get_model().with_structured_output(SingleJurisdictionRead)
+    model = get_verify_model().with_structured_output(SingleJurisdictionRead)
     result = model.invoke(SECOND_READ_INSTRUCTIONS.format(name=name, page_text=page_text))
     return result.tax_year, to_rule_brackets(result.brackets)
 

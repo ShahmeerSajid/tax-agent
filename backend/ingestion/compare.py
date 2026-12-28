@@ -35,8 +35,10 @@ def same_brackets(old, new):
 # Compares the brackets Gemini read from one page with the stored rules.
 # Returns (changes, warnings): a change for each jurisdiction whose brackets
 # differ, and a warning for a wrong page year, a missing jurisdiction or
-# brackets that fail the sanity checks.
-def compare_brackets(source, extracted, rules):
+# brackets that fail the sanity checks. With confirm=True (used while a new
+# year is a draft), unchanged brackets also become a "confirmation" (confirm:
+# True), so Agent 2 can check them against the page.
+def compare_brackets(source, extracted, rules, confirm=False):
     changes, warnings = [], []
     if extracted.tax_year != source["tax_year"]:
         warnings.append(
@@ -56,16 +58,19 @@ def compare_brackets(source, extracted, rules):
             warnings.append(f"{source['id']}: {code} brackets look wrong ({'; '.join(problems)}); stored values kept.")
             continue
         old = rules["jurisdictions"][code]["brackets"]
-        if not same_brackets(old, new):
-            changes.append(
-                {
-                    "source_id": source["id"],
-                    "source_url": source["url"],
-                    "tax_year": source["tax_year"],
-                    "target": "brackets",
-                    "jurisdiction": code,
-                    "old": old,
-                    "new": new,
-                }
-            )
+        unchanged = same_brackets(old, new)
+        if unchanged and not confirm:
+            continue
+        change = {
+            "source_id": source["id"],
+            "source_url": source["url"],
+            "tax_year": source["tax_year"],
+            "target": "brackets",
+            "jurisdiction": code,
+            "old": old,
+            "new": new,
+        }
+        if unchanged:
+            change["confirm"] = True
+        changes.append(change)
     return changes, warnings

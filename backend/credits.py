@@ -13,7 +13,7 @@ Yukon only). It also returns the take-home pay.
 
 We need this because bracket tax alone overstates what an employee really
 pays, and the AI must never subtract credits itself. Every amount and rule is
-read from data/tax_credits_2026.json and data/tax_parameters_2026.json, which
+read from data/tax_credits_<year>.json and data/tax_parameters_<year>.json, which
 store the official CRA pages (T4127 payroll formulas, T4032 tables). Only
 verified credits are applied. Quebec is not supported (it has QPP, QPIP and
 its own credits), and for Manitoba incomes above 200,000 the provincial BPA is
@@ -24,14 +24,14 @@ and so on) are still not included, and the result says so.
 """
 
 import json
-from pathlib import Path
 
 from backend.calculator import calculate_tax
 from backend.common import caveats, check_amount, finish, get_parameters, get_rules, normalize_province
 from backend.ontario import REDUCTION_NOTE, ontario_additions
 from backend.payroll import _cpp_employee
+from backend.years import data_path, resolve_year
 
-CREDITS_PATH = Path(__file__).parent.parent / "data" / "tax_credits_2026.json"
+CREDITS_PATH = data_path("tax_credits", 2026)
 
 OTHER_CREDITS_NOTE = (
     "Only the basic personal amount credit is applied. Other credits (Canada employment "
@@ -44,9 +44,14 @@ EMPLOYEE_NOTES = [
 ]
 
 
-# Reads data/tax_credits_2026.json (basic personal amounts, employment credit
-# figures and their source pages) and returns it as a dictionary.
-def load_credits(path=CREDITS_PATH):
+# Reads data/tax_credits_<year>.json (basic personal amounts, employment
+# credit figures and their source pages) and returns it as a dictionary. With
+# a path, that exact file is read; otherwise the file of the given year, or of
+# the default year when no year is given. A draft year is refused unless
+# allow_draft is True.
+def load_credits(path=None, year=None, allow_draft=False):
+    if path is None:
+        path = data_path("tax_credits", resolve_year(year, "tax_credits", allow_draft))
     with open(path) as f:
         return json.load(f)
 

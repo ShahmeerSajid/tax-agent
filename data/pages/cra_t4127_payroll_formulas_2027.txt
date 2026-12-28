@@ -1,0 +1,1710 @@
+Payroll Deductions Formulas - 124th Edition Effective
+January 1, 2027
+T4127(E) Rev. 27 (26/11)
+La version française de cette publication est intitulée Formules pour le calcul des retenues sur la paie – 124
+e
+édition.
+Is this guide for you?
+Use this guide if you are a payroll software provider or a company which develops its own in-house payroll solution.
+This guide has the formulas you need to determine federal, provincial (except Quebec), and territorial income taxes, Canada Pension Plan (CPP) contributions, and employment insurance (EI) premium deductions. The formulas also let you calculate payroll deductions for income sources such as commission, pension, bonuses, and retroactive pay increases.
+The formulas used in this guide to calculate statutory deductions have been approved for purposes of the Income Tax Act, the Canada Pension Plan, and the Employment Insurance Act, as well as their related regulations and any amendments proposed to these acts.
+For more information on income amounts that are subject to payroll deductions, visit
+canada.ca/payroll
+.
+If you have questions about the formulas in this guide, visit
+canada.ca/taxes
+.
+Distribution of this guide
+This guide is available in electronic format only.
+Electronic mailing lists – more ways to serve you!
+We provide an electronic service that can notify you immediately, free of charge, of any changes for payroll deductions.
+To subscribe, go to
+canada.ca/cra-email-lists
+and enter your business’s email address for each mailing list that you want to join.
+Payroll Deductions Online Calculator
+You can use the Payroll Deductions Online Calculator (PDOC) to verify your payroll deductions in most commonly occurring situations. The formulas provided in this guide produce results that are generally
+more precise than those obtained by using PDOC.
+The calculator includes an option to help you make sure that enough Canada Pension Plan contributions and employment insurance premiums have been withheld for full-year employees.
+It calculates payroll deductions for the most common pay periods, as well as the deductions for the applicable province (except Quebec) or territory. The calculation is based on exact salary figures.
+PDOC is available at
+canada.ca/pdoc
+.
+Payroll Deductions Tables
+The tax deductions for Canada Pension Plan contributions are imbedded in the tables of the guides T4032, Payroll Deductions Tables and T4008, Payroll Deductions Supplementary Tables. The users are not required to take any additional steps to include this deduction.
+See the publications
+T4032, Payroll Deductions Tables
+and
+T4008, Payroll Deductions Supplementary Tables
+for more details.
+You can choose to print only the pages or information that you need. For more information on payroll, see our webpage at
+canada.ca/payroll
+.
+What’s new for January 1, 2027?
+This guide reflects some income tax changes recently announced which, if enacted as proposed, would be effective
+January 1, 2027
+. We recommend that you use the PDOC, the publication T4032 Payroll Deductions Tables, or the publication T4008 Payroll Deductions Supplementary Tables, and the formulas in this guide for withholding, starting with your first payroll in 2027.
+Indexing
+For all federal and provincial or territorial indexed amounts for Income tax, Canada Pension Plan (CPP), Quebec Pension Plan (QPP), and Employment Insurance (EI), refer to Chapter 8. Information on provinces and territories that do not use indexing is also available in Chapter 8. Unless specified otherwise, indexing means that the values are adjusted based on changes to the Consumer Price Index (CPI).
+Federal Changes
+Canada Pension Plan (CPP)
+On April 28, 2026, the Government of Canada announced the reduction of the base CPP contribution rate from 9.90% to 9.50%, effective January 1, 2027. This means that for employees and employers, the base contribution rate will decrease from 4.95% to 4.75%. The first additional contribution rate and second additional contribution rate will not be impacted.
+Provincial and Territorial Changes
+Below are the provincial and territorial tax changes effective January 1, 2027. The current and previous year’s figures for the most used rates, amounts, and claim codes can be found in Chapter 8.
+British Columbia
+On February 17, 2026, the Government of British Columbia announced that for 2027 to 2030 taxation years, indexation for personal income tax brackets, and NRTCs is temporarily paused at their 2026 levels, except for the Renter’s tax credit. Indexation will resume for 2031 and subsequent taxation years.
+Newfoundland and Labrador
+The Government of Newfoundland and Labrador announced an increase to the Basic Personal amount (BPA) from $11,188 to $13,094, effective January 1, 2026. For 2027, the BPA is increased to $15,000 plus indexation, resulting in a BPA of $15,495. In subsequent years, normal annual indexation will resume.
+Chapter 1 – General information
+Rounding procedures
+For all mathematical calculations in this guide, use the following rounding rules except when we specify otherwise.
+For income tax deductions
+If the figure calculated for an employee’s income tax deduction for a certain pay period has three or more digits after the decimal point, increase the second digit after the decimal point by one if the third digit is five or more, and drop the third digit. If the third digit after the decimal point is less than five, drop the third digit.
+For Canada Pension Plan (CPP) basic exemption and contributions
+Determine an employee’s basic exemption for a pay period by dividing the annual basic exemption by the number of pay periods in the calendar year. If the figure has three or more digits after the decimal point, drop the third digit after the decimal point. See Table 6.1 for the most commonly occurring pay periods.
+When the employee’s contribution to CPP/CPP2 for the pay period has three or more digits after the decimal point, increase the second digit after the decimal point by one if the third digit is five or more, and drop the third digit. If the third digit after the decimal point is less than five, drop the third digit.
+Rate ratios in the formulas are part of the calculation and should not be rounded.
+For Employment Insurance (EI) premiums
+When the employee’s or employer’s EI premium for the pay period has three or more digits after the decimal point, increase the second digit by one if the third digit is five or more, and drop the third digit. If the third digit after the decimal point is less than five, drop the third digit.
+Tax Deductions Comparison
+When the tax deductions amount using Option 1 in this guide is compared to the tax deductions amount in the publication T4032, Payroll Deductions Tables or the T4008 Payroll Deductions Supplementary Tables, the amounts will not necessarily be the same. Any difference results from the fact that the amounts in the T4032 and T4008 are based on:
+the mid-point of the range of remuneration under the “Pay” column;
+the federal tax credit for Canada Pension Plan or Quebec Pension Plan contributions and employment insurance premium deductions is based on the amount determined in item i);
+the mid-point of the “Claim code” amounts on federal, provincial, and territorial TD1 forms is used, except for code 1 where the actual basic personal non-refundable tax credit amount is used. For claim code 0, no personal tax credits amounts are used when calculating the tax deduction amounts.
+See the details in the “Who should use this guide?” section of the T4032, Payroll Deductions Tables, to find out if you can use the tables.
+Chapter 2 – Personal tax credits returns (Form TD1)
+To determine Total federal Claim (TC), use the total claim amount on Form TD1. If a current year Form TD1 has not been provided, employers are to update TC at the beginning of each year by using either indexing or claim codes.
+To determine provincial or territorial total claim (TCP), use the total claim amount on the appropriate provincial or territorial Form TD1. If a current year provincial or territorial Form TD1 has not been provided, employers are to update TCP at the beginning of each year using either indexing or claim codes.
+Since claim codes use a mid-point in a range, indexing is considered more accurate.
+A separate worksheet, TD1-WS, is available for employees or pensioners who want to calculate partial claims for some of the federal personal tax credits amounts. Provincial and territorial worksheets are available to calculate partial claims for some of the provincial and territorial personal tax credits.
+Option 1 – Indexing of Personal Amounts
+Each year, certain personal tax credit amounts are indexed based on changes to the Consumer Price Index (CPI). Since only some of the amounts are indexed, we recommend that you record separately in your payroll records each item shown on the employee’s or pensioner’s TD1 form. This will allow you to automatically increase the applicable indexed claim amounts when necessary. This also means you will not have to ask your employees or pensioners to file a new TD1 form when indexing applies.
+You can use the following method to calculate the value of TC or TCP (personal tax credits amount) when indexing applies:
+Description
+Amount
+1. Enter the total claim amount reported on Form TD1
+$
+2. Minus: Any pension income amount, tuition fees, and full-time or
+part-time education
+amounts claimed on Form TD1*
+$
+3. Amount subject to annual indexing (line 1 minus line 2)
+$
+4. Enter the indexing factor that applies for the year**
+×
+multiply
+5. Multiply line 3 by line 4 (rounded to the nearest dollar)
+$
+6. Enter the amount from line 2 (non-indexed amounts)
+$
+7. Revised factor TC or TCP (total of personal tax credits amounts) (line 5
+plus line 6)
+$
+* For Ontario only, do not include any amounts on line 2, since all Ontario credits are indexed.
+** Yukon personal amounts are not directly attributable to indexing, because they have harmonized amounts with the federal values.
+If no Form TD1 is on file for the employee or pensioner, use BPAF, BPAMB, BPAYT dynamic formula at the end of this chapter.
+If the BPAF and BPAYT formulas were previously implemented on your payroll system, you can continue to use these formulas.
+No indexing applies to British Columbia, Manitoba and Prince Edward Island.
+Option 2 – Claim Codes
+The claim code depends on the total personal amount (TC) an employee claims on Form TD1. Once the claim code has been established, the same code can be used every year. For example, if an employee was at claim code 1 in 2026, then that employee will remain at claim code 1 in 2027. Employers may want to request a new Form TD1 every year from employees with a claim code other than 1. This will ensure that non-indexed personal amounts are accurately taken into account. If an employee submits a new Form TD1, use the total claim amount to determine the new claim code.
+Claim Code 0
+This code represents no claim amount allowed. If the federal claim code is 0 because the employee is a non-resident, the provincial claim code must also be 0.
+Federal, Provincial, and Territorial Claim Codes
+The claim amounts that correspond to the federal claim codes are different than the claim amounts that correspond to the provincial or territorial claim codes. In Chapter 8, you will find a listing of claim codes and amount ranges.
+Note:
+If you have received a new Form TD1 and the basic personal amount is not the maximum BPAF, BPAMB or BPAYT, you will need to create your own claim code charts by following the instructions below. Otherwise, use the claim code chart using the maximum BPAF, BPAMB and BPAYT in Table 8.9, 8.12 and 8.21 respectively.
+The Federal and Yukon Claim Code chart income range is $2,907 between all claim codes once the BPAF or BPAYT has been calculated. For example, if the Federal BPAF is $15,214 for a particular employee, then claim code 2 range would be $15,214 – $18,121 and so forth up to claim code 10. To calculate the non-refundable tax credits for the total claim on Form TD1 of $16,000, find the mid-point between $15,214 and $18,121, this amount will be the new total claim amount (Factor TC) for your calculation, multiply this TC by the lowest federal tax rate. If the employee is only claiming the BPAF, use claim code 1.
+The Manitoba Claim Code chart income range is $1,693 between all claim codes once the BPAMB has been calculated. For example, if BPAMB is $0 for a particular employee, then the claim code 2 range would be $0 – $1,693 and so forth up to claim code 10. To calculate the non-refundable tax credits for the total claim on Form TD1MB of $1,500, find the mid-point between $0 and $1,693, this amount will be the new total claim amount (Factor TCP) for your calculation, multiply this TCP by lowest provincial tax rate. If the employee is only claiming the BPAMB, use claim code 1.
+PDOC will accept direct entry of TC and TCP. To verify your calculations using PDOC simply input the amount for TC and TCP obtained from the appropriate claim code table.
+If federal Form TD1 is not submitted by the employer or pensioner, TC is calculated using the BPAF formula. If the appropriate provincial or territorial Form TD1 is not submitted by the employee or pensioner, TCP is the province or territory’s Basic Personal Amount. For Manitoba and Yukon, use BPAMB and BPAYT formulas respectively.
+Federal Basic Personal Amount (BPAF) Formula
+Where NI* ≤ $186,157,
+BPAF
+= $16,879
+Where $186,157 < NI* < $265,203,
+BPAF
+**= $16,879 - (NI* - $186,157) × ($1,665 / $79,046)***
+Where NI* ≥ $265,203,
+BPAF
+= $15,214
+* NI = A + HD.
+** If the BPAF has three or more digits after the decimal point, increase the second digit after the decimal point by one if the third digit is five or more, and drop the third digit. If the third digit after the decimal point is less than five, drop the third digit.
+*** Note that there is no rounding on this division.
+Manitoba Basic Personal Amount (BPAMB) Formula
+Where NI* ≤ $200,000,
+BPAMB
+= $15,780
+Where $200,000 < NI* < $400,000,
+BPAMB
+** = $15,780 - (NI* - $200,000) × ($15,780 / $200,000)***
+Where NI* ≥ $400,000,
+BPAMB
+= $0
+* NI = A + HD.
+** If the BPAMB has three or more digits after the decimal point, increase the second digit after the decimal point by one if the third digit is five or more, and drop the third digit. If the third digit after the decimal point is less than five, drop the third digit.
+*** Note that there is no rounding on this division.
+Yukon Basic Personal Amount (BPAYT) Formula
+The Yukon Basic Personal Amount (
+BPAYT
+) formula mirrors the federal Basic Personal Amount (BPAF) formula.
+BPAYT
+= BPAF
+Chapter 3 – Glossary
+Table 3.1 Glossary
+Glossary
+Factor | Meaning (for complete details, see the formulas)
+A | Annual taxable income
+B | Gross bonus, retroactive pay increase, vacation pay when vacation is not taken, accumulated overtime payment or other non-periodic payment
+B1 | Gross bonuses, retroactive pay increases, vacation pay when vacation is not taken, accumulated overtime payments or other non-periodic payments year-to-date (before the pay period)
+BPAF | Federal Basic Personal Amount
+BPAMB | Basic Personal Amount for Manitoba
+BPAYT | Basic Personal Amount for Yukon
+C | Canada (or Quebec) Pension Plan contributions for the pay period
+C2 | Second additional Canada (or Quebec) Pension Plan contributions for the pay period
+CEA | Canada Employment Amount, a non-refundable tax credit used in the calculation for K4 and K4P
+D | Employee’s year-to-date (before the pay period) Canada Pension Plan contribution with the employer
+DQ | Employee’s year-to-date (before the pay period) Quebec Pension Plan contribution with the employer
+D1 | Employee’s year-to-date (before the pay period) employment insurance premium with the employer
+D2 | Employee’s year-to-date (before the pay period) second additional Canada Pension Plan contribution with the employer
+D2Q | Employee’s year-to-date (before the pay period) second additional Quebec Pension Plan contribution with the employer
+E | Total commission expenses deductions reported on Form TD1X
+EI | Employment insurance premiums for the pay period
+F | Payroll deductions for the pay period for employee contributions to a registered pension plan (RPP) for current and past services, a registered retirement savings plan (RRSP), to a pooled registered pension plan (PRPP), or a retirement compensation arrangement (RCA). For tax deduction purposes, employers can deduct amounts contributed to an RPP, RRSP, PRPP, or RCA by or on behalf of an employee to determine the employee's taxable income
+F1 | Annual deductions such as childcare expenses and support payments requested by an employee or pensioner and authorized by a tax services office or tax centre
+F2 | Alimony or maintenance payments required by a legal document dated before May 1, 1997, to be payroll-deducted authorized by a tax services office or tax centre
+F3 | Employee registered pension plan or registered retirement savings plan contributions deducted from the current non-periodic payment. You can also use this field or design another to apply other tax-deductible amounts to the non-periodic payment, such as union dues
+F4 | Employee registered pension plan or registered retirement savings plan contributions deducted from the year-to-date non-periodic payments. You can also use this field or design another to apply other tax-deductible amounts to the non-periodic payment, such as union dues
+F5 | Deductions for Canada Pension Plan additional contributions for the pay period
+F5A | Deductions for Canada (or Quebec) Pension Plan additional contributions for the pay period deducted from the periodic income
+F5B | Deductions for Canada (or Quebec) Pension Plan additional contributions for the pay period deducted from the non-periodic payment
+F5Q | Deductions for Quebec Pension Plan additional contributions for the pay period
+G | Gross commission amount including gross salary at the time of payment, plus any taxable benefits for commission-remunerated employees who have filled out Form TD1X. When an employee has not filed Form TD1X, tax is calculated the regular way
+HD | Annual deduction for living in a prescribed zone, as shown on Form TD1
+I | Gross remuneration for the pay period. This includes overtime earned and paid in the same pay period, pension income, qualified pension income, and taxable benefits, but does not include bonuses, retroactive pay increases, or other non-periodic payments
+I1 | Total remuneration for the year reported on Form TD1X. This includes commission payments, salary (where applicable), non-periodic payments, and taxable benefits
+IE | Insurable earnings for the pay period, including insurable taxable benefits, bonuses, and retroactive pay increases
+K | Federal constant. The constant is the tax overcharged when applying the 20.5%, 26%, 29%, and 33% rates to the annual taxable income A
+KP | Provincial or territorial constant
+K1 | Federal non-refundable personal tax credit (the lowest federal tax rate is used to calculate this credit)
+K1P | Provincial or territorial non-refundable personal tax credit (the lowest tax rate of the province or territory is used to calculate this credit)
+K2 | Base Canada Pension Plan contributions and employment insurance premiums federal tax credits for the year (the lowest federal tax rate is used to calculate this credit). Note: If an employee has already contributed the maximum CPP and EI, for the year with the employer, use the maximum base CPP contribution and the maximum EI premium to calculate the credit for the rest of the year. If, during the pay period in which the employee reaches the maximum, the CPP and EI, when annualized, is less than the annual maximum, use the maximum base CPP contribution and the maximum EI premium in that pay period
+K2P | Provincial or territorial base Canada Pension Plan contributions and employment insurance premiums tax credits for the year (the lowest provincial or territorial tax rate is used to calculate this credit). If an employee reaches the maximum CPP or EI for the year with an employer, the instructions in the note for the K2 factor also apply to the K2P factor. For employees paid by commission, use the federal K2 formula for commissions and replace the lowest federal rate in the K2 formula with the lowest provincial or territorial tax rate
+K2Q | Base Quebec Pension Plan contributions, employment insurance premiums, and Quebec Parental Insurance Plan premiums federal tax credits for the year (the lowest federal tax rate is used to calculate this credit)
+K2R | Base Canada Pension Plan contributions and employment insurance premiums tax credits for the year (the lowest federal tax rate is used to calculate this credit), for employees that are transferred from Quebec to a location outside Quebec. The term “location outside Quebec” refers to a province or territory outside Quebec
+K2RP | Provincial or territorial base Canada Pension Plan contributions and employment insurance premiums tax credits for the year (the lowest provincial or territorial tax rate is used to calculate this credit), for employees that are transferred from Quebec to a location outside Quebec. The term “location outside Quebec” refers to a province or territory outside Quebec
+K2RQ | Base Quebec Pension Plan contributions, employment insurance premiums, and Quebec Parental Insurance Plan premiums federal tax credits for the year (the lowest federal tax rate is used to calculate this credit), for employees that are transferred to Quebec from a location outside Quebec. The term “location outside Quebec” refers to a province or territory outside Quebec
+K3 | Other federal non-refundable tax credits (such as medical expenses and charitable donations) authorized by a tax services office or tax centre
+K3P | Other provincial or territorial non-refundable tax credits (such as medical expenses and charitable donations) authorized by a tax services office or tax centre
+K4 | Federal non-refundable tax credit calculated using the Canada employment amount (the lowest federal tax rate is used to calculate this credit)
+K4P | Territorial non-refundable tax credit calculated using the provincial or territorial Canada employment amount (the lowest territorial tax rate is used to calculate this credit)
+K5P | Provincial supplemental non-refundable tax credit (the lowest provincial tax rate is used to calculate this credit)
+L | Additional tax deductions for the pay period requested by the employee or pensioner as shown on Form TD1
+LCF | Federal labour-sponsored funds tax credit
+LCP | Provincial or territorial labour-sponsored funds tax credit
+M | Accumulated federal and provincial or territorial tax deductions (if any) to the end of the last pay period
+M1 | Year-to-date tax deducted on all payments included in B1
+N | The number of days in the current year since the last payment. The minimum basic exemption amount of $67.30 is included in the formula in line with CPP legislation
+NI | Net income for the year from the employer. NI = A + HD
+P | The number of pay periods in the year
+PI | Pensionable earnings for the pay period, or the gross income plus any taxable benefits for the pay period, including bonuses and retroactive pay increases where applicable
+PM | The total number of months during which CPP and/or QPP contributions are required to be deducted (used in the proration of maximum contribution). For detailed information and examples, visit canada.ca/payroll
+PR | The number of pay periods left in the year (including the current pay period)
+R | Federal tax rate that applies to the annual taxable income A
+S | Provincial tax reduction (only applies to Ontario and British Columbia)
+S1 | Annualizing factor
+S2 | Basic amount used in the calculation of Factor S (only applies to Ontario and British Columbia)
+T | Estimated federal and provincial or territorial tax deductions for the pay period
+T1 | Annual federal tax deduction
+T2 | Annual provincial or territorial tax deduction (except Quebec)
+T3 | Annual basic federal tax
+T4 | Annual basic provincial or territorial tax
+TB | Tax deductions, i.e., bonuses or retroactive pay increases, payable now
+TC | “Total claim amount,” reported on federal Form TD1. If Form TD1 is not filed by the employee or pensioner, calculate TC using BPAF formula, and for non-resident individuals, TC is $0. If the claim code is E, T = $0. If the province is Ontario, even if the claim code is E, the Ontario Health Premium is payable on annual income over $20,000
+TCP | "Total claim amount," reported on the provincial or territorial Form TD1. If this form is not filed, TCP is the provincial or territorial basic personal amount, refer to Table 8.2. For Manitoba and Yukon, use BPAMB and BPAYT formulas respectively
+U1 | Union dues for the pay period paid to a trade union, an association of public servants, or dues required under the law of a province to a parity or advisory committee or similar body
+V | Provincial or territorial tax rate for the year (does not apply to Quebec, outside Canada, or in Canada beyond the limits of any province or territory)
+V1 | Provincial surtax calculated on the basic provincial tax (only applies to Ontario)
+V2 | Additional tax calculated on taxable income (only applies to the Ontario Health Premium)
+W | The greater of year-to-date (before the pay period) pensionable earnings (PI YTD or G YTD ) and employee’s Year’s Maximum Pensionable Earnings (YMPE). This is used to calculate Factor C2
+Y | Additional provincial tax reduction amount based on the number of eligible dependents used in the calculation of Factor S (only applies to Ontario)
+YAMPE | Year’s Additional Maximum Pensionable Earnings
+YMPE | Year’s Maximum Pensionable Earnings
+YTD | Year-to-date, not including current pay period
+All factor definitions appear only in the glossary unless further details are required in specific situations.
+Chapter 4 – Option 1 – Tax formulas
+This option determines the federal and provincial or territorial tax deductions on salary, wages, taxable benefits, pension income, commissions, and other periodic payments. This option can also be used to calculate the tax on a bonus or other non‑periodic payment.
+We use Option 1, with the exception of a few factors, to determine the tax deduction amounts in the publications
+T4032, Payroll Deductions Tables
+and
+T4008, Payroll Deductions Supplementary Tables
+, for each province and territory, as well as for Canada beyond the limits of any province or territory and outside Canada. Option 1 is also utilized in PDOC for its tax calculations.
+Outline of Option 1
+In general, the Option 1 steps are as follows:
+Determine the taxable income for the pay period (pay minus allowable deductions) and multiply it by the number of pay periods in the year to get an estimated annual taxable income amount. This annual taxable income amount is factor A.
+Calculate the basic federal tax on the estimated annual taxable income, after allowable federal non-refundable tax credits. The basic federal tax is factor T3.
+Calculate the annual federal tax payable. This is factor T1.
+Calculate the basic provincial or territorial tax on the estimated annual taxable income, after allowable provincial or territorial personal tax credits. The annual basic provincial or territorial tax is factor T4.
+Calculate the annual provincial or territorial tax deduction. This is factor T2.
+To get the estimated federal and provincial or territorial tax deductions for a pay period, add the federal and provincial or territorial tax, and divide the result by the number of pay periods. This is factor T.
+Special rules apply to determine the annual income for employees paid by commissions. A calculation is provided to determine the tax deductions for bonuses, retroactive pay increases, and other non-periodic payments.
+Note
+:
+If an employee or a pensioner has income from another source from which no tax has been deducted (for example, investment income or support payments), they could have a tax liability when they file an income tax and benefit return for the year. The employee or pensioner can ask for more tax deductions, factor L, using Form TD1.
+Step 1 – Formula to calculate annual taxable income (A)
+A
+= Annual taxable income
+= [P × (I – F – F2 – F5A – U1 )] – HD – F1
+If the result is negative, T = L.
+Only for employees paid by commission:
+A
+= I1 – F* – F2* – F5A– U1* – HD – F1 – E
+If the result is negative, T = L.
+* Estimated deduction amounts for the year. For contributions to a registered plan included in F, you will need to find out from your employee paid by commission the expected or estimated annual deduction. We recommend that you caution employees not to exceed their RRSP contribution limit for the year. This only includes contributions expected to be deducted at source.
+P
+= The number of pay periods in the year:
+Weekly P = 52 (or 53 where applicable)
+Biweekly P = 26 (or 27 where applicable)
+Semi-monthly P = 24
+Monthly P = 12
+Other P = 10, 13, 22, or any other number of pay periods for the year
+F2
+= In situations where a garnishment or a similar order of a court or competent tribunal states that the alimony or maintenance payment cannot be more than a certain percentage of the employee’s net salary (net salary as defined in the garnishment or order), more calculations may be required, as follows:
+Calculate the tax deduction amount and the net salary amount using the alimony or maintenance amount shown in the garnishment or order.
+Determine the alimony or maintenance payment to be withheld (F2). This will be either the maximum allowable as a percentage of the employee’s net salary calculated in 1 or the amount shown in the garnishment or order, whichever is less.
+Determine the tax deduction for the pay period using the F2 amount in 2.
+F1
+= If the F1 amount is implemented after the first pay period in the year, F1 must be adjusted using the following formula:
+(P × F1) / PR.
+F5
+= C × (0.0100/0.0575) + C2
+Only for employees in Quebec:
+F5Q = C × (0.0100/0.0630) + C2
+Note
+:
+When C = 0 and C2 = 0, F5 = 0.
+Only for employees paid by commission:
+F5*
+= (0.0100 × (I1 – $3,500.00)**, maximum $732.00 × (PM/12)) + (0.04 × (I1 – ($76,700.00 × (PM/12)))**, maximum $428.00 × (PM/12))
+* Estimated annual amount
+** If the resulting amount is negative, enter $0.
+Only for employees in Quebec:
+F5Q *
+= (0.0100 × (I1 – $3,500.00)**, maximum $732.00 × (PM/12)) + (0.04 × (I1 – ($76,700.00 × (PM/12)))**, maximum $428.00 × (PM/12))
+* Estimated annual amount
+** If the resulting amount is negative, enter $0.
+F5A
+= F5* × ((PI – B)/PI)
+* When in the province of Quebec, replace F5 with F5Q.
+F5B
+= F5* × (B/PI)
+* When in the province of Quebec, replace F5 with F5Q.
+Note:
+Exclude non-pensionable income from Factor B
+Step 2 – Formula to calculate basic federal tax (T3)
+T3
+= Annual basic federal tax
+= (R × A) – K – K1 – K2* – K3 – K4
+If the result is negative, T3 = $0.
+* For employees that are transferred from Quebec to a location outside Quebec, replace K2 with K2R.
+Only for employees in Quebec:
+(R × A) – K – K1 – K2Q* – K3 – K4
+If the result is negative, T3 = $0.
+* For employees that are transferred to Quebec from a location outside Quebec, replace K2Q with K2RQ.
+R and K are based on 2027 index values for A see the
+Rates (R, V), income thresholds (A), and constants (K,
+KP) for 2027 Table 8.1
+in Chapter 8.
+K1
+= 0.14 × TC
+K2
+= [(0.14 × (P × C × (0.0475/0.0575), maximum $3,477.00 × (PM/12))) + (0.14 × (P × EI, maximum $1,161.12))]
+K2R
+= [(0.14 × (P × C × (0.0475/0.0575), maximum ($3,477.00 × (PM/12) – (DQ × (0.0475/0.0630)) + (DQ × (0.0530/0.0630))))) + (0.14 × (P × EI, maximum $1,161.12))]
+Only for employees in Quebec:
+K2Q
+= Quebec Pension Plan contributions, employment insurance premiums, and Quebec Parental Insurance Plan premiums federal tax credits for the year
+= [(0.14 × (P × C × (0.0530/0.0630), maximum $3,879.60 × (PM/12))) + (0.14 × (P × EI, maximum $913.32)) + (0.14 × (P × IE × 0.0043, maximum $455.80))]
+K2RQ
+= [(0.14 × (P × C × (0.0530/0.0630), maximum ($3,879.60 × (PM/12) – (D × (0.0530/0.0575)) + (D × (0.0475/0.0575))))) + (0.14 × (P × EI, maximum $913.32)) + (0.14 × (P × IE × 0.0043, maximum $455.80))]
+Note:
+In order to ensure that the employee will get the appropriate CPP, EI, and QPIP tax credit, it is recommended that in the period in which the employee contributions or premiums have reached the annual maximum for CPP, EI or QPIP, and for the rest of the pay periods in the year, (P × C × (base rate/total contribution rate)), (P × EI), or (P × IE × 0.0043) (as applicable) is replaced by the employee’s maximum annual base contribution or premium.
+It is also recommended to use the greater of i) (P × C × (base rate/total contribution rate)) or (P × EI) and ii) D or D1 for all pay periods, to provide a more accurate annualized amount.
+If you want to use the year‑to‑date method to calculate CPP, EI, and QPIP federal tax credits:
+(P × C × (0.0475/0.0575)) is changed to the lesser of:
+(i) $3,477.00 × (PM/12);
+(ii) (D × (0.0475/0.0575)) + (PR × C × (0.0475/0.0575))
+(P × EI) is changed to the lesser of:
+(i) $1,161.12;
+(ii) D1 + (PR × EI)
+Only for employees in Quebec:
+(P × C × (0.0530/0.0630)) is changed to the lesser of:
+(i) $3,879.60 × (PM/12);
+(ii) (DQ × (0.0530/0.0630)) + (PR × C × (0.0530/0.0630))
+(P × EI) is changed to the lesser of:
+(i) $913.32;
+(ii) D1 + (PR × EI)
+(P × IE × 0.0043) is changed to the lesser of:
+(i) $455.80;
+(ii) QPIP
+YTD
++ (PR × IE × 0.0043)
+Only for employees paid by commission:
+K2
+= [(0.14 × (0.0475 × (I1 – $3,500.00)*, maximum $3,477.00 × (PM/12))) + (0.14 × (0.0164 × I1, maximum $1,161.12))]
+* If the resulting amount is negative, enter $0.
+K2R
+= [(0.14 × (0.0475 × (I1 – $3,500.00)*, maximum ($3,477.00 × (PM/12) – (DQ × (0.0475/0.0630)) + (DQ × (0.0530/0.0630))))) + (0.14 × (0.0164 × I1, maximum $1,161.12))]
+* If the resulting amount is negative, enter $0.
+Only for employees in Quebec:
+K2Q
+= [(0.14 × (0.0530 × (I1 – $3,500.00)*, maximum $3,879.60 × (PM/12))) +
+(0.14 × (0.0129 × I1, maximum $913.32)) + (0.14 × (0.0043 × I1, maximum $455.80))]
+* If the resulting amount is negative, enter $0.
+K2RQ
+= [(0.14 × (0.0530 × (I1 – $3,500.00)*, maximum ($3,879.60 × (PM/12) – (D × (0.0530/0.0575)) +
+(D × (0.0475/0.0575))))) + (0.14 × (0.0129 × I1, maximum $913.32)) + (0.14 × (0.0043 × I1, maximum $455.80))]
+* If the resulting amount is negative, enter $0.
+Note:
+The preceding is subject to the rules in Chapter 6 – “Canada Pension Plan” and Chapter 7 – “Employment Insurance”.
+K3
+= If the K3 amount is implemented after the first pay period in the year, K3 must be adjusted using the following formula:
+(P × K3) / PR.
+K4
+= The lesser of:
+(i) 0.14 × A*;
+(ii) 0.14 × CEA
+CEA is an indexed amount. See Table 8.2
+Other rates and amounts
+.
+* For the Canada employment amount, A is the annual gross income from office or employment before deductions. Only include the amounts from office or employment, this is the same amount you normally report in box 14 of the T4 slip (s).
+Step 3 – Formula to calculate the annual federal tax payable (T1)
+T1
+= Annual federal tax deduction, except for employees in Quebec, outside Canada, and in Canada beyond the limits of any province or territory
+= T3 – (P × LCF)*
+* If the result is negative, enter $0.
+Only for employees in Quebec:
+T1
+= [(T3 – (P × LCF))* – (0.165 × T3)]*
+* If the result is negative, enter $0.
+Only for employees outside Canada and in Canada beyond the limits of any province or territory:
+T1
+= [T3 + (0.48 × T3) – (P × LCF)]*
+* If the result is negative, enter $0.
+LCF
+= The lesser of:
+(i) $750;
+(ii) 15% of the amount deducted or withheld for the pay period for the acquisition, by the employee, of approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation
+Note:
+If the shares are invested in a registered retirement savings plan (RRSP), the amount invested can be used to determine the annual taxable income amount. If you want to calculate the credit on an annual basis, (P x LCF) is replaced by LCF, where LCF is 15% of the amount deducted or withheld for the year for the acquisition, by the employee, of approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation. The maximum LCF credit for the whole year cannot exceed $750.
+Tax calculation formulas for bonuses, retroactive pay increases, and other non‑periodic payments
+Introduction
+Generally, the tax on a bonus (or retroactive pay increase) is calculated by finding the tax on the total of regular annual income plus any previous bonuses plus the current bonus and subtracting the tax on the total of regular annual income plus any previous bonuses. The difference will be the tax on the current bonus.
+The F5A and F5B values are expected to be the same for the calculation of Annual Taxable income (A). This is applicable for the regular payment, Step 1 and for Step 2.
+In the optional year‑to‑date method outlined below, instead of annualizing the current income, use year‑to‑date income values and year‑to‑date deductions as the annual income with and without the bonus. In either case the tax on the bonus is as follows:
+TB
+= The difference between:
+(i) the annual tax amount (T1 + T2) based on the instructions in Step 1 below;
+(ii) the annual tax amount (T1 + T2) based on the instructions in Step 2 below
+(1) Regular bonus calculation
+Step 1
+Determine the annual tax (T1 + T2) based on the annual taxable income (factor A) with the non-periodic payment payable now. The formula to calculate factor A is as follows:
+A
+= ([P × (I – F – F2 – F5A – U1)] – HD – F1)* + (B – F3 – F5B)** + (B1 – F4 – F5B
+YTD
+)**
+* If the result is negative, enter $0.
+** Result cannot be negative, and the result cannot be negative after deducting CPP and EI.
+Note:
+If the result above is less than or equal to $5,000, deduct 15% tax (10% in Quebec) from the bonus or retroactive pay increase.
+Step 2
+Determine the annual tax (T1 + T2) based on the annual taxable income (factor A) without the non-periodic payment payable now. The formula to calculate factor A is as follows:
+A
+= ([P × (I – F – F2 – F5A – U1)] – HD – F1)* + (B1 – F4 – F5B
+YTD
+)**
+* If the result is negative, enter $0.
+** Result cannot be negative, and the result cannot be negative after deducting CPP and EI.
+If I = 0, use the most recent I.
+Example for regular bonus calculation method
+In this example, an employee receives a weekly salary of $1,000. There is a $2,500 bonus that is payable in the current pay period. Twenty-nine pay periods have passed and twenty-three pay periods remain in the year. Year-to-date income is $30,500, which includes a one-time bonus of $1,500 that was previously paid. The employee received $14.60 of CPP deductions for additional contributions (F5B
+YTD
+) on the $1,500 bonus payment that was previously received.
+*Note:
+This example incorporates assumptions that PDOC considers for the calculation of tax on bonus payments. If the guidance mentioned above is followed for the calculation of tax on bonuses, users can use assumptions different than the ones shown in this example.
+C
+= 0.0575 × ($3,500 – ($3,500.00/52))
+= $197.38
+F5
+= C × (0.0100/0.0575) + C2
+= $197.38 × (0.0100/0.0575) + $0
+= $34.33
+F5A
+= $34.33 × (($3,500 - $2,500)/$3,500)
+= $9.81
+F5B
+= $34.33 × ($2,500/$3,500)
+= $24.52
+Step 1
+A
+= Annual taxable income with the non-periodic payment payable now
+= ([P × (I – F – F2 – F5A – U1)] – HD – F1) + (B – F3 – F5B) + (B1 – F4 – F5B
+YTD
+)
+= (52 × ($1,000 – $9.81)) + ($2,500 – $24.52) + ($1,500 – $14.60)
+= $55,450.76
+K
+1
+= 0.14 × $16,879
+= $2,363.06
+K
+2
+= [(0.14 × ((52 × ($53.63 × (0.0475/0.0575))) + ($143.75 × 0.0475/0.0575) + ($86.25 × 0.0475/0.0575), maximum $3,477.00 × (PM/12))) + (0.14 × ((52 × $16.40) + ($41.00 + $24.60), maximum $1,161.12))]
+= $477.68
+K
+4
+= 0.14 × $1,540
+= $215.60
+T
+3
+= (R × A) – K – K1 – K2 – K3 – K4
+= (0.14 × $55,450.76) – $2,363.06 – $477.68 – $215.60
+= $4,706.77
+T
+1
+= $4,706.77
+Step 2
+A
+= Annual taxable income without the non-periodic payment payable now
+= ([P × (I – F – F2 – F5A – U1)] – HD – F1) + (B1 – F4 – F5B
+YTD
+)
+= (52 × ($1,000 – $9.81)) + ($1,500 – $14.60)
+= $52,975.28
+K
+1
+= 0.14 × $16,879
+= $2,363.06
+K
+2
+= [(0.14 × ((52 × ($53.63 × (0.0475/0.0575))) + ($86.25 × 0.0475/0.0575), maximum $3,477.00 × (PM/12))) + (0.14 × ((52 × $16.40) + $24.60, maximum $1,161.12)]
+= $455.32
+K
+4
+= 0.14 × $1,540
+= $215.60
+T
+3
+= (R × A) – K – K1 – K2 – K3 – K4
+= (0.14 × $52,975.28) – $2,363.06 – $455.32 – $215.60
+= $4,382.56
+T
+1
+= $4,382.56
+TB
+= $4,706.77 – $4,382.56
+= $324.21
+(2) Year‑to‑date bonus calculation (optional)
+Step 1
+Determine the annual tax (T1 + T2) based on the annual taxable income (factor A) with the non-periodic payment payable now. The annual taxable income (factor A) is based on a year‑to‑date concept, plus the estimated income for the rest of the pay periods in the year. The formula to calculate factor A is as follows:
+A
+= [(I
+YTD
+– F
+YTD
+– F2
+YTD
+– F5A
+YTD
+– U1
+YTD
+) + (PR × (I – F – F2 – F5A – U1)) – F1 – HD]* + (B – F3 – F5B)** + (B1 – F4 – F5B
+YTD
+)**
+* If the result is negative, enter $0.
+** Result cannot be negative, and the result cannot be negative after deducting CPP and EI.
+Note:
+If the result above is less than or equal to $5,000, deduct 15% tax (10% in Quebec) from the bonus or retroactive pay increase.
+Step 2
+A = [(I
+YTD
+– F
+YTD
+– F2
+YTD
+– F5A
+YTD
+– U1
+YTD
+) + (PR × (I – F – F2 – F5A – U1)) – F1 – HD]* + (B1 – F4 – F5B
+YTD
+)**
+* If the result is negative, enter $0.
+** Result cannot be negative, and the result cannot be negative after deducting CPP and EI.
+If I = 0, use the most recent I.
+Example for year‑to‑date bonus calculation method
+In this example, an employee got a retroactive pay increase from $1,000 to $1,100 per week that applies to 25 weeks. Therefore, a retroactive pay increase payment of $2,500 is payable now. An amount of $1,000 will be directed to the employee’s RRSP. Thirty pay periods have passed and 22 pay periods remain in the year. Year‑to‑date income is $31,000 which includes a one-time $1,000 bonus that was previously paid, year‑to‑date RPP is $1,350, year-to-date CPP deductions for additional contributions are $289.91 (F5A
+YTD
+= $280.24; F5B
+YTD
+= $9.67) and year‑to‑date union dues are $150. The current income is $1,100 with RPP withheld of $45 and union dues of $5. The employee received $9.67 of CPP deductions for additional contributions (F5B
+YTD
+) on the $1,000 bonus payment that was previously received.
+C
+= 0.0575 × ($3,600 – ($3,500.00/52))
+= $203.13
+F5
+= C × (0.0100/0.0575) + C2
+= $203.13 × (0.0100/0.0575) + 0
+= $35.33
+F5A
+= $35.33 × (($3,600 – $2,500)/$3,600)
+= $10.80
+F5B
+= $35.33 × ($2,500/$3,600)
+= $24.53
+Step 1
+A
+= Annual taxable income with the non-periodic payment payable now
+= [(I
+YTD
+– F
+YTD
+– F2
+YTD
+– F5A
+YTD
+– U1
+YTD
+) + (PR × (I – F – F2 – F5A – U1)) – F1 – HD]* + (B – F3 – F5B)** +
+(B1 – F4 – F5B
+YTD
+)**
+= [($30,000 – $1,350 – $0 – $280.24 – $150) + (22 × ($1,100 – $45 – $0 – $10.80 – $5)) – $0 – $0] +
+($2,500 – $1,000 – $24.53) + ($1,000 – $0 – $9.67)
+= $28,219.76 + $22,862.40 + $1,475.47 + $990.33
+= $53,547.96
+Step 2
+A
+= Annual taxable income without the non-periodic payment payable now
+= [(I
+YTD
+– F
+YTD
+– F2
+YTD
+– F5A
+YTD
+– U1
+YTD
+) + (PR × (I – F – F2 – F5A – U1)) – F1 – HD]* + (B1 – F4 – F5B
+YTD
+)**
+= [($30,000 – $1,350 – $0 – $280.24 – $150) + (22 × ($1,100 – $45 – $0 – $10.80 – $5)) – $0 – $0] + ($1,000 – $0 – $9.67)
+= $28,219.76 + $22,862.40 + $990.33
+= $52,072.49
+After you have calculated the annual taxable income, factor A, in steps 1 and 2, calculate the factors T1 and T2 in the same way as the periodic payment.
+Note:
+The TB formula above can be used to calculate the tax deductions on non-periodic payments such as accumulated overtime not paid in the same pay period earned, paid vacation not taken by the employee, and bonuses.
+Step 4 – Formula to calculate annual basic provincial or territorial tax (T4)
+T4
+= (V × A) – KP – K1P – K2P* – K3P – K4P – K5P
+If the result is negative, T4 = $0.
+* For employees that are transferred from Quebec to a location outside Quebec, replace K2P with K2RP.
+Step 5 – Formulas to calculate the annual provincial or territorial tax deduction (T2)
+T2
+= T4 + V1 + V2 – S – (P × LCP)
+If the result is negative, T2 = $0.
+Only for employees in Quebec:
+T2
+= $0
+Only for employees outside Canada and in Canada beyond the limits of any province or territory:
+T2
+= $0
+Where:
+T4
+= (V × A) – KP – K1P – K2P – K3P – K4P – K5P
+V and KP are based on 2027 values for A see the
+Rates (R, V), income thresholds (A), and constants (K,
+KP) for 2027 Table 8.1
+in Chapter 8.
+K1P
+= Lowest provincial tax rate × TCP
+K2P
+= [(Lowest provincial tax rate × (P × C × (0.0475/0.0575), maximum $3,477.00 × (PM/12))) + (Lowest provincial tax rate × (P × EI, maximum $1,161.12))]
+K2RP
+= [(Lowest provincial tax rate × (P × C × (0.0475/0.0575), maximum ($3,477.00 × (PM/12) – (DQ ×(0.0475/0.0630)) + (DQ × (0.0530/0.0630))))) + (Lowest provincial tax rate × (P × EI, maximum $1,161.12))]
+Replace the lowest provincial or territorial tax rate with the appropriate rate for the province or territory that applies to the employee or pensioner.
+Unless specified, the value for K4P, LCP, S, V1 and V2 = 0.
+Note:
+If you want to calculate the LCP credit on an annual basis, (P x LCP) is replaced by LCP. The maximum LCP credit for the whole year cannot exceed the maximum labour-sponsored funds tax credit for the province or territory.
+Only for employees paid by commission:
+For employees paid by commission, use the federal K2 and K2R formulas for commission and replace the lowest federal rate in the K2 and K2R formulas with the lowest provincial or territorial tax rate.
+Alberta
+K5P
+= ((K1P + K2P*) – $4,993.92) × 0.25
+If the result is negative, K5P = $0
+*For employees that are transferred from Quebec to Alberta, replace K2P with K2RP
+British Columbia
+S
+= Where A ≤ $25,570, S is equal to the lesser of:
+(i) T4;
+(ii) $690
+= Where $25,570 < A ≤ $44,952, S is equal to the lesser of:
+(i) T4;
+(ii) $690 – [(A – $25,570) × 3.56%]
+= Where A > $44,952
+= $0
+Manitoba
+LCP
+= The lesser of:
+(i) $1,800;
+(ii) 15% of the amount deducted or withheld for the pay period for the acquisition by the employee of approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation
+Note:
+The maximum LCP credit for the whole year cannot exceed $1,800.
+New Brunswick
+LCP
+= The lesser of:
+(i) $2,000;
+(ii) 20% of the amount deducted or withheld for the pay period for the acquisition by the employee of approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation
+Note:
+The maximum LCP credit for the whole year cannot exceed $2,000.
+Nova Scotia
+LCP
+= The lesser of:
+(i) $2,000;
+(ii) 20% of the amount deducted or withheld for the pay period for the acquisition by the employee of approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation
+Note:
+The maximum LCP credit for the whole year cannot exceed $2,000.
+Ontario
+V1
+= Where T4 ≤ $5,940
+V1 = $0
+Where $5,940 < T4 ≤ $7,603
+V1 = 0.20 × (T4 – $5,940)
+Where T4 > $7,603
+V1 = (0.20 × (T4 – $5,940)) + (0.36 × (T4 – $7,603))
+V2
+= Where A ≤ $20,000, V2 = $0
+Where $20,000 < A ≤ $36,000, V2 = the lesser of:
+(i) $300;
+(ii) 0.06 × (A – $20,000)
+Where $36,000 < A ≤ $48,000, V2 = the lesser of:
+(i) $450;
+(ii) $300 + (0.06 × (A – $36,000))
+Where $48,000 < A ≤ $72,000, V2 = the lesser of:
+(i) $600;
+(ii) $450 + (0.25 × (A – $48,000))
+Where $72,000 < A ≤ $200,000, V2 = the lesser of:
+(i) $750;
+(ii) $600 + (0.25 × (A – $72,000))
+Where A > $200,000, V2 = the lesser of:
+(i) $900;
+(ii) $750 + (0.25 × (A – $200,000))
+Note:
+The Ontario Health Premium (OHP) is not reduced by the Ontario tax reduction (factor S). The OHP is not related to the employer health tax for Ontario. Include the OHP in the total federal and provincial tax deducted on T4 slips.
+S
+= The lesser of:
+(i) T4 + V1;
+(ii) [2 × ($306 + Y)] – [T4 + V1]
+If the result is negative, S = $0.
+Where:
+Y
+= The total of the following amounts as shown on Form TD1ON or for which the employee or pensioner has made a written or electronic request:
+- $566 multiplied by the number of disabled dependants;
+- $566 multiplied by the number of dependants under age 19
+Note:
+If Y is not used, any over deduction of tax will be considered when the individual files their income tax and benefit return. When possible, use the Y factor.
+Quebec
+In this publication, we refer to the annual provincial or territorial tax deduction as factor T2. However, factor T2 does not apply in the province of Quebec. Quebec administers its own provincial income tax and Quebec Pension Plan contributions. If you have questions about the formulas for Quebec, please contact Revenu Québec:
+Revenu Québec
+3800, rue de Marly
+Quebec (Québec) G1X 4A5
+Telephone:..................................
+1-800-567-4692
+Outside Canada:.........................
+1-418-659-4692
+Quebec employers whose employees receive income from tips and gratuities should review the section called “Calculating payroll deductions for employees in the hotel and restaurant business in Quebec,” in the publication T4032QC, Payroll Deductions Tables.
+Saskatchewan
+LCP
+= The lesser of:
+(i) $875;
+(ii) 17.5% of the amount deducted or withheld for the pay period for the acquisition by the employee of approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation
+Note:
+The maximum LCP credit for the whole year cannot exceed $875.
+Yukon
+K4P
+= The lesser of:
+(i) 0.064 × A*;
+(ii) 0.064 × CEA
+CEA is an indexed amount. See Table 8.2
+Other rates and amounts
+in Chapter 8.
+* For the Canada employment amount, A is the annual gross income from office or employment before deductions. Only include the amounts from office or employment, this is the same amount you normally report in box 14 of the T4 slip (s).
+Outside Canada and in Canada beyond the limits of any province or territory
+V, V1, V2, S,
+and
+LCP
+= $0
+Step 6 – Formulas to calculate the estimated federal and provincial or territorial tax deductions (T) for the pay period
+T = [(T1 + T2) / P] + L
+You can round the resulting amount to the nearest multiple of $0.05 or $0.01.
+Only for employees in Quebec, outside Canada, and in Canada beyond the limits of any province or territory:
+T = (T1 / P) + L
+You can round the resulting amount to the nearest multiple of $0.05 or $0.01.
+For employees paid by commission who have filled out Form TD1X:
+T = The tax to be deducted on the current commission payment (factor G)
+= [(T1 + T2) / (I1 / G)] + L
+You can round the resulting amount to the nearest multiple of $0.05 or 0.01.
+Chapter 5 – Option 2 – Tax formulas based on cumulative averaging
+Option 2 formulas are intended for employees whose pay varies considerably from one pay period to the next. In the Option 2 formulas, the amount of tax to be deducted is based on the projected annual taxable income (including bonuses) compared to the amount of tax already deducted in the year. Option 2 works well for employees who are employed for a full calendar year. If the employee’s income is relatively stable for each pay period, there will not be much difference in the tax deductions with Option 2 compared to Option 1.
+The following sections explain in detail how Option 2 works.
+Calculation of Income
+In Option 2, the actual year‑to‑date income plus the current income is projected over the rest of the pay periods in the year. For example, an employee received a total of $20,000 in 20 previous pay periods and $500 in the current pay period, and there are 5 pay periods left. The projected income for the year using Option 2 will be $25,380.95 [($20,000 + $500) × 26/21].
+To determine the year‑to‑date income, you must use the year‑to‑date taxable income. Therefore, you will have to store and use the year‑to‑date values for each pay period factor, such as RPP (factor F) and union dues (U1).
+Calculation of Tax for the Pay Period
+For Option 2, you calculate the tax on the projected income for the year, and then find the tax amount that is proportional to the number of pay periods that have occurred (including the current pay period). Compare the result to the tax deducted in the year‑to‑date. The difference is the tax payable on the current income.
+Continuing the above example, if the total federal and provincial or territorial tax on $25,380.95 is $3,560.17, the proportional year‑to‑date tax is $2,875.52 ($3,560.17/26 × 21). If the total tax deducted year‑to‑date is $2,736.40 the tax on the current income of $500 is $139.12 ($2,875.52 – $2,736.40). The tax values used in this example are fictitious.
+Special Situations
+When you change tax options to Option 2 during the year, we recommend that you reset the S1 factor to the first pay period. For example, if your pay period is weekly and the tax option is changed for the first pay period after July 1, then S1 should be reset to 52/1 instead of 52/27. In this way, the tax deductions that have been made under the previous option are not considered when calculating the deductions under the new option. This modification could also apply when an employee starts employment with you during the year.
+When there are tax changes during the year, the first pay period after the change will show a significant adjustment to balance the new annual tax with the tax deducted at the old rates. We recommend that you reduce this impact by resetting the S1 factor or by averaging the tax increase or decrease over the rest of the pay periods.
+Note
+: If an employee or a pensioner has income from another source from which no tax has been deducted (for example, investment income or rental income), they could have a tax liability when they file an income tax and benefit return for the year. The employee or pensioner can ask for more tax deductions, factor L, using Form TD1.
+Formula to calculate annual taxable income (A)
+A
+= Projected annual taxable income
+= [S1 × (I – F – F2 – F5A – U1)] + (B1 – F4 – F5B) – HD – F1
+If the result is negative, A = $0.
+S1
+= This is a set of two numbers: the number of total pay periods (or the employee’s pay periods if the employees worked less than the total pay periods) divided by the applicable number of the current pay period, as in the chart below. Also, see the information under “Special situations”.
+Table 5.1 S1 Examples
+S1 Examples
+Examples | 52pp | 26pp | 24pp | 12pp
+1st pay period, S1 = | 52/1 | 26/1 | 24/1 | 12/1
+2nd pay period, S1 = | 52/2 | 26/2 | 24/2 | 12/2
+3rd pay period, S1 = | 52/3 | 26/3 | 24/3 | 12/3
+Etc., last pay period, S1 = | 52/52 | 26/26 | 24/24 | 12/12
+I
+= Gross pay for the pay period. This includes overtime earned and paid in the same pay period, pension income, qualified pension income, and taxable benefits, plus I
+YTD
+, but does not include amounts in factor B.
+F
+= Payroll deductions for the pay period for employee contributions to a registered pension plan for current and past services, a registered retirement savings plan (RRSP), or a retirement compensation arrangement plus F
+YTD
+.
+Note:
+For full details, see the description under Option 1.
+F2
+= Alimony or maintenance payments required by a legal document dated before May 1, 1997, to be deducted at source from the employee’s salary for the pay period plus F2
+YTD
+. The legal document could be a garnishment or a similar order of a court or competent tribunal.
+Note:
+For full details, see the description under Option 1.
+F4
+= Employee registered pension plan or registered retirement savings plan contributions deducted from the year‑to‑date non-periodic payments. You can also use this field or design another to apply other tax-deductible amounts to the non-periodic payment, such as union dues.
+F5A
+= Deductions for Canada (or Quebec) Pension Plan additional contributions for the pay period deducted from the periodic income plus F5A
+YTD
+.
+Note:
+For the formula, see the description under Option 1.
+F5B
+= Deductions for Canada (or Quebec) Pension Plan additional contributions for the pay period deducted from the non-periodic income plus F5B
+YTD
+.
+Note:
+For the formula, see the description under Option 1.
+U1
+= Union dues for the pay period, plus U1
+YTD
+.
+B1
+= Year‑to‑date (before this pay period) non-periodic payments such as bonuses, retroactive pay increases, vacation pay when vacation is not taken, and accumulated overtime. Since the tax on a current non-periodic payment is calculated separately, do not include the current non-periodic payment in calculating A.
+Note:
+For overtime earned and paid in the same pay period, the payment is included with the I factor. Also, when the employee gets vacation pay and takes vacation, the income is included in the I factor. If you want to make deductions such as RRSP contributions from the bonus payment, see the instructions in Option 1 for using factors F3 and F4.
+Formula to calculate basic federal tax (T3)
+T3
+= (R × A) – K – K1 – K2 – K3 – K4
+If the result is negative, T3 = $0.
+Only for employees in Quebec:
+T3
+= (R × A) – K – K1 – K2Q – K3 – K4
+If the result is negative, T3 = $0.
+R and K are based on 2027 index values for A see the
+Rates (R, V), income thresholds (A), and constants
+(K, KP) for 2027 Table 8.1
+in Chapter 8.
+A
+= Projected annual taxable income
+K1
+= 0.14 × TC
+K2
+= [(0.14 × (0.0475 × ((S1 × PE) + B1 – $3,500.00)*, maximum $3,477.00)) + (0.14 × (0.0164 × ((S1 × IE) + B1), maximum $1,161.12))]
+* If the result is negative, enter $0.
+Only for employees in Quebec:
+K2Q
+= [(0.14 × (0.0530 × ((S1 × PE) + B1 – $3,500.00)*, maximum $3,879.60)) +
+(0.14 × (0.0129 × ((S1 × IE) + B1), maximum $913.32)) +
+(0.14 × (0.0043 × S1 × IE) + B1), maximum $455.80))]
+* If the result is negative, enter $0.
+Where:
+PE
+= Pensionable earnings for the pay period, or the gross income plus any taxable benefits for the pay period, plus PI
+YTD
+IE
+= Insurable earnings for the pay period, including insurable taxable benefits for the pay period, plus IE
+YTD
+The above has to follow the rules in Chapter 6 – “Canada Pension Plan” and Chapter 7 – “Employment Insurance”.
+K4
+= The lesser of:
+(i) 0.14 × A*;
+(ii) 0.14 × CEA
+CEA is an indexed amount. See Table 8.2
+Other rates and amounts
+in Chapter 8.
+* For the Canada employment amount, A is the annual gross income from office or employment before deductions. Only include the amounts from office or employment, this is the same amount you normally report in box 14 of the T4 slip (s).
+Formula to calculate the federal tax payable (T1)
+T1
+= Annual federal tax deduction except for Quebec, outside Canada, and in Canada beyond the limits of any province or territory
+= (T3 – LCF)*
+* If the result is negative, enter $0.
+Only for employees in Quebec:
+T1
+= (T3 – LCF)* – (0.165 × T3)
+* If the result is negative, enter $0.
+Only for employees outside Canada or in Canada beyond the limits of any province or territory:
+T1
+= [T3 + (0.48 × T3) – LCF]*
+* If the result is negative, enter $0.
+LCF
+= The lesser of:
+(i) $750;
+(ii) 15% of the amount deducted or withheld for the pay period for the acquisition by the employee of approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation
+Note:
+If the shares are invested in an RRSP, then the amount invested can be used to determine the annual taxable income amount. If you want to calculate the credit on an annual basis, (P x LCF) is replaced by LCF, where LCF is 15% of the amount deducted or withheld for the year for the acquisition, by the employee, of approved shares of the capital stock of a prescribed labour-sponsored venture capital corporation. The maximum LCF credit for the whole year cannot exceed $750.
+Formulas to calculate provincial and territorial tax payable (T2)
+We have not repeated the entire explanation for the provincial and territorial variables. The variables for Option 2 are the same as for Option 1, except for factor K2P, which is as follows:
+K2P
+= [(Lowest provincial or territorial tax rate × (0.0475 × ((S1 × PE) + B1 – $3,500.00)*, maximum $3,477.00)) + (lowest provincial or territorial tax rate × (0.0164 × ((S1 × IE) + B1), maximum $1,161.12))]
+* If the result is negative, enter $0.
+Replace the lowest provincial or territorial tax rate with the appropriate rate for the province or territory that applies to the employee or pensioner.
+Only for employees in Quebec:
+T2
+= $0
+Only for employees outside Canada or in Canada beyond the limits of any province or territory:
+T2
+= $0
+Formulas to calculate the estimated federal and provincial or territorial tax deductions (T) for the pay period
+T
+= [((T1 + T2 – M1) / S1) – M]* + L
+* If the result is negative, T = L.
+The resulting amount can be rounded to the nearest multiple of $0.05 or $0.01.
+Only for employees in Quebec, outside Canada, and in Canada beyond the limits of any province or territory:
+T
+= Estimated federal tax deduction for the pay period**
+= [((T1 – M1) / S1) – M]* + L
+* If the result is negative, T = L.
+** The resulting amount can be rounded to the nearest multiple of $0.05 or $0.01.
+M
+= Do not include any year‑to‑date extra tax deductions requested by the employee, factor L. Tax already deducted on non-periodic payments such as bonuses, is included in factor M1.
+M1
+= Accumulated federal and provincial (or territorial) tax deductions on non-periodic payments such as bonuses, if any, to the last pay period. Do not include any year‑to‑date extra tax deductions for the year requested by the employee, factor L or any tax included in factor M. The T factor (tax deduction for the pay period) will not include the tax on the non-periodic payment. The tax to be deducted on a current non‑periodic payment is kept in another field TB.
+TB
+= Estimated federal and provincial or territorial tax deduction on a non-periodic payment for the pay period
+= Step 1 minus Step 2 below (if negative, TB = $0)
+Step 1
+Projected annual taxable income including B1 and B payable now
+A
+= [(S1 × (I – F – F2 – F5A – U1)) – HD – F1] + (B1– F4 – F5B
+YTD
+) + (B – F3 – F5B)]
+Step 2
+Projected annual taxable income including B1, but not B payable now
+A
+= [(S1 × (I – F – F2 – F5A – U1)) – HD – F1] + (B1 – F4 – F5B
+YTD
+)]
+Chapter 6 – Canada Pension Plan
+For all the following formulas, round the resulting amount to the nearest $0.01.
+Note:
+This chapter also outlines the QPP formulas as those are needed for the federal tax calculation.
+To determine CPP contributions for employees receiving salary or wages
+C
+= The lesser of:
+(i) $4,209.00* × (PM/12) – D*;
+(ii) 0.0575* × [PI – ($3,500.00 / P)]
+If the result is negative, C = $0.
+* For employees employed in Quebec
+use the QPP max contribution amount of $4,611.60 instead of $4,209.00;
+use DQ instead of D;
+use the QPP contribution rate of 0.0630 instead of 0.0575.
+To determine CPP contributions — only for employees paid by commission
+C
+= The lesser of:
+(i) $4,209.00* × (PM/12) – D*;
+(ii) 0.0575* × [G – ($3,500.00 × N / 365, minimum $67.30)]
+If the result is negative, C = $0.
+* For employees employed in Quebec
+use the QPP max contribution amount of $4,611.60 instead of $4,209.00;
+use DQ instead of D;
+use the QPP contribution rate of 0.0630 instead of 0.0575.
+To determine CPP contributions for employees who were transferred by their employer from Quebec to a location outside Quebec during the year receiving salary or wages
+C
+= The lesser of:
+(i) $4,209.00 × (PM/12) – [(DQ × (0.0575/0.0630)*) + D];
+(ii) 0.0575 × [PI – ($3,500.00 / P)]
+If the result is negative, C = $0.
+* No rounding required for this factor.
+To determine CPP contributions for employees who were transferred by their employer from Quebec to a location outside Quebec — only for employees paid by commission
+C
+= The lesser of:
+(i) $4,209.00 × (PM/12) – [(DQ × (0.0575/0.0630)*) + D];
+(ii) 0.0575 × [G – ($3,500.00 × N / 365, minimum $67.30)]
+If the result is negative, C = $0.
+* No rounding required for this factor.
+To determine QPP contributions for employees who were transferred by their employer to Quebec from a location outside Quebec during the year receiving salary or wages
+C
+= The lesser of:
+(i) $4,611.60 × (PM/12) – [(D × (0.0630/0.0575)*) + DQ];
+(ii) 0.0630 × [PI – ($3,500.00 / P)]
+If the result is negative, C = $0.
+* No rounding required for this factor.
+To determine QPP contributions for employees who were transferred by their employer to Quebec from a location outside Quebec during the year — only for employees paid by commission
+C
+= The lesser of:
+(i) $4,611.60 × (PM/12) – [(D × (0.0630/0.0575)*) + DQ];
+(ii) 0.0630 × [G – ($3,500.00 × N / 365, minimum $67.30)]
+If the result is negative, C = $0.
+* No rounding required for this factor.
+To determine CPP2 contributions for employees receiving salary or wages
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – D2*;
+(ii) (PI
+YTD
++ PI – W) × 0.04
+If the result is negative, C2 = $0.
+* For employees employed in Quebec, use D2Q instead of D2.
+W
+= The greater of:
+(i) PI
+YTD;
+(ii) YMPE × (PM/12)
+To determine CPP2 contributions – only for employees paid by commission
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – D2*;
+(ii) (G
+YTD
++ G – W) × 0.04
+If the result is negative, C2 = $0.
+* For employees employed in Quebec, use D2Q instead of D2.
+W
+= The greater of:
+(i) G
+YTD;
+(ii) YMPE × (PM/12)
+To determine CPP2 contributions for employees who were transferred by their employer from Quebec to a location outside Quebec during the year receiving salary or wages
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – [(D2Q × (0.04/0.04)) + D2];
+(ii) (PI
+YTD
++ PI – W ) × 0.04
+If the result is negative, C2 = $0.
+W
+= The greater of:
+(i) PI
+YTD;
+(ii) YMPE × (PM/12)
+To determine CPP2 contributions for employees who were transferred by their employer from Quebec to a location outside Quebec during the year – only for employees paid by commission
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – [(D2Q × (0.04/0.04)) + D2];
+(ii) (G
+YTD
++ G – W) × 0.04
+If the result is negative, C2 = $0.
+W
+= The greater of:
+(i) G
+YTD;
+(ii) YMPE × (PM/12)
+To determine QPP2 contributions for employees who were transferred by their employer to Quebec from a location outside Quebec during the year receiving salary or wages
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – [(D2 × (0.04/0.04)) + D2Q];
+(ii) (PI
+YTD
++ PI – W) × 0.04
+If the result is negative, C2 = $0.
+W
+= The greater of:
+(i) PI
+YTD;
+(ii) YMPE × (PM/12)
+To determine QPP2 contributions for employees who were transferred by their employer to Quebec from a location outside Quebec during the year – only for employees paid by commission
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – [(D2 × (0.04/0.04)) + D2Q];
+(ii) (G
+YTD
++ G – W) × 0.04
+If the result is negative, C2 = $0.
+W
+= The greater of:
+(i) G
+YTD;
+(ii) YMPE × (PM/12)
+Each employer needs to deduct CPP contributions based on the employee’s pensionable income, without regard to any other earnings the employee may have had with another employer in the same year. Accordingly, you must use the maximum above even if the employee works for you less than 12 months. Similarly, you are not entitled to a refund of the employer’s share of CPP if the employee works for you less than 12 months.
+For payments where the employee receives remuneration such as a bonus, retroactive pay increase, vacation pay when vacation is not taken, or accumulated overtime pay, and the payment is not included with the regular remuneration for the current pay period, you should introduce a code or use the factor B with the record. Also do this if a non-periodic payment is made and no regular remuneration is paid in the pay period. You do this to avoid allowing the basic exemption for the pay period ($3,500.00 / P) in the formula described above.
+The basic exemption amount ($3,500.00 / P) used to determine the employee’s contributions for the pay period must stay the same throughout the year, regardless of whether an employee has worked in each week of the pay period.
+In the pay period that the employee reaches maximum C, the basic exemption may be higher than ($3,500.00 / P) to account for any remaining exemption. For that same reason, it’s also possible that C2 will not start calculating in the same period that maximum C is reached. The formulas are designed to make sure that C2 calculations only begin once the employee’s YMPE is reached.
+Also, you should determine the number of pay periods at the start of the year (for example, for weekly, you can have 52 or 53 pay periods and, for biweekly, you can have 26 or 27 pay periods). This is to make sure that you have deducted employee contributions properly.
+Special CPP situations
+You will have to either start or stop deducting CPP contributions under the following circumstances:
+Your employee turns 18
+– Start deducting CPP contributions for the first pay dated in the month after the employee turns 18.
+Your employee turns 70
+– Deduct CPP contributions up to and including the last pay dated in the month in which the employee turns 70.
+Your employee gives you a completed Form CPT30
+– The employee can either stop or restart contributing to CPP by filling out Form CPT30, Election to Stop Contributing to the Canada Pension Plan, or a Revocation of a Prior Election. This election is effective on the first day of the month following the receipt of the completed form.
+For detailed information and examples, visit
+canada.ca/payroll
+.
+Use the same PM throughout the year, unless an election to stop contributing to the Canada Pension Plan, or a revocation of a prior election is made.
+Employee’s CPP basic exemption for various pay periods
+Table 6.1 Basic exemption
+Basic exemption
+Pay period | Basic exemption ($)
+Annually (1) | 3,500.00
+Semi-annually (2) | 1,750.00
+Quarterly (4) | 875.00
+Monthly (12) | 291.66
+Semi-monthly (24) | 145.83
+Biweekly (26) | 134.61
+Biweekly (27) | 129.62
+Weekly (52) | 67.30
+Weekly (53) | 66.03
+22 pay periods | 159.09
+13 pay periods | 269.23
+10 pay periods | 350.00
+Daily (240) | 14.58
+Hourly (2000) | 1.75
+Chapter 7 – Employment Insurance
+Formula to calculate EI premiums
+As an employer, you have to remit these deductions along with your share of EI premiums. For more information, visit
+canada.ca/payroll
+.
+The formula below will allow you to determine, in your payroll calculations, the premium payable by an insured person under the Employment Insurance Act. The formula is:
+EI
+= The lesser of:
+(i) $1,161.12 – D1;
+(ii) 0.0164 × IE
+Only for employees in Quebec:
+EI = the lesser of
+(i) $913.32 – D1;
+(ii) 0.0129 × IE*
+* Round the resulting amount(s) in ii) to the nearest $0.01.
+Note:
+When an employee changes province or territory of employment during the year but stays with the same employer, the maximum premium for the year is based on the provinces or territories where the first $70,800.00 of insurable earnings is paid.
+Example:
+An employee makes $30,000 of insurable earnings in Ontario, changes their province of employment to Quebec, and makes an extra $50,000 with the same employer. The employee’s maximum premium is calculated as follows:
+In Ontario: $30,000.00 × 1.64% = $492.00
+In Quebec: $40,800.00 × 1.29% = $526.32
+Totals: $70,800.00 = $1,018.32
+Chapter 8 – Rates and amounts
+To download the Chapter 8 tables in comma-separated value (CSV) format see the
+T4127 Payroll Deductions Formulas
+website.
+Table 8.1 Rates (R, V), income thresholds (A), and constants (K, KP) for 2027
+Table 8.1 Rates (R, V), income thresholds (A), and constants (K, KP) for 2027
+| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th
+Federal | A | 0 | 60,044 | 120,088 | 186,157 | 265,203 | | |
+R | 0.1400 | 0.2050 | 0.2600 | 0.2900 | 0.3300 | | |
+K | 0 | 3,903 | 10,508 | 16,092 | 26,701 | | |
+AB | A | 0 | 62,424 | 157,344 | 188,813 | 251,750 | 377,625 | |
+V | 0.0800 | 0.1000 | 0.1200 | 0.1300 | 0.1400 | 0.1500 | |
+KP | 0 | 1,248 | 4,395 | 6,283 | 8,801 | 12,577 | |
+BC | A | 0 | 50,363 | 100,728 | 115,648 | 140,430 | 190,405 | 265,545 |
+V | 0.0560 | 0.0770 | 0.1050 | 0.1229 | 0.1470 | 0.1680 | 0.2050 |
+KP | 0 | 1,058 | 3,878 | 5,948 | 9,332 | 13,331 | 23,156 |
+MB | A | 0 | 47,000 | 100,000 | | | | |
+V | 0.1080 | 0.1275 | 0.1740 | | | | |
+KP | 0 | 917 | 5,567 | | | | |
+NB | A | 0 | 53,693 | 107,388 | 198,902 | | | |
+V | 0.0940 | 0.1400 | 0.1600 | 0.1950 | | | |
+KP | 0 | 2,470 | 4,618 | 11,579 | | | |
+NL | A | 0 | 46,152 | 92,303 | 164,792 | 230,710 | 294,734 | 589,469 | 1,178,938
+V | 0.0870 | 0.1450 | 0.1580 | 0.1780 | 0.1980 | 0.2080 | 0.2130 | 0.2180
+KP | 0 | 2,677 | 3,877 | 7,173 | 11,787 | 14,734 | 17,681 | 23,576
+NS | A | 0 | 32,080 | 64,160 | 100,827 | 162,624 | | |
+V | 0.0879 | 0.1495 | 0.1667 | 0.1750 | 0.2100 | | |
+KP | 0 | 1,976 | 3,080 | 3,917 | 9,608 | | |
+NT | A | 0 | 54,381 | 108,765 | 176,827 | | | |
+V | 0.0590 | 0.0860 | 0.1220 | 0.1405 | | | |
+KP | 0 | 1,468 | 5,384 | 8,655 | | | |
+NU | A | 0 | 57,252 | 114,503 | 186,156 | | | |
+V | 0.0400 | 0.0700 | 0.0900 | 0.1150 | | | |
+KP | 0 | 1,718 | 4,008 | 8,662 | | | |
+ON | A | 0 | 55,023 | 110,049 | 150,000 | 220,000 | | |
+V | 0.0505 | 0.0915 | 0.1116 | 0.1216 | 0.1316 | | |
+KP | 0 | 2,256 | 4,468 | 5,968 | 8,168 | | |
+PE | A | 0 | 33,928 | 65,820 | 106,890 | 142,520 | 200,000 | |
+V | 0.0950 | 0.1347 | 0.1660 | 0.1762 | 0.1900 | 0.2000 | |
+KP | 0 | 1,347 | 3,407 | 4,497 | 6,464 | 8,464 | |
+SK | A | 0 | 55,950 | 159,856 | | | | |
+V | 0.1050 | 0.1250 | 0.1450 | | | | |
+KP | 0 | 1,119 | 4,316 | | | | |
+YT | A | 0 | 60,044 | 120,088 | 186,157 | 500,000 | | |
+V | 0.0640 | 0.0900 | 0.1090 | 0.1280 | 0.1500 | | |
+KP | 0 | 1,561 | 3,843 | 7,380 | 18,380 | | |
+Table 8.2 Other rates and amounts for 2027
+Table 8.2 Other rates and amounts for 2027
+| Basic amount | Index rate | LCP rate | LCP amount | CEA | S2 | T4 to V1 | V1 rate | Abatement | Surtax
+Federal | BPAF | 0.026 | 0.150 | 750 | 1,540 | | | | |
+AB | 23,225 | 0.020* | | | | | | | |
+BC | 13,216 | - | | | | 690 | | | |
+MB | BPAMB | - | 0.150 | 1,800 | | | | | |
+NB | 14,019 | 0.026 | 0.200 | 2,000 | | | | | |
+NL | 15,495 | 0.033 | | | | | | | |
+NS | 12,350 | 0.035 | 0.200 | 2,000 | | | | | |
+NT | 18,672 | 0.026 | | | | | | | |
+NU | 20,170 | 0.026 | | | | | | | |
+ON | 13,261 | 0.021 | | | | 306 | 0 | 0 | |
+5,940 | 0.20 | |
+7,603 | 0.36 | |
+PE | 15,000 | – | | | | | | | |
+QC | – | – | | | | | | | 0.165 |
+SK | 21,411** | 0.026 | 0.175 | 875 | | | | | |
+YT | BPAYT | 0.026 | | | 1,540 | | | | |
+Outside Canada | | | | | | | | | | 0.480
+*The index rate reflects the lower of the CPI and 2.0%, as per the Alberta escalator introduced in 2024.
+**The basic amount is increased by $500 in addition to the annual indexing, as per the Saskatchewan Affordability Act introduced in 2025.
+For information on 2027 federal personal amounts, see the form TD1, Personal Tax Credits Return and the form TD1X, Commission Income and Expenses for Payroll Tax Deductions. For information on 2027 provincial or territorial personal amounts, see the respective form TD1AB, TD1BC, TD1MB, TD1NB, TD1NL, TD1NS, TD1NT, TD1NU, TD1ON, TD1PE, TD1SK, or TD1YT. For information on QC amounts, refer to Revenu Québec.
+Table 8.3 Canada Pension Plan / Quebec Pension Plan 2027 contribution rates and amounts
+Table 8.3 Canada Pension Plan / Quebec Pension Plan 2027 contribution rates and amounts
+CPP/QPP | Year's Maximum Pensionable Earnings (YMPE) | Basic Exemption | Year's Maximum Contributory Earnings (YMCE) | Employee and Employer Total Contribution Rate | Maximum Employee and Employer Total Contribution | YMPE Before Rounding
+CPP (Canada except QC) | 76,700.00 | 3,500.00 | 73,200.00 | 0.0575 | 4,209.00 | 76,788.04
+QPP (QC) | 76,700.00 | 3,500.00 | 73,200.00 | 0.0630 | 4,611.60 | 76,788.04
+Table 8.4 Base Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts
+Table 8.4 Base Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts
+CPP/QPP | Year's Maximum Pensionable Earnings (YMPE) | Base Employee and Employer Contribution Rate | Maximum Base Employee and Employer Contribution
+CPP (Canada except QC) | 76,700.00 | 0.0475 | 3,477.00
+QPP (QC) | 76,700.00 | 0.0530 | 3,879.60
+Table 8.5 First additional Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts
+Table 8.5 First additional Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts
+CPP/QPP | Year's Maximum Pensionable Earnings (YMPE) | First Additional Employee and Employer Contribution Rate | Maximum First Additional Employee and Employer Contribution*
+CPP (Canada except QC) | 76,700.00 | 0.0100 | 732.00
+QPP (QC) | 76,700.00 | 0.0100 | 732.00
+Table 8.6 Second additional Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts
+Table 8.6 Second additional Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts
+CPP/QPP | Year's Maximum Pensionable Earnings (YMPE) | Year's Additional Maximum Pensionable Earnings (YAMPE) | Pensionable earnings subject to Second Additional Contribution | Second Additional Employee and Employer Contribution Rate | Maximum Second Additional Employee and Employer Contribution*
+CPP (Canada except QC) | 76,700.00 | 87,400.00 | 10,700.00 | 0.0400 | 428.00
+QPP (QC) | 76,700.00 | 87,400.00 | 10,700.00 | 0.0400 | 428.00
+Table 8.7 Employment Insurance 2027 rates and amounts
+Table 8.7 Employment Insurance 2027 rates and amounts
+EI | Maximum Annual Insurable Earnings | Employee Contribution Rate | Employer Contribution Rate | Maximum Annual Employee Premium | Maximum Annual Employer Premium
+Canada except QC | 70,800.00 | 0.0164 | 0.02296 | 1,161.12 | 1,625.57
+QC | 70,800.00 | 0.0129 | 0.01806 | 913.32 | 1,278.65
+Table 8.8 Québec Parental Insurance Plan 2027 rates and amounts
+Table 8.8 Québec Parental Insurance Plan 2027 rates and amounts
+QPIP | Maximum Annual Insurable Earnings | Employee Contribution Rate | Employer Contribution Rate | Maximum Annual Employee Premium | Maximum Annual Employer Premium
+QC | 106,000.00 | 0.00430 | 0.00602 | 455.80 | 638.12
+Claim codes for 2027
+Table 8.9 Federal claim codes (using maximum BPAF)
+Table 8.9 Federal claim codes (using maximum BPAF)
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TC ($) | Option 1, K1 ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 16,879.00 | 16,879.00 | 2,363.06
+2 | 16,879.01 | 19,786.00 | 18,332.50 | 2,566.55
+3 | 19,786.01 | 22,693.00 | 21,239.50 | 2,973.53
+4 | 22,693.01 | 25,600.00 | 24,146.50 | 3,380.51
+5 | 25,600.01 | 28,507.00 | 27,053.50 | 3,787.49
+6 | 28,507.01 | 31,414.00 | 29,960.50 | 4,194.47
+7 | 31,414.01 | 34,321.00 | 32,867.50 | 4,601.45
+8 | 34,321.01 | 37,228.00 | 35,774.50 | 5,008.43
+9 | 37,228.01 | 40,135.00 | 38,681.50 | 5,415.41
+10 | 40,135.01 | 43,042.00 | 41,588.50 | 5,822.39
+Table 8.10 Alberta claim codes
+Table 8.10 Alberta claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 23,225.00 | 23,225.00 | 1,858.00
+2 | 23,225.01 | 26,547.00 | 24,886.00 | 1,990.88
+3 | 26,547.01 | 29,869.00 | 28,208.00 | 2,256.64
+4 | 29,869.01 | 33,191.00 | 31,530.00 | 2,522.40
+5 | 33,191.01 | 36,513.00 | 34,852.00 | 2,788.16
+6 | 36,513.01 | 39,835.00 | 38,174.00 | 3,053.92
+7 | 39,835.01 | 43,157.00 | 41,496.00 | 3,319.68
+8 | 43,157.01 | 46,479.00 | 44,818.00 | 3,585.44
+9 | 46,479.01 | 49,801.00 | 48,140.00 | 3,851.20
+10 | 49,801.01 | 53,123.00 | 51,462.00 | 4,116.96
+Table 8.11 British Columbia claim codes
+Table 8.11 British Columbia claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 13,216.00 | 13,216.00 | 740.10
+2 | 13,216.01 | 16,190.00 | 14,703.00 | 823.37
+3 | 16,190.01 | 19,164.00 | 17,677.00 | 989.91
+4 | 19,164.01 | 22,138.00 | 20,651.00 | 1,156.46
+5 | 22,138.01 | 25,112.00 | 23,625.00 | 1,323.00
+6 | 25,112.01 | 28,086.00 | 26,599.00 | 1,489.54
+7 | 28,086.01 | 31,060.00 | 29,573.00 | 1,656.09
+8 | 31,060.01 | 34,034.00 | 32,547.00 | 1,822.63
+9 | 34,034.01 | 37,008.00 | 35,521.00 | 1,989.18
+10 | 37,008.01 | 39,982.00 | 38,495.00 | 2,155.72
+Table 8.12 Manitoba claim codes (Using maximum BPAMB)
+Table 8.12 Manitoba claim codes (Using maximum BPAMB)
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 15,780.00 | 15,780.00 | 1,704.24
+2 | 15,780.01 | 17,473.00 | 16,626.50 | 1,795.66
+3 | 17,473.01 | 19,166.00 | 18,319.50 | 1,978.51
+4 | 19,166.01 | 20,859.00 | 20,012.50 | 2,161.35
+5 | 20,859.01 | 22,552.00 | 21,705.50 | 2,344.19
+6 | 22,552.01 | 24,245.00 | 23,398.50 | 2,527.04
+7 | 24,245.01 | 25,938.00 | 25,091.50 | 2,709.88
+8 | 25,938.01 | 27,631.00 | 26,784.50 | 2,892.73
+9 | 27,631.01 | 29,324.00 | 28,477.50 | 3,075.57
+10 | 29,324.01 | 31,017.00 | 30,170.50 | 3,258.41
+Table 8.13 New Brunswick claim codes
+Table 8.13 New Brunswick claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 14,019.00 | 14,019.00 | 1,317.79
+2 | 14,019.01 | 16,889.00 | 15,454.00 | 1,452.68
+3 | 16,889.01 | 19,759.00 | 18,324.00 | 1,722.46
+4 | 19,759.01 | 22,629.00 | 21,194.00 | 1,992.24
+5 | 22,629.01 | 25,499.00 | 24,064.00 | 2,262.02
+6 | 25,499.01 | 28,369.00 | 26,934.00 | 2,531.80
+7 | 28,369.01 | 31,239.00 | 29,804.00 | 2,801.58
+8 | 31,239.01 | 34,109.00 | 32,674.00 | 3,071.36
+9 | 34,109.01 | 36,979.00 | 35,544.00 | 3,341.14
+10 | 36,979.01 | 39,849.00 | 38,414.00 | 3,610.92
+Table 8.14 Newfoundland and Labrador claim codes
+Table 8.14 Newfoundland and Labrador claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 15,495.00 | 15,495.00 | 1,348.07
+2 | 15,495.01 | 17,991.00 | 16,743.00 | 1,456.64
+3 | 17,991.01 | 20,487.00 | 19,239.00 | 1,673.79
+4 | 20,487.01 | 22,983.00 | 21,735.00 | 1,890.95
+5 | 22,983.01 | 25,479.00 | 24,231.00 | 2,108.10
+6 | 25,479.01 | 27,975.00 | 26,727.00 | 2,325.25
+7 | 27,975.01 | 30,471.00 | 29,223.00 | 2,542.40
+8 | 30,471.01 | 32,967.00 | 31,719.00 | 2,759.55
+9 | 32,967.01 | 35,463.00 | 34,215.00 | 2,976.71
+10 | 35,463.01 | 37,959.00 | 36,711.00 | 3,193.86
+Table 8.15 Nova Scotia claim codes
+Table 8.15 Nova Scotia claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 12,350.00 | 12,350.00 | 1,085.57
+2 | 12,350.01 | 14,085.00 | 13,217.50 | 1,161.82
+3 | 14,085.01 | 15,820.00 | 14,952.50 | 1,314.32
+4 | 15,820.01 | 17,555.00 | 16,687.50 | 1,466.83
+5 | 17,555.01 | 19,290.00 | 18,422.50 | 1,619.34
+6 | 19,290.01 | 21,025.00 | 20,157.50 | 1,771.84
+7 | 21,025.01 | 22,760.00 | 21,892.50 | 1,924.35
+8 | 22,760.01 | 24,495.00 | 23,627.50 | 2,076.86
+9 | 24,495.01 | 26,230.00 | 25,362.50 | 2,229.36
+10 | 26,230.01 | 27,965.00 | 27,097.50 | 2,381.87
+Table 8.16 Northwest Territories claim codes
+Table 8.16 Northwest Territories claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 18,672.00 | 18,672.00 | 1,101.65
+2 | 18,672.01 | 21,883.00 | 20,277.50 | 1,196.37
+3 | 21,883.01 | 25,094.00 | 23,488.50 | 1,385.82
+4 | 25,094.01 | 28,305.00 | 26,699.50 | 1,575.27
+5 | 28,305.01 | 31,516.00 | 29,910.50 | 1,764.72
+6 | 31,516.01 | 34,727.00 | 33,121.50 | 1,954.17
+7 | 34,727.01 | 37,938.00 | 36,332.50 | 2,143.62
+8 | 37,938.01 | 41,149.00 | 39,543.50 | 2,333.07
+9 | 41,149.01 | 44,360.00 | 42,754.50 | 2,522.52
+10 | 44,360.01 | 47,571.00 | 45,965.50 | 2,711.96
+Table 8.17 Nunavut claim codes
+Table 8.17 Nunavut claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 20,170.00 | 20,170.00 | 806.80
+2 | 20,170.01 | 23,432.00 | 21,801.00 | 872.04
+3 | 23,432.01 | 26,694.00 | 25,063.00 | 1,002.52
+4 | 26,694.01 | 29,956.00 | 28,325.00 | 1,133.00
+5 | 29,956.01 | 33,218.00 | 31,587.00 | 1,263.48
+6 | 33,218.01 | 36,480.00 | 34,849.00 | 1,393.96
+7 | 36,480.01 | 39,742.00 | 38,111.00 | 1,524.44
+8 | 39,742.01 | 43,004.00 | 41,373.00 | 1,654.92
+9 | 43,004.01 | 46,266.00 | 44,635.00 | 1,785.40
+10 | 46,266.01 | 49,528.00 | 47,897.00 | 1,915.88
+Table 8.18 Ontario claim codes
+Table 8.18 Ontario claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 13,261.00 | 13,261.00 | 669.68
+2 | 13,261.01 | 16,118.00 | 14,689.50 | 741.82
+3 | 16,118.01 | 18,975.00 | 17,546.50 | 886.10
+4 | 18,975.01 | 21,832.00 | 20,403.50 | 1,030.38
+5 | 21,832.01 | 24,689.00 | 23,260.50 | 1,174.66
+6 | 24,689.01 | 27,546.00 | 26,117.50 | 1,318.93
+7 | 27,546.01 | 30,403.00 | 28,974.50 | 1,463.21
+8 | 30,403.01 | 33,260.00 | 31,831.50 | 1,607.49
+9 | 33,260.01 | 36,117.00 | 34,688.50 | 1,751.77
+10 | 36,117.01 | 38,974.00 | 37,545.50 | 1,896.05
+Table 8.19 Prince Edward Island claim codes
+Table 8.19 Prince Edward Island claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 15,000.00 | 15,000.00 | 1,425.00
+2 | 15,000.01 | 16,600.00 | 15,800.00 | 1,501.00
+3 | 16,600.01 | 18,200.00 | 17,400.00 | 1,653.00
+4 | 18,200.01 | 19,800.00 | 19,000.00 | 1,805.00
+5 | 19,800.01 | 21,400.00 | 20,600.00 | 1,957.00
+6 | 21,400.01 | 23,000.00 | 22,200.00 | 2,109.00
+7 | 23,000.01 | 24,600.00 | 23,800.00 | 2,261.00
+8 | 24,600.01 | 26,200.00 | 25,400.00 | 2,413.00
+9 | 26,200.01 | 27,800.00 | 27,000.00 | 2,565.00
+10 | 27,800.01 | 29,400.00 | 28,600.00 | 2,717.00
+Table 8.20 Saskatchewan claim codes
+Table 8.20 Saskatchewan claim codes
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 21,411.00 | 21,411.00 | 2,248.16
+2 | 21,411.01 | 23,969.00 | 22,690.00 | 2,382.45
+3 | 23,969.01 | 26,527.00 | 25,248.00 | 2,651.04
+4 | 26,527.01 | 29,085.00 | 27,806.00 | 2,919.63
+5 | 29,085.01 | 31,643.00 | 30,364.00 | 3,188.22
+6 | 31,643.01 | 34,201.00 | 32,922.00 | 3,456.81
+7 | 34,201.01 | 36,759.00 | 35,480.00 | 3,725.40
+8 | 36,759.01 | 39,317.00 | 38,038.00 | 3,993.99
+9 | 39,317.01 | 41,875.00 | 40,596.00 | 4,262.58
+10 | 41,875.01 | 44,433.00 | 43,154.00 | 4,531.17
+Table 8.21 Yukon Claim Codes (using maximum BPAYT)
+Table 8.21 Yukon Claim Codes (using maximum BPAYT)
+Claim code | Total claim amount ($) from | Total claim amount ($) to | Option 1, TCP ($) | Option 1, K1P ($)
+0 | No claim amount | No claim amount | 0.00 | 0.00
+1 | 0.00 | 16,879.00 | 16,879.00 | 1,080.26
+2 | 16,879.01 | 19,786.00 | 18,332.50 | 1,173.28
+3 | 19,786.01 | 22,693.00 | 21,239.50 | 1,359.33
+4 | 22,693.01 | 25,600.00 | 24,146.50 | 1,545.38
+5 | 25,600.01 | 28,507.00 | 27,053.50 | 1,731.42
+6 | 28,507.01 | 31,414.00 | 29,960.50 | 1,917.47
+7 | 31,414.01 | 34,321.00 | 32,867.50 | 2,103.52
+8 | 34,321.01 | 37,228.00 | 35,774.50 | 2,289.57
+9 | 37,228.01 | 40,135.00 | 38,681.50 | 2,475.62
+10 | 40,135.01 | 43,042.00 | 41,588.50 | 2,661.66
+Table 8.22 Rates (R, V), income thresholds (A), and constants (K, KP) for 2026
+Table 8.22 Rates (R, V), income thresholds (A), and constants (K, KP) for 2026
+| 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th
+Federal | A | 0 | 58,523 | 117,045 | 181,440 | 258,482 | | |
+R | 0.1400 | 0.2050 | 0.2600 | 0.2900 | 0.3300 | | |
+K | 0 | 3,804 | 10,241 | 15,685 | 26,024 | | |
+AB | A | 0 | 61,200 | 154,259 | 185,111 | 246,813 | 370,220 | |
+V | 0.0800 | 0.1000 | 0.1200 | 0.1300 | 0.1400 | 0.1500 | |
+KP | 0 | 1,224 | 4,309 | 6,160 | 8,628 | 12,331 | |
+BC | A | 0 | 50,363 | 100,728 | 115,648 | 140,430 | 190,405 | 265,545 |
+V | 0.0560 | 0.0770 | 0.1050 | 0.1229 | 0.1470 | 0.1680 | 0.2050 |
+KP | 0 | 1,058 | 3,878 | 5,948 | 9,332 | 13,331 | 23,156 |
+MB | A | 0 | 47,000 | 100,000 | | | | |
+V | 0.1080 | 0.1275 | 0.1740 | | | | |
+KP | 0 | 917 | 5,567 | | | | |
+NB | A | 0 | 52,333 | 104,666 | 193,861 | | | |
+V | 0.0940 | 0.1400 | 0.1600 | 0.1950 | | | |
+KP | 0 | 2,407 | 4,501 | 11,286 | | | |
+NL | A | 0 | 44,678 | 89,354 | 159,528 | 223,340 | 285,319 | 570,638 | 1,141,275
+V | 0.0870 | 0.1450 | 0.1580 | 0.1780 | 0.1980 | 0.2080 | 0.2130 | 0.2180
+KP | 0 | 2,591 | 3,753 | 6,943 | 11,410 | 14,263 | 17,117 | 22,823
+NS | A | 0 | 30,995 | 61,991 | 97,417 | 157,124 | | |
+V | 0.0879 | 0.1495 | 0.1667 | 0.1750 | 0.2100 | | |
+KP | 0 | 1,909 | 2,976 | 3,784 | 9,283 | | |
+NT | A | 0 | 53,003 | 106,009 | 172,346 | | | |
+V | 0.0590 | 0.0860 | 0.1220 | 0.1405 | | | |
+KP | 0 | 1,431 | 5,247 | 8,436 | | | |
+NU | A | 0 | 55,801 | 111,602 | 181,439 | | | |
+V | 0.0400 | 0.0700 | 0.0900 | 0.1150 | | | |
+KP | 0 | 1,674 | 3,906 | 8,442 | | | |
+ON | A | 0 | 53,891 | 107,785 | 150,000 | 220,000 | | |
+V | 0.0505 | 0.0915 | 0.1116 | 0.1216 | 0.1316 | | |
+KP | 0 | 2,210 | 4,376 | 5,876 | 8,076 | | |
+PE | A | 0 | 33,928 | 65,820 | 106,890 | 142,520 | 200,000 | |
+V | 0.0950 | 0.1347 | 0.1660 | 0.1762 | 0.1900 | 0.2000 | |
+KP | 0 | 1,347 | 3,407 | 4,497 | 6,464 | 8,464 | |
+SK | A | 0 | 54,532 | 155,805 | | | | |
+V | 0.1050 | 0.1250 | 0.1450 | | | | |
+KP | 0 | 1,091 | 4,207 | | | | |
+YT | A | 0 | 58,523 | 117,045 | 181,440 | 500,000 | | |
+V | 0.0640 | 0.0900 | 0.1090 | 0.1280 | 0.1500 | | |
+KP | 0 | 1,522 | 3,745 | 7,193 | 18,193 | | |
+Table 8.23 Other rates and amounts for 2026
+Table 8.23 Other rates and amounts for 2026
+| Basic amount | Index rate | LCP rate | LCP amount | CEA | S2 | T4 to V1 | V1 rate | Abatement | Surtax
+Federal | BPAF | 0.020 | 0.150 | 750 | 1,501 | | | | |
+AB | 22,769 | 0.020 | | | | | | | |
+BC | 13,216 | 0.022 | | | | 575 | | | |
+MB | BPAMB | - | 0.150 | 1,800 | | | | | |
+NB | 13,664 | 0.020 | 0.200 | 2,000 | | | | | |
+NL | 13,094 | 0.011 | | | | | | | |
+NS | 11,932 | 0.016 | 0.200 | 2,000 | | | | | |
+NT | 18,198 | 0.020 | | | | | | | |
+NU | 19,659 | 0.020 | | | | | | | |
+ON | 12,989 | 0.019 | | | | 300 | 0 | 0.000 | |
+5,818 | 0.200 | |
+7,446 | 0.360 | |
+PE | 15,000 | – | | | | | | | |
+QC | – | – | | | | | | | 0.165 |
+SK | 20,381 | 0.020 | 0.175 | 875 | | | | | |
+YT | BPAYT | 0.020 | | | 1,501 | | | | |
+Outside Canada | | | | | | | | | | 0.480
+For information on 2026 federal personal amounts, see the form TD1, Personal Tax Credits Return and the form TD1X, Commission Income and Expenses for Payroll Tax Deductions. For information on 2026 provincial or territorial personal amounts, see the respective form TD1AB, TD1BC, TD1MB, TD1NB, TD1NL, TD1NS, TD1NT, TD1NU, TD1ON, TD1PE, TD1SK, or TD1YT. For information on QC amounts, refer to Revenu Québec.
+Table 8.24 Canada Pension Plan / Quebec Pension Plan 2026 contribution rates and amounts
+Table 8.24 Canada Pension Plan / Quebec Pension Plan 2026 contribution rates and amounts
+CPP/QPP | Year's Maximum Pensionable Earnings (YMPE) | Basic Exemption | Year's Maximum Contributory Earnings (YMCE) | Employee and Employer Contribution Rate | Maximum Employee and Employer Contribution | Year's Maximum Pensionable Earnings (YMPE) Before Rounding
+CPP (Canada except QC) | 74,600.00 | 3,500.00 | 71,100.00 | 0.0595 | 4,230.45 | 74,696.54
+QPP (QC) | 74,600.00 | 3,500.00 | 71,100.00 | 0.0630 | 4,479.30 | 74,696.54
+Table 8.25 Base Canada Pension Plan / Quebec Pension Plan 2026 rates and amounts
+Table 8.25 Base Canada Pension Plan / Quebec Pension Plan 2026 rates and amounts
+CPP/QPP | Year's Maximum Pensionable Earnings (YMPE) | Base Employee and Employer Contribution Rate | Maximum Base Employee and Employer Contribution
+CPP (Canada except QC) | 74,600.00 | 0.0495 | 3,519.45
+QPP (QC) | 74,600.00 | 0.0530 | 3,768.30
+Table 8.26 First additional Canada Pension Plan / Quebec Pension Plan 2026 rates and amounts
+Table 8.26 First additional Canada Pension Plan / Quebec Pension Plan 2026 rates and amounts
+CPP/QPP | Year's Maximum Pensionable Earnings (YMPE) | First Additional Employee and Employer Contribution Rate | Maximum First Additional Employee and Employer Contribution
+CPP (Canada except QC) | 74,600.00 | 0.0100 | 711.00
+QPP (QC) | 74,600.00 | 0.0100 | 711.00
+Table 8.27 Second additional Canada Pension Plan / Quebec Pension Plan 2026 rates and amounts
+Table 8.27 Second additional Canada Pension Plan / Quebec Pension Plan 2026 rates and amounts
+CPP/QPP | Year's Maximum Pensionable Earnings (YMPE) | Year's Additional Maximum Pensionable Earnings (YAMPE) | Pensionable earnings subject to Second Additional Contribution | Second Additional Employee and Employer Contribution Rate | Maximum Second Additional Employee and Employer Contribution
+CPP (Canada except QC) | 74,600.00 | 85,000.00 | 10,400.00 | 0.0400 | 416.00
+QPP (QC) | 74,600.00 | 85,000.00 | 10,400.00 | 0.0400 | 416.00
+Table 8.28 Employment Insurance 2026 rates and amounts
+Table 8.28 Employment Insurance 2026 rates and amounts
+EI | Annual maximum insurable earnings | Employee contribution rate | Employer contribution rate | Annual maximum employee premium | Annual maximum employer premium
+Canada except QC | 68,900.00 | 0.0163 | 0.02282 | 1,123.07 | 1,572.30
+QC | 68,900.00 | 0.0130 | 0.01820 | 895.70 | 1,253.98
+Table 8.29 Québec Parental Insurance Plan 2026 rates and amounts
+Table 8.29 Quebec Parental Plan Insurance 2026 rates and amounts
+QPIP | Maximum Annual Insurable Earnings | Employee Contribution Rate | Employer Contribution Rate | Maximum Annual Employee Premium | Maximum Annual Employer Premium
+QC | 103,000.00 | 0.00430 | 0.00602 | 442.90 | 620.06
+Appendix 1: Example Scenarios for CPP2 treatment
+This appendix provides example scenarios that illustrate the CPP2 contribution formulas.
+*Note: Rate ratios imbedded in the formulas are part of the calculation and should not be rounded. The results from formulas are rounded as each parenthesis is resolved (rounding rules for CPP exemption and CPP/CPP2 contributions apply).
+Scenario 1
+An employee is earning $4,200 per pay period. There are 24 pay periods in the year since this employee is getting paid semi-monthly.
+C, C2 and F5 calculations for the 19
+th
+pay period are as follows:
+PI
+= $4,200.00
+PI
+YTD
+= $75,600.00
+PM
+= 12
+P
+= 24
+D
+= $4,195.98*
+D2
+= $0*
+*See Table 1 for CPP contributions and year-to-date contributions for each pay period.
+C
+= The lesser of:
+(i) $4,209.00 × (PM/12) – D
+= $4,209.00 × (12/12) – $4,195.98
+= $13.02
+(ii) 0.0575 × [PI – ($3,500.00/P)]
+= 0.0575 × [$4,200.00 – ($3,500.00/24)]
+= $233.11
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – D2
+= $428.00 × (12/12) – 0
+= $428.00
+(ii) (PI
+YTD
++ PI – W) × 0.04
+= ($75,600.00 + $4,200.00 – $76,700.00) × 0.04
+= $124.00
+W
+= The greater of:
+(i) PI
+YTD;
+= $75,600.00
+(ii) YMPE × (PM/12)
+= $76,700.00 × (12/12)
+= $76,700.00
+F5
+= C × (0.01/0.0575) + C2
+= $13.02 x (0.01/0.0575) + $124.00
+= $126.26
+Table 1: CPP Contributions (C, C2) and Deductions (F5)
+Table 1: CPP Contributions (C, C2) and Deductions (F5)
+Month | Pay Period | D | C | D2 | C2 | F5
+Jan. | 1 | | $ 233.11 | | | $ 40.54
+| 2 | $ 233.11 | $ 233.11 | | | $ 40.54
+Feb. | 3 | $ 466.22 | $ 233.11 | | | $ 40.54
+| 4 | $ 699.33 | $ 233.11 | | | $ 40.54
+Mar. | 5 | $ 932.44 | $ 233.11 | | | $ 40.54
+| 6 | $ 1,165.55 | $ 233.11 | | | $ 40.54
+Apr. | 7 | $ 1,398.66 | $ 233.11 | | | $ 40.54
+| 8 | $ 1,631.77 | $ 233.11 | | | $ 40.54
+May | 9 | $ 1,864.88 | $ 233.11 | | | $ 40.54
+| 10 | $ 2,097.99 | $ 233.11 | | | $ 40.54
+Jun. | 11 | $ 2,331.10 | $ 233.11 | | | $ 40.54
+| 12 | $ 2,564.21 | $ 233.11 | | | $ 40.54
+Jul. | 13 | $ 2,797.32 | $ 233.11 | | | $ 40.54
+| 14 | $ 3,030.43 | $ 233.11 | | | $ 40.54
+Aug. | 15 | $ 3,263.54 | $ 233.11 | | | $ 40.54
+| 16 | $ 3,496.65 | $ 233.11 | | | $ 40.54
+Sept. | 17 | $ 3,729.76 | $ 233.11 | | | $ 40.54
+| 18 | $ 3,962.87 | $ 233.11 | | | $ 40.54
+Oct. | 19 | $ 4,195.98 | $ 13.02 | | $ 124.00 | $126.26
+| 20 | $ 4,209.00 | | $ 124.00 | $ 168.00 | $168.00
+Nov. | 21 | $ 4,209.00 | | $ 292.00 | $ 136.00 | $136.00
+| 22 | $ 4,209.00 | | $ 428.00 | |
+Dec. | 23 | $ 4,209.00 | | $ 428.00 | |
+| 24 | $ 4,209.00 | | $ 428.00 | |
+Total Contributions | | | $ 4,209.00 | | $ 428.00 |
+Scenario 2
+An employee is earning $4,200 per pay period. There are 24 pay periods in the year since this employee is getting paid semi-monthly. The province of employment is Ontario until the 12th pay period. From the 13th pay period, the province of employment is Quebec until the 20th pay period. For the 21st pay period onwards, the province of employment is Ontario.
+C2 and F5 calculations for the 21st period are as follows:
+PI
+= $4,200.00
+PI
+YTD
+= $84,000.00
+PM
+= 12
+P
+= 24
+D
+= $2,797.32*
+DQ
+= $1,546.71*
+D2
+= $0*
+D2Q
+= $292.00*
+*See Table 2 for CPP contributions and year-to-date contributions for each pay period.
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – [(D2Q × (0.04/0.04)) + D2];
+= $428.00 × (PM/12) – [($292.00 × (0.04/0.04)) + $0];
+= $136.00
+(ii) (PI
+YTD
++ PI – W) × 0.04
+= ($84,000.00 + $4,200.00 – $84,000.00) × 0.04
+= $168.00
+W
+= The greater of:
+(i) PI
+YTD
+;
+= $84,000.00
+(ii) YMPE × (PM/12)
+= $76,700.00 × (12/12)
+= $76,700.00
+F5
+= C × (0.01/0.0575) + C2
+= $0.00 × (0.01/0.0575) + $136.00
+= $136.00
+Table 2: CPP/QPP Contributions (C, C2) and Deductions (F5)
+Table 2: CPP/QPP Contributions (C, C2) and Deductions (F5)
+Month | Province | Pay Period | D | DQ | C | D2 | D2Q | C2 | F5
+Jan. | ON | 1 | | | $ 233.11 | | | | $40.54
+| ON | 2 | $ 233.11 | | $ 233.11 | | | | $40.54
+Feb. | ON | 3 | $ 466.22 | | $ 233.11 | | | | $40.54
+| ON | 4 | $ 699.33 | | $ 233.11 | | | | $40.54
+Mar. | ON | 5 | $ 932.44 | | $ 233.11 | | | | $40.54
+| ON | 6 | $ 1,165.55 | | $ 233.11 | | | | $40.54
+Apr. | ON | 7 | $ 1,398.66 | | $ 233.11 | | | | $40.54
+| ON | 8 | $ 1,631.77 | | $ 233.11 | | | | $40.54
+May | ON | 9 | $ 1,864.88 | | $ 233.11 | | | | $40.54
+| ON | 10 | $ 2,097.99 | | $ 233.11 | | | | $40.54
+Jun. | ON | 11 | $ 2,331.10 | | $ 233.11 | | | | $40.54
+| ON | 12 | $ 2,564.21 | | $ 233.11 | | | | $40.54
+Jul. | QC | 13 | $ 2,797.32 | | $ 255.41 | | | | $40.54
+| QC | 14 | $ 2,797.32 | $ 255.41 | $ 255.41 | | | | $40.54
+Aug. | QC | 15 | $ 2,797.32 | $ 510.82 | $ 255.41 | | | | $40.54
+| QC | 16 | $ 2,797.32 | $ 766.23 | $ 255.41 | | | | $40.54
+Sept. | QC | 17 | $ 2,797.32 | $ 1,021.64 | $ 255.41 | | | | $40.54
+| QC | 18 | $ 2,797.32 | $ 1,277.05 | $ 255.41 | | | | $40.54
+Oct. | QC | 19 | $ 2,797.32 | $ 1,532.46 | $ 14.25 | | | $ 124.00 | $126.26
+| QC | 20 | $ 2,797.32 | $ 1,546.71 | | | $ 124.00 | $ 168.00 | $168.00
+Nov. | ON | 21 | $ 2,797.32 | $ 1,546.71 | | | $ 292.00 | $ 136.00 | $136.00
+| ON | 22 | $ 2,797.32 | $ 1,546.71 | | $ 136.00 | $ 292.00 | |
+Dec. | ON | 23 | $ 2,797.32 | $ 1,546.71 | | $ 136.00 | $ 292.00 | |
+| ON | 24 | $ 2,797.32 | $ 1,546.71 | | $ 136.00 | $ 292.00 | |
+Total Combined Contributions | | | $ 4,344.03* | | | $ 428.00** |
+* CPP contributions: $2,797.32, QPP contributions: $1,546.71
+** CPP2 contributions: $136.00, QPP2 contributions: $292.00
+Scenario 3
+An employee is earning $4,200 per pay period and turns 18 in March. There are 24 pay periods in the year since this employee is getting paid semi-monthly. The province of employment is Ontario.
+C2 and F5 calculations for period 22 for the employees are as follows:
+PI
+= $4,200.00
+PI
+YTD
+= $63,000.00
+PM
+= 9
+P
+= 24
+D =
+$3,156.75*
+D2
+= $219.00*
+*See Table 3 for CPP contributions and year-to-date contributions for each pay period.
+C2
+= The lesser of:
+(i) $428.00 × (PM/12) – D2;
+= $428.00 × (9/12) – $219.00;
+= $102.00
+(ii) (PI
+YTD
++ PI – W) × 0.04
+= ($63,000.00 + $4,200.00 – $63,000.00) × 0.04
+= $168.00
+W
+= The greater of:
+(i) PI
+YTD
+;
+= $63,000.00
+(ii) YMPE × (PM/12)
+= $76,700.00 × (9/12)
+= $57,525.00
+F5
+= C × (0.01/0.0575) + C2
+= $0.00 × (0.01/0.0575) + $102.00
+= $102.00
+Table 3: CPP Contributions (C, C2) and Deductions (F5)
+Table 3: CPP Contributions (C, C2) and Deductions (F5)
+Month | Pay Period | D | C | D2 | C2 | F5
+Jan. | 1 | | | | |
+| 2 | | | | |
+Feb. | 3 | | | | |
+| 4 | | | | |
+Mar. | 5 | | | | |
+| 6 | | | | |
+Apr. | 7 | | $ 233.11 | | | $ 40.54
+| 8 | $ 233.11 | $ 233.11 | | | $ 40.54
+May | 9 | $ 466.22 | $ 233.11 | | | $ 40.54
+| 10 | $ 699.33 | $ 233.11 | | | $ 40.54
+Jun. | 11 | $ 932.44 | $ 233.11 | | | $ 40.54
+| 12 | $ 1,165.55 | $ 233.11 | | | $ 40.54
+Jul. | 13 | $ 1,398.66 | $ 233.11 | | | $ 40.54
+| 14 | $ 1,631.77 | $ 233.11 | | | $ 40.54
+Aug. | 15 | $ 1,864.88 | $ 233.11 | | | $ 40.54
+| 16 | $ 2,097.99 | $ 233.11 | | | $ 40.54
+Sept. | 17 | $ 2,331.10 | $ 233.11 | | | $ 40.54
+| 18 | $ 2,564.21 | $233.11 | | | $ 40.54
+Oct. | 19 | $ 2,797.32 | $ 233.11 | | | $ 40.54
+| 20 | $ 3,030.43 | $ 126.32 | | $ 51.00 | $ 72.97
+Nov. | 21 | $ 3,156.75 | | $ 51.00 | $ 168.00 | $ 168.00
+| 22 | $ 3,156.75 | | $ 219.00 | $ 102.00 | $ 102.00
+Dec. | 23 | $ 3,156.75 | | $ 321.00 | |
+| 24 | $ 3,156.75 | | $ 321.00 | |
+Total Contributions | | $ 3,156.75 | | $ 321.00 |
+Page details
+2026-11-30

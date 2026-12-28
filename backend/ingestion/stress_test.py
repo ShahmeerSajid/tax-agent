@@ -21,16 +21,17 @@ whether Agent 2 finds every province's section and rejects realistic
 mistakes. It never touches data/tax_rules_2026.json or data/proposals.json:
 everything happens on copies in memory. It assumes the stored brackets match
 the pages (the ingestion agent reported 0 changes). Run it with
-python -m backend.ingestion.stress_test.
+python -m backend.ingestion.stress_test (default year) or add --year 2027.
 """
 
 import copy
+import sys
 
-from backend.common import get_rules
 from backend.ingestion.extractor import second_read
 from backend.ingestion.fetcher import fetch_all, load_sources
-from backend.ingestion.parameters import as_written, get_by_key, load_data_files, second_read_parameters, set_by_key
+from backend.ingestion.parameters import as_written, data_for_year, field_file, get_by_key, second_read_parameters, set_by_key
 from backend.ingestion.verifier import verify_parameter_proposal, verify_proposal
+from backend.years import year_from_args
 
 ACCEPTED = ("verified", "flagged")
 
@@ -88,8 +89,9 @@ def run_case(code, source, page_text, rules, old, new, second, sources):
 # made-up value and another field's value from the same page (both must be
 # rejected). Each case is (name, old, new, expected).
 def build_parameter_cases(field, stored, other_values):
-    nudge = 0.0001 if field["kind"] == "percent" else 7
-    old_wrong = round(stored * 0.98, 6) if field["kind"] == "percent" else round(stored * 0.98)
+    rate = field["kind"] in ("percent", "decimal")
+    nudge = 0.0001 if rate else 7
+    old_wrong = round(stored * 0.98, 6) if rate else round(stored * 0.98)
     cases = [
         ("correct fix", old_wrong, stored, "accept"),
         ("made-up value", stored, round(stored + nudge, 6), "reject"),
@@ -103,10 +105,11 @@ def build_parameter_cases(field, stored, other_values):
 # Runs Agent 2 on one single-value case, with a data copy that stores `old`.
 def run_parameter_case(source, field, page_text, data_files, old, new, second, sources):
     files = copy.deepcopy(data_files)
-    set_by_key(files[source["file"]], field["key"], old)
+    file = field_file(field, source)
+    set_by_key(files[file], field["key"], old)
     proposal = {
         "id": "stress", "status": "new", "source_id": source["id"], "source_url": source["url"],
-        "tax_year": source["tax_year"], "target": "parameter", "file": source["file"],
+        "tax_year": source["tax_year"], "target": "parameter", "file": file,
         "key": field["key"], "kind": field["kind"], "old": old, "new": new,
     }
     return verify_parameter_proposal(proposal, page_text, sources, files, second)
@@ -122,8 +125,7 @@ def stress_parameters(source, page_text, data_files, sources):
     except Exception as error:
         print(f"  second read failed for {source['id']}: {error}")
         second = None
-    data = data_files[source["file"]]
-    stored_values = {f["key"]: get_by_key(data, f["key"]) for f in source["fields"]}
+    stored_values = {f["key"]: get_by_key(data_files[field_file(f, source)], f["key"]) for f in source["fields"]}
     for field in source["fields"]:
         stored = stored_values[field["key"]]
         if second is not None and abs(second.get(field["key"], -1) - as_written(field["kind"], stored)) > 1e-6:
@@ -145,12 +147,13 @@ def source_kind(source, key):
     return next(f["kind"] for f in source["fields"] if f["key"] == key)
 
 
-# Runs every case for every jurisdiction and value, and prints the scoreboard.
+# Runs every case for every jurisdiction and value of one tax year (--year, or
+# the default year), and prints the scoreboard.
 def main():
-    sources, _ = load_sources()
-    rules = get_rules()
-    data_files = load_data_files()
-    pages, errors = fetch_all()
+    year = year_from_args(sys.argv)
+    sources, _ = load_sources(year)
+    pages, errors = fetch_all(year)
+    years = {}
     for source_id, reason in errors.items():
         print(f"[{source_id}] could not fetch, skipped: {reason}")
     total = passed = 0
@@ -158,6 +161,11 @@ def main():
     for source in sources:
         page_text = pages.get(source["id"])
         if page_text is None:
+            continue
+        try:
+            rules, data_files = data_for_year(source["tax_year"], years)
+        except ValueError as error:
+            print(f"[{source['id']}] skipped: {error}")
             continue
         if source["target"] == "parameters":
             count, good, found = stress_parameters(source, page_text, data_files, sources)

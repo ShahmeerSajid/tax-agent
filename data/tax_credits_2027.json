@@ -1,0 +1,85 @@
+{
+  "tax_year": 2027,
+  "note": "Basic personal amounts (BPA) for 2026 read from CRA payroll formula pages T4127 and the T4032 general-information pages. The credit is the BPA times the lowest bracket rate of that jurisdiction. The lowest rate is read from tax_rules_2026.json. T4127 says the provincial credits use the lowest provincial tax rate (Alberta: 8%). Newfoundland and Labrador's 13,094 comes from the July T4127, which reports the increase effective January 1, 2026. Confirm with CRA T4127 before relying on it.",
+  "federal": {
+    "bpa_max": 16879,
+    "bpa_min": 15214,
+    "phase_start_net_income": 186157,
+    "phase_end_net_income": 265203,
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+      "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
+    ]
+  },
+  "provinces": {
+    "ON": {
+      "bpa": 13261,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html"
+    },
+    "AB": {
+      "bpa": 23225,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032ab-jan/t4032ab-january-general-information.html"
+    },
+    "BC": {
+      "bpa": 13216,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032bc-july/t4032bc-july-general-information.html"
+    },
+    "SK": {
+      "bpa": 21411,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032sk-jan/t4032sk-january-general-information.html"
+    },
+    "NS": {
+      "bpa": 12350,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032ns-jan/t4032ns-january-general-information.html"
+    },
+    "NB": {
+      "bpa": 14019,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032nb-jan/t4032nb-january-general-information.html"
+    },
+    "NT": {
+      "bpa": 18672,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032nt-jan/t4032nt-january-general-information.html"
+    },
+    "NU": {
+      "bpa": 20170,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032nu-jan/t4032nu-january-general-information.html"
+    },
+    "PE": {
+      "bpa": 15000,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032pe-july/t4032pe-july-general-information.html"
+    },
+    "YT": {
+      "follows_federal_formula": true,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032yt-jan/t4032yt-january-general-information.html"
+    },
+    "MB": {
+      "bpa": 15780,
+      "reduced_to_zero_between": [
+        200000,
+        400000
+      ],
+      "applied_up_to_net_income": 200000,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032mb-jan/t4032mb-january-general-information.html"
+    },
+    "NL": {
+      "bpa": 15495,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jul-123rd-edition-effective-july-1-2026/t4127-jul-payroll-deductions-formulas.html"
+    }
+  },
+  "not_available": {
+    "QC": "Quebec has its own credit system and a federal abatement that are not modelled."
+  },
+  "employment_credits": {
+    "canada_employment_amount": 1540,
+    "cpp_base_rate": 0.0475,
+    "cpp_first_additional_rate": 0.01,
+    "provinces_with_employment_amount": [
+      "YT"
+    ],
+    "note": "From T4127 (122nd edition): federal credit K2 uses base CPP = CPP contributions x 0.0495/0.0595 (max 3,519.45) plus EI premiums (max 1,123.07), each times 0.14; the first additional CPP (contributions x 0.0100/0.0595) and CPP2 are deducted from income (F5). Provinces use the same CPP/EI amounts at their lowest rate (K2P). The Canada employment amount (1,501) is the lesser of 1,501 and employment income, at 0.14 federally; Yukon gives it at 0.064 (K4P).",
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+      "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
+    ]
+  }
+}

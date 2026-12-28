@@ -1,0 +1,144 @@
+{
+  "tax_year": 2027,
+  "note": "Only values read from official Government of Canada pages are stored here. Each section lists the pages it came from.",
+  "rrsp": {
+    "earned_income_rate": 0.18,
+    "dollar_limit_by_year": {
+      "2024": 31560,
+      "2025": 32490,
+      "2026": 33810,
+      "2027": 35390,
+      "2028": 36390
+    },
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html"
+    ]
+  },
+  "tfsa": {
+    "first_year": 2009,
+    "annual_limit_by_year": {
+      "2009": 5000,
+      "2010": 5000,
+      "2011": 5000,
+      "2012": 5000,
+      "2013": 5500,
+      "2014": 5500,
+      "2015": 10000,
+      "2016": 5500,
+      "2017": 5500,
+      "2018": 5500,
+      "2019": 6000,
+      "2020": 6000,
+      "2021": 6000,
+      "2022": 6000,
+      "2023": 6500,
+      "2024": 7000,
+      "2025": 7000,
+      "2026": 7000,
+      "2027": 7500
+    },
+    "tax_treatment": {
+      "income_and_gains": "Income earned in a TFSA through interest, dividends or capital gains is generally tax-free, even when you make a withdrawal.",
+      "withdrawals": "Funds can be withdrawn tax-free at any time.",
+      "contributions": "Contributions are not tax deductible.",
+      "over_contributions": "Contributing more than your available room is taxed. The CRA page does not give the penalty amount, so none is stored.",
+      "trading_as_a_business": "Trading with the frequency and experience of a professional trader may lead to the account being deregistered and the income taxed as business income."
+    },
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/what.html"
+    ]
+  },
+  "cpp": {
+    "basic_exemption": 3500,
+    "ympe": 76700,
+    "yampe": 87400,
+    "employee_rate": 0.0575,
+    "employee_max": 4209,
+    "self_employed_rate": 0.119,
+    "self_employed_max": 8418,
+    "cpp2_employee_rate": 0.04,
+    "cpp2_employee_max": 428,
+    "cpp2_self_employed_rate": 0.08,
+    "cpp2_self_employed_max": 832.0,
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+      "https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2026-quarterly-april-june.html",
+      "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
+    ]
+  },
+  "ei": {
+    "max_insurable_earnings": 70800,
+    "rate_outside_quebec": 0.0164,
+    "rate_quebec": 0.0129,
+    "max_premium_outside_quebec": 1161.12,
+    "max_premium_quebec": 913.32,
+    "employer_multiplier": 1.4,
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html"
+    ]
+  },
+  "capital_gains": {
+    "inclusion_rate": 0.5,
+    "note": "The CRA states that gains realized before 2026 use the enacted one-half inclusion rate, and the Prime Minister's office announced on 2025-03-21 that the proposed increase is cancelled. Confirm the current rate with the CRA before relying on it for a filing.",
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2025/update-cra-administration-proposed-capital-gains-taxation-changes.html",
+      "https://www.pm.gc.ca/en/news/news-releases/2025/03/21/prime-minister-mark-carney-cancels-proposed-capital-gains-tax-increase"
+    ]
+  },
+  "ontario": {
+    "surtax": {
+      "first_threshold": 5940,
+      "first_rate": 0.2,
+      "second_threshold": 7603,
+      "second_rate": 0.36
+    },
+    "tax_reduction": {
+      "basic_amount": 306,
+      "amount_per_dependant": 566
+    },
+    "health_premium": [
+      {
+        "over": 20000,
+        "up_to": 36000,
+        "base": 0,
+        "rate": 0.06,
+        "cap": 300
+      },
+      {
+        "over": 36000,
+        "up_to": 48000,
+        "base": 300,
+        "rate": 0.06,
+        "cap": 450
+      },
+      {
+        "over": 48000,
+        "up_to": 72000,
+        "base": 450,
+        "rate": 0.25,
+        "cap": 600
+      },
+      {
+        "over": 72000,
+        "up_to": 200000,
+        "base": 600,
+        "rate": 0.25,
+        "cap": 750
+      },
+      {
+        "over": 200000,
+        "up_to": null,
+        "base": 750,
+        "rate": 0.25,
+        "cap": 900
+      }
+    ],
+    "note": "From CRA T4127 (122nd edition, 2026), Ontario formulas V1 (surtax), S (tax reduction) and V2 (Health Premium). The surtax is on basic Ontario tax after non-refundable credits. The tax reduction is applied here without dependants. The Health Premium is based on taxable income and is not indexed.",
+    "source_urls": [
+      "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+      "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
+    ]
+  }
+}

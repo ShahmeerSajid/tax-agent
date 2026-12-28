@@ -27,9 +27,10 @@ from backend.ingestion.proposals import apply_proposal, load_proposals, set_stat
 
 # Returns the proposals to review: "verified" and "flagged" ones (checked by
 # Agent 2), plus unchecked "new" ones when include_unverified is True.
+# Confirmations of unchanged values are never shown: they change nothing.
 def reviewable(include_unverified):
     statuses = ("verified", "flagged", "new") if include_unverified else ("verified", "flagged")
-    return [p for p in load_proposals() if p["status"] in statuses]
+    return [p for p in load_proposals() if p["status"] in statuses and not p.get("confirm")]
 
 
 # Prints one proposal in a readable form: id, status, what it changes, the old

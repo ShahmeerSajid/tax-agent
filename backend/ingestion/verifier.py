@@ -117,13 +117,17 @@ def check_source(proposal, sources):
     return Check("source_in_allowlist", True, "source, address, year and jurisdiction match sources.yaml")
 
 
-# Checks the proposal itself: supported target, new differs from old, and the
-# new brackets pass the shape rules (limits increasing, top bracket open,
+# Checks the proposal itself: supported target, new differs from old (or, for
+# a confirmation of an unchanged value, equals it), and the new brackets pass
+# the shape rules (limits increasing, top bracket open,
 # rates between 0% and 100%).
 def check_integrity(proposal):
     if proposal["target"] != "brackets":
         return Check("proposal_integrity", False, f"target '{proposal['target']}' is not supported")
-    if same_brackets(proposal["old"], proposal["new"]):
+    same = same_brackets(proposal["old"], proposal["new"])
+    if proposal.get("confirm") and not same:
+        return Check("proposal_integrity", False, "a confirmation must not change the value")
+    if same and not proposal.get("confirm"):
         return Check("proposal_integrity", False, "new value is the same as the old value")
     problems = bracket_problems(proposal["new"])
     if problems:
@@ -289,8 +293,10 @@ def check_parameter_source(proposal, sources):
         problems.append("address differs from sources.yaml")
     if source["tax_year"] != proposal["tax_year"]:
         problems.append("tax year differs from sources.yaml")
-    if source.get("target") != "parameters" or source.get("file") != proposal["file"]:
-        problems.append("target or data file differs from sources.yaml")
+    if source.get("target") != "parameters":
+        problems.append("target differs from sources.yaml")
+    if field is not None and field.get("file", source.get("file")) != proposal["file"]:
+        problems.append("data file differs from sources.yaml")
     if field is None:
         problems.append(f"{proposal['key']} is not a field of this source")
     elif field["kind"] != proposal["kind"]:
@@ -300,15 +306,19 @@ def check_parameter_source(proposal, sources):
     return Check("source_in_allowlist", True, "source, address, year, file and field match sources.yaml")
 
 
-# Checks the value itself: it changes something, it is positive, and a rate is
-# below 100%.
+# Checks the value itself: it changes something (or, for a confirmation,
+# nothing), it is positive, and a rate is below 100%. An old value of None
+# means a new entry, such as the new year's TFSA limit.
 def check_parameter_integrity(proposal):
     new, old = proposal["new"], proposal["old"]
-    if abs(float(new) - float(old)) < 1e-9:
+    same = old is not None and abs(float(new) - float(old)) < 1e-9
+    if proposal.get("confirm") and not same:
+        return Check("proposal_integrity", False, "a confirmation must not change the value")
+    if same and not proposal.get("confirm"):
         return Check("proposal_integrity", False, "new value is the same as the old value")
     if new <= 0:
         return Check("proposal_integrity", False, "new value is not positive")
-    if proposal["kind"] == "percent" and new >= 1:
+    if proposal["kind"] in ("percent", "decimal") and new >= 1:
         return Check("proposal_integrity", False, "a rate of 100% or more is not possible")
     return Check("proposal_integrity", True, "new value is valid and differs from old")
 
@@ -330,15 +340,52 @@ def check_value_on_page(proposal, lines):
     return Check("numbers_on_page", False, f"{written:g} not found on the page")
 
 
-# Checks that the value sits on a line together with the required text (by
-# default the tax year, i.e. the right row of a one-row-per-year table).
-def check_value_same_line(proposal, lines, same_text):
+# Returns the lines of one section of a page: from the first line that is
+# exactly the start text (or, if none is, the first line containing it) up to
+# the line before the end text (found the same way), or up to the next line
+# starting with "Table " that is not the start line repeated. Returns all
+# lines when no start text is given, and an empty list if it is not found.
+def section_lines(lines, start=None, end=None):
+    if not start:
+        return lines
+    stripped = [line.strip() for line in lines]
+
+    def find(text, after):
+        exact = [i for i in range(after, len(lines)) if stripped[i] == text]
+        if exact:
+            return exact[0]
+        return next((i for i in range(after, len(lines)) if text in stripped[i]), None)
+
+    first = find(start, 0)
+    if first is None:
+        return []
+    if end:
+        last = find(end, first + 1)
+    else:
+        last = next(
+            (i for i in range(first + 1, len(lines)) if stripped[i].startswith("Table ") and start not in stripped[i]),
+            None,
+        )
+    return lines[first: last if last is not None else len(lines)]
+
+
+# Checks that the value sits inside its section of the page (if the field
+# names one) and on a line together with the required text (by default the
+# tax year, i.e. the right row of a one-row-per-year table; an empty text
+# means any line of the section).
+def check_value_same_line(proposal, lines, same_text, section=None, section_end=None):
     written = written_value(proposal)
-    for line in lines:
+    part = section_lines(lines, section, section_end)
+    where = f" in section '{section}'" if section else ""
+    if section and not part:
+        return Check("rows_in_section", False, f"section '{section}' not found on the page")
+    for line in part:
         amounts, percents = numbers_on_line(line)
-        if (written in amounts or written in percents) and line_has_text(line, same_text):
-            return Check("rows_in_section", True, f"{written:g} is on a line with '{same_text}'")
-    return Check("rows_in_section", False, f"{written:g} is not on any line with '{same_text}'")
+        if (written in amounts or written in percents) and (not same_text or line_has_text(line, same_text)):
+            target = f" on a line with '{same_text}'" if same_text else ""
+            return Check("rows_in_section", True, f"{written:g} is{target}{where}")
+    target = f" on any line with '{same_text}'" if same_text else ""
+    return Check("rows_in_section", False, f"{written:g} is not{target}{where}")
 
 
 # Compares the proposal with the independent second read of the same field.
@@ -357,8 +404,10 @@ def check_second_read_value(proposal, second_values):
 # Soft check: flags an amount moving more than 15%, or a rate moving more than
 # half a percentage point, since yearly updates are usually smaller.
 def check_parameter_plausible(proposal):
+    if proposal["old"] is None:
+        return Check("plausible_change", True, "new entry with no earlier value to compare", SOFT)
     old, new = float(proposal["old"]), float(proposal["new"])
-    if proposal["kind"] == "percent":
+    if proposal["kind"] in ("percent", "decimal"):
         points = abs(new - old) * 100
         if points > MAX_RATE_CHANGE_POINTS_PARAMETER:
             return Check("plausible_change", False, f"rate moves {points:.2f} points", SOFT)
@@ -382,14 +431,16 @@ def verify_parameter_proposal(proposal, page_text, sources, data_files, second_v
         check_parameter_integrity(proposal),
         check_page_year(page_text, proposal["tax_year"]),
         check_value_on_page(proposal, lines),
-        check_value_same_line(proposal, lines, same_text),
+        check_value_same_line(proposal, lines, same_text, field.get("section"), field.get("section_end")),
         check_second_read_value(proposal, second_values),
         check_parameter_plausible(proposal),
     ]
     try:
         stored = get_by_key(data_files[proposal["file"]], proposal["key"])
-        is_stale = abs(float(stored) - float(proposal["old"])) > 1e-9
-    except (KeyError, TypeError):
+        is_stale = proposal["old"] is None or abs(float(stored) - float(proposal["old"])) > 1e-9
+    except KeyError:
+        is_stale = proposal["old"] is not None
+    except TypeError:
         is_stale = True
     if is_stale:
         status = "stale"
