@@ -16,6 +16,25 @@ only. If the project reads rules
 from Neon (RULES_SOURCE=db), approved changes are written to the JSON file, so
 the command reminds you to reload the database with backend.load_data. Run it
 with python -m backend.Agents.review.
+
+
+review.py is the human approval stage. It displays proposals that Agent 2 has verified or flagged for review, including the old value, new value and official source link.
+
+You can:
+- y — Approve and update the JSON.
+- n — Decline the change.
+- s — Skip for now.
+Rejected proposals do not appear in review.py.
+
+
+
+
+
+Agent 1 finds a change → it's saved as a proposal.
+Agent 2 rechecks it:
+Passes → it appears in review, you approve it, and it's written to the JSON file.
+Fails → it's rejected, nothing changes, and you get the NEEDS YOUR ATTENTION message with both numbers, the reason and the link. It shows in verification_agent and again in year_status until it's resolved.
+
 """
 
 import os

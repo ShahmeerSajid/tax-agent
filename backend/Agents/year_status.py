@@ -7,7 +7,9 @@ still needs a source. With --confirm ITEM --source URL you confirm one value
 yourself: you checked the value now stored in the draft against that official
 page (the link must be on an allowed government domain). With --finalize the
 year becomes real, but only if nothing is open and the files pass their checks;
-otherwise it prints what blocks it.
+otherwise it prints what blocks it. Open values whose latest proposal Agent 2
+rejected are listed first under "Needs your attention", with the reason and
+the page to check.
 
 We need this because the agents only watch some pages. Values without a
 watched page (for example the capital gains inclusion rate) must still be
@@ -22,12 +24,17 @@ python -m backend.Agents.year_status 2027 --finalize
 import sys
 
 from backend.ingestion.fetcher import is_allowed_domain, load_sources
+from backend.Agents.ingestion_agent import describe_value
+from backend.ingestion.proposals import load_proposals
 from backend.ingestion.year_status import (
     CARRIED,
     CONFIRMED,
     MISSING,
     UNCONFIRMED,
+    attention_items,
+    failure_reasons,
     finalize,
+    item_id,
     load_status,
     mark_confirmed,
     open_items,
@@ -43,8 +50,9 @@ def option(argv, flag):
     return argv[index] if index < len(argv) else None
 
 
-# Prints the summary of a year: counts per state and every open item, grouped
-# by file.
+# Prints the summary of a year: counts per state, a "Needs your attention"
+# list of open values whose latest proposal Agent 2 rejected (with why and the
+# page to check), and every open item, grouped by file.
 def show(year, status):
     counts = {state: 0 for state in (CONFIRMED, CARRIED, UNCONFIRMED, MISSING)}
     for info in status["items"].values():
@@ -56,6 +64,14 @@ def show(year, status):
     if not still_open:
         print("  Nothing open." + (f" Ready: python -m backend.Agents.year_status {year} --finalize" if status["draft"] else ""))
         return
+    problems = {item_id(p): p for p in attention_items(year, load_proposals()) if item_id(p) in still_open}
+    if problems:
+        print(f"  NEEDS YOUR ATTENTION ({len(problems)}): the agents found a value but Agent 2 rejected it.")
+        for name, p in problems.items():
+            print(f"   - {name}: stored {describe_value(p, p['old'])}, read {describe_value(p, p['new'])}")
+            for reason in failure_reasons(p):
+                print(f"       why: {reason}")
+            print(f"       check: {p['source_url']}")
     print("  Still open:")
     for file in ("tax_rules", "tax_parameters", "tax_credits"):
         names = sorted(n for n in still_open if n.startswith(file + ":"))

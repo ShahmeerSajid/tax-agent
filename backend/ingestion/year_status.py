@@ -11,7 +11,9 @@ draft is listed in data/year_status_<year>.json as an "item" with a state:
   official page, by your approval of a changed value, or by you by hand with
   an official source link.
 Items are named like "tax_rules:ON" (Ontario's brackets) or
-"tax_parameters:cpp.ympe". finalize() turns the draft into a real year only
+"tax_parameters:cpp.ympe". attention_items() lists the values whose latest
+proposal Agent 2 rejected (or that went stale), with failure_reasons()
+explaining why, so a rejection is never missed. finalize() turns the draft into a real year only
 when no item is unconfirmed or missing and the files pass basic checks.
 
 We need this because a draft starts as a copy of last year: without this list,
@@ -190,3 +192,24 @@ def finalize(year, data_dir=None):
     status["finalized_at"] = _now()
     save_status(status, data_dir)
     return []
+
+
+# Returns the problems you should look at for one year: for each value, its
+# most recent proposal if that proposal was rejected by Agent 2 or became
+# stale. A value whose latest proposal was later verified, approved or
+# confirmed is not listed. Returns a list of proposals, oldest value first.
+def attention_items(year, proposals):
+    latest = {}
+    for proposal in proposals:
+        if proposal["tax_year"] == year:
+            latest[item_id(proposal)] = proposal
+    return [p for p in latest.values() if p["status"] in ("rejected", "stale")]
+
+
+# Returns the reasons a proposal was rejected: the detail of every check that
+# did not pass, or a note for a stale proposal.
+def failure_reasons(proposal):
+    if proposal["status"] == "stale":
+        return ["the stored value changed after the proposal was made; run the agents again"]
+    checks = proposal.get("verification", {}).get("checks", [])
+    return [f"{c['name']}: {c['detail']}" for c in checks if not c["passed"]]

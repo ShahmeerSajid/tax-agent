@@ -154,3 +154,16 @@ def test_finalize(data_dir):
     assert finalize(2027) == []
     assert not years.is_draft(2027) and years.default_year() == 2027
     assert get_rules()["tax_year"] == 2027
+
+
+# A rejected proposal is listed for attention with its reasons, until a later
+# proposal for the same value replaces it.
+def test_attention_items():
+    from backend.ingestion.year_status import attention_items, failure_reasons
+    rejected = {"tax_year": 2027, "target": "parameter", "file": "tax_credits", "key": "employment_credits.canada_employment_amount",
+                "status": "rejected", "verification": {"checks": [{"name": "second_read_matches", "passed": False, "detail": "second read found 750, not 1540"}]}}
+    items = attention_items(2027, [rejected])
+    assert items == [rejected] and "750" in failure_reasons(rejected)[0]
+    later = {**rejected, "status": "approved"}
+    assert attention_items(2027, [rejected, later]) == []
+    assert attention_items(2026, [rejected]) == []

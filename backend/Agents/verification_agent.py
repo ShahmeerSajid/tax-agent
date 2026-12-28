@@ -27,7 +27,8 @@ from backend.ingestion.extractor import second_read
 from backend.ingestion.fetcher import TIMEOUT_SECONDS, fetch_source_text, load_sources
 from backend.ingestion.parameters import data_for_year, second_read_parameters
 from backend.ingestion.proposals import load_proposals, set_status, subject
-from backend.ingestion.year_status import item_id, mark_confirmed
+from backend.ingestion.year_status import failure_reasons, item_id, mark_confirmed
+from backend.Agents.ingestion_agent import describe_value
 from backend.ingestion.verifier import verify_parameter_proposal, verify_proposal
 
 
@@ -115,8 +116,23 @@ def run_verification():
     return results, errors
 
 
+# Prints a "Needs your attention" list: every proposal that was rejected or is
+# stale, with the old value, the value that was read, why it failed and the
+# page to check. Nothing is printed when the list is empty.
+def print_attention(proposals):
+    if not proposals:
+        return
+    print(f"\nNEEDS YOUR ATTENTION ({len(proposals)}): nothing was changed for these values.")
+    for p in proposals:
+        print(f"  - {subject(p)} ({p['tax_year']}): stored {describe_value(p, p['old'])}, read {describe_value(p, p['new'])}")
+        for reason in failure_reasons(p):
+            print(f"      why: {reason}")
+        print(f"      check: {p['source_url']}")
+    print("  Open the page, then fix the label in data/sources.yaml or wait for the page to update, and run the agents again.")
+
+
 # Command-line entry: verifies new proposals and prints each outcome with the
-# details of any check that did not pass.
+# details of any check that did not pass, then the "Needs your attention" list.
 def main():
     results, errors = run_verification()
     if not results and not errors:
@@ -134,6 +150,7 @@ def main():
             print(f"  {mark} {check['name']}: {check['detail']}")
     for source_id, reason in errors.items():
         print(f"\n[{source_id}] could not fetch, proposals stay 'new' for next time: {reason}")
+    print_attention([p for p, o in results if o["status"] in ("rejected", "stale")])
     if any(o["status"] in ("verified", "flagged") and not p.get("confirm") for p, o in results):
         print("\nNext: python -m backend.Agents.review")
 
