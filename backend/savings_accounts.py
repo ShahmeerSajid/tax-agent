@@ -11,8 +11,9 @@ contributions made and adds back earlier withdrawals.
 
 We need this because room and limits are exactly the kind of numbers an AI
 would otherwise guess. The dollar limits and the 18% rate come from
-data/tax_parameters_2026.json, which stores only figures read from official
-CRA pages, and the person's own figures (earned income, pension adjustment,
+data/tax_parameters_<year>.json (an optional tax_year picks the year; the
+limit year and as-of year default to that tax year), which stores only
+figures read from official CRA pages, and the person's own figures (earned income, pension adjustment,
 contributions, withdrawals) must be supplied by them, usually from the
 Notice of Assessment or CRA My Account. Because these results depend on
 numbers the user types in, they are labelled "formula_estimate", not a
@@ -23,6 +24,9 @@ from backend.common import check_amount, check_year, finish, get_parameters, get
 from backend.core_tax import deduction_comparison
 
 
+# Estimates an RRSP deduction limit with the CRA formula: carried-forward room
+# plus the lesser of 18% of last year's earned income and the year's dollar
+# limit, minus pension adjustments, plus any reversal. Never below zero.
 def rrsp_deduction_limit(
     prior_year_earned_income,
     limit_year,
@@ -30,9 +34,13 @@ def rrsp_deduction_limit(
     pension_adjustment,
     pension_adjustment_reversal,
     net_past_service_pension_adjustment,
+    tax_year=None,
 ):
-    params = get_parameters()["rrsp"]
+    data = get_parameters(tax_year)
+    params = data["rrsp"]
     limits = {int(y): v for y, v in params["dollar_limit_by_year"].items()}
+    if limit_year is None:
+        limit_year = data["tax_year"]
     year = check_year(limit_year, "Limit year", min(limits), max(limits))
     earned = check_amount(prior_year_earned_income, "Prior-year earned income")
     carried = check_amount(unused_room_carried_forward, "Unused room carried forward")
@@ -68,18 +76,20 @@ def rrsp_deduction_limit(
             "sources": params["source_urls"],
         },
         "formula_estimate",
-        get_rules()["tax_year"],
+        get_rules(tax_year)["tax_year"],
     )
 
 
-def rrsp_contribution_tax_savings(income, province, contribution, available_room):
+# Returns the bracket tax saved by an RRSP contribution, counting only the
+# part that fits in the available room when the room is given.
+def rrsp_contribution_tax_savings(income, province, contribution, available_room, tax_year=None):
     amount = check_amount(income, "Income")
     paid = check_amount(contribution, "Contribution")
     room = None if available_room is None else check_amount(available_room, "Available RRSP room")
     deductible = paid if room is None else min(paid, room)
     if deductible > amount:
         raise ValueError("The deductible contribution cannot be larger than income")
-    result = deduction_comparison(amount, province, deductible)
+    result = deduction_comparison(amount, province, deductible, tax_year)
     notes = ["Income must be the amount before the RRSP deduction."]
     if room is None:
         notes.append("Available room was not provided, so the full contribution is assumed deductible.")
@@ -102,15 +112,21 @@ def rrsp_contribution_tax_savings(income, province, contribution, available_room
     return result
 
 
+# Estimates TFSA room: the official annual limits from the first eligible year
+# to the as-of year, minus contributions, plus earlier withdrawals.
 def tfsa_contribution_room(
     first_eligible_year,
     as_of_year,
     contributions_to_date,
     withdrawals_before_as_of_year,
+    tax_year=None,
 ):
-    params = get_parameters()["tfsa"]
+    data = get_parameters(tax_year)
+    params = data["tfsa"]
     limits = {int(y): v for y, v in params["annual_limit_by_year"].items()}
     first_year, last_year = min(limits), max(limits)
+    if as_of_year is None:
+        as_of_year = min(data["tax_year"], last_year)
     start = max(check_year(first_eligible_year, "First eligible year", 1900, last_year), first_year)
     year = check_year(as_of_year, "As-of year", start, last_year)
     contributed = check_amount(contributions_to_date, "Contributions to date")
@@ -141,5 +157,5 @@ def tfsa_contribution_room(
             "sources": params["source_urls"],
         },
         "formula_estimate",
-        get_rules()["tax_year"],
+        get_rules(tax_year)["tax_year"],
     )

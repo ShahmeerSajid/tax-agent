@@ -2,7 +2,7 @@
   "tax_year": 2027,
   "draft": true,
   "created_from": 2026,
-  "created_at": "2026-12-28T00:18:45+00:00",
+  "created_at": "2027-01-01T23:53:15+00:00",
   "items": {
     "tax_rules:federal": {
       "state": "unconfirmed"
@@ -50,7 +50,7 @@
       "state": "confirmed",
       "how": "confirmed by hand",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html",
-      "at": "2026-12-28T00:47:48+00:00"
+      "at": "2027-01-02T00:04:11+00:00"
     },
     "tax_parameters:rrsp.dollar_limit_by_year.2024": {
       "state": "carried"
@@ -65,13 +65,13 @@
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
-      "at": "2026-12-28T00:20:27+00:00"
+      "at": "2027-01-01T23:58:11+00:00"
     },
     "tax_parameters:tfsa.first_year": {
       "state": "confirmed",
       "how": "confirmed by hand",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
-      "at": "2026-12-28T00:47:48+00:00"
+      "at": "2027-01-02T00:04:12+00:00"
     },
     "tax_parameters:tfsa.annual_limit_by_year.2009": {
       "state": "carried"
@@ -131,31 +131,31 @@
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
-      "at": "2026-12-28T00:20:22+00:00"
+      "at": "2027-01-01T23:57:59+00:00"
     },
     "tax_parameters:cpp.ympe": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
-      "at": "2026-12-28T00:21:39+00:00"
+      "at": "2027-01-01T23:59:28+00:00"
     },
     "tax_parameters:cpp.yampe": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:21+00:00"
+      "at": "2027-01-01T23:59:43+00:00"
     },
     "tax_parameters:cpp.employee_rate": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
-      "at": "2026-12-28T00:21:42+00:00"
+      "at": "2027-01-01T23:59:29+00:00"
     },
     "tax_parameters:cpp.employee_max": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
-      "at": "2026-12-28T00:21:42+00:00"
+      "at": "2027-01-01T23:59:29+00:00"
     },
     "tax_parameters:cpp.self_employed_rate": {
       "state": "unconfirmed"
@@ -164,19 +164,19 @@
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
-      "at": "2026-12-28T00:21:43+00:00"
+      "at": "2027-01-01T23:59:30+00:00"
     },
     "tax_parameters:cpp.cpp2_employee_rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:cpp.cpp2_employee_max": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:22+00:00"
+      "at": "2027-01-01T23:59:43+00:00"
     },
     "tax_parameters:cpp.cpp2_self_employed_rate": {
       "state": "unconfirmed"
@@ -188,361 +188,361 @@
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
-      "at": "2026-12-28T00:21:43+00:00"
+      "at": "2027-01-01T23:59:30+00:00"
     },
     "tax_parameters:ei.rate_outside_quebec": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
-      "at": "2026-12-28T00:21:44+00:00"
+      "at": "2027-01-01T23:59:31+00:00"
     },
     "tax_parameters:ei.rate_quebec": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
-      "at": "2026-12-28T00:21:45+00:00"
+      "at": "2027-01-01T23:59:32+00:00"
     },
     "tax_parameters:ei.max_premium_outside_quebec": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
-      "at": "2026-12-28T00:21:45+00:00"
+      "at": "2027-01-01T23:59:31+00:00"
     },
     "tax_parameters:ei.max_premium_quebec": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
-      "at": "2026-12-28T00:21:46+00:00"
+      "at": "2027-01-01T23:59:32+00:00"
     },
     "tax_parameters:ei.employer_multiplier": {
       "state": "confirmed",
       "how": "confirmed by hand",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
-      "at": "2026-12-28T00:47:48+00:00"
+      "at": "2027-01-02T00:04:12+00:00"
     },
     "tax_parameters:capital_gains.inclusion_rate": {
       "state": "confirmed",
       "how": "confirmed by hand",
       "source_url": "https://www.canada.ca/en/revenue-agency/news/newsroom/tax-tips/tax-tips-2025/update-cra-administration-proposed-capital-gains-taxation-changes.html",
-      "at": "2026-12-28T00:47:48+00:00"
+      "at": "2027-01-02T00:04:13+00:00"
     },
     "tax_parameters:ontario.surtax.first_threshold": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:22+00:00"
+      "at": "2027-01-01T23:59:44+00:00"
     },
     "tax_parameters:ontario.surtax.first_rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.surtax.second_threshold": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:23+00:00"
+      "at": "2027-01-01T23:59:44+00:00"
     },
     "tax_parameters:ontario.surtax.second_rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.tax_reduction.basic_amount": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:24+00:00"
+      "at": "2027-01-01T23:59:45+00:00"
     },
     "tax_parameters:ontario.tax_reduction.amount_per_dependant": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:25+00:00"
+      "at": "2027-01-01T23:59:45+00:00"
     },
     "tax_parameters:ontario.health_premium.0.over": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.0.up_to": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.0.base": {
       "state": "confirmed",
       "how": "confirmed by hand",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:47:48+00:00"
+      "at": "2027-01-02T00:04:13+00:00"
     },
     "tax_parameters:ontario.health_premium.0.rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.0.cap": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.1.over": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.1.up_to": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.1.base": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.1.rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.1.cap": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.2.over": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.2.up_to": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.2.base": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.2.rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.2.cap": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.3.over": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.3.up_to": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.3.base": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.3.rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.3.cap": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.4.over": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.4.base": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.4.rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:ontario.health_premium.4.cap": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:tfsa.annual_limit_by_year.2027": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
-      "at": "2026-12-28T00:21:48+00:00"
+      "at": "2027-01-01T23:59:34+00:00"
     },
     "tax_credits:federal.bpa_max": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:10+00:00"
+      "at": "2027-01-01T23:59:34+00:00"
     },
     "tax_credits:federal.bpa_min": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:12+00:00"
+      "at": "2027-01-01T23:59:35+00:00"
     },
     "tax_credits:federal.phase_start_net_income": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:12+00:00"
+      "at": "2027-01-01T23:59:35+00:00"
     },
     "tax_credits:federal.phase_end_net_income": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:13+00:00"
+      "at": "2027-01-01T23:59:36+00:00"
     },
     "tax_credits:provinces.ON.bpa": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:19+00:00"
+      "at": "2027-01-01T23:59:41+00:00"
     },
     "tax_credits:provinces.AB.bpa": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:14+00:00"
+      "at": "2027-01-01T23:59:37+00:00"
     },
     "tax_credits:provinces.BC.bpa": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_credits:provinces.SK.bpa": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:20+00:00"
+      "at": "2027-01-01T23:59:42+00:00"
     },
     "tax_credits:provinces.NS.bpa": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:16+00:00"
+      "at": "2027-01-01T23:59:39+00:00"
     },
     "tax_credits:provinces.NB.bpa": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:15+00:00"
+      "at": "2027-01-01T23:59:38+00:00"
     },
     "tax_credits:provinces.NT.bpa": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:17+00:00"
+      "at": "2027-01-01T23:59:40+00:00"
     },
     "tax_credits:provinces.NU.bpa": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:18+00:00"
+      "at": "2027-01-01T23:59:40+00:00"
     },
     "tax_credits:provinces.PE.bpa": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_credits:provinces.MB.bpa": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:21+00:00"
+      "at": "2027-01-01T23:58:32+00:00"
     },
     "tax_credits:provinces.MB.reduced_to_zero_between.0": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:21+00:00"
+      "at": "2027-01-01T23:58:32+00:00"
     },
     "tax_credits:provinces.MB.reduced_to_zero_between.1": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:21+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_credits:provinces.MB.applied_up_to_net_income": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:21+00:00"
+      "at": "2027-01-01T23:58:32+00:00"
     },
     "tax_credits:provinces.NL.bpa": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:16+00:00"
+      "at": "2027-01-01T23:59:39+00:00"
     },
     "tax_credits:employment_credits.canada_employment_amount": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:46:39+00:00"
+      "at": "2027-01-01T23:59:36+00:00"
     },
     "tax_credits:employment_credits.cpp_base_rate": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:33:20+00:00"
+      "at": "2027-01-01T23:59:42+00:00"
     },
     "tax_credits:employment_credits.cpp_first_additional_rate": {
       "state": "confirmed",
       "how": "checked by Agent 2",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
-      "at": "2026-12-28T00:32:22+00:00"
+      "at": "2027-01-01T23:58:33+00:00"
     },
     "tax_parameters:rrsp.dollar_limit_by_year.2028": {
       "state": "confirmed",
       "how": "approved change",
       "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
-      "at": "2026-12-28T00:21:47+00:00"
+      "at": "2027-01-01T23:59:33+00:00"
     }
   }
 }

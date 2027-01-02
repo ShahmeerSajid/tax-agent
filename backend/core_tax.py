@@ -11,8 +11,10 @@ dictionary, so the same logic can be used by tools, tests, scripts or the API.
 We keep it separate from tools.py because tools.py should only describe each
 tool to the AI model and call into logic like this. Splitting them means the
 business logic can be tested without LangChain or Gemini, and several tools
-can share one function. All results here are 2026 bracket tax before credits,
-so they are labelled with result_type "calculation" and carry caveats where a
+can share one function. Every function that uses tax data takes an optional
+tax_year: with none, the default year (the latest finalized year) is used, and a
+year without data, or still a draft, gives a clear error. Results are bracket
+tax before credits, so they are labelled "calculation" and carry caveats where a
 known rule (the Ontario surtax, the Quebec abatement) is not modelled.
 """
 
@@ -42,6 +44,8 @@ PERIODS_PER_YEAR = {
 }
 
 
+# Returns the bracket an income falls in (its rate and limits), which gives
+# the marginal rate: the rate on the next dollar earned.
 def _marginal(income, brackets):
     lower = 0.0
     for b in brackets:
@@ -52,6 +56,9 @@ def _marginal(income, brackets):
     return {"rate": brackets[-1]["rate"], "bracket_from": lower, "bracket_to": None}
 
 
+# Splits an income across a list of brackets and returns one row per bracket:
+# the part of income taxed there, the rate and that part's tax. With
+# only_reached, brackets the income does not reach are left out.
 def _bracket_rows(income, brackets, only_reached):
     rows = []
     lower = 0.0
@@ -76,6 +83,8 @@ def _bracket_rows(income, brackets, only_reached):
     return rows
 
 
+# Returns the next bracket limit above an income, how many dollars are left
+# before it, and the rate now and after; None in the top bracket.
 def _next_threshold(income, brackets):
     for i, b in enumerate(brackets):
         upper = b["up_to"]
@@ -91,6 +100,9 @@ def _next_threshold(income, brackets):
     return None
 
 
+# Returns how much income is taxed at the current bracket's rate (the
+# deduction needed to drop to the bracket below) and the two rates; None in
+# the lowest bracket.
 def _drop_info(income, brackets):
     for i, b in enumerate(brackets):
         upper = b["up_to"]
@@ -107,12 +119,15 @@ def _drop_info(income, brackets):
     return None
 
 
+# Returns income minus federal plus provincial bracket tax.
 def _after_tax(income, code, rules):
     return income - calculate_tax(income, code, rules)["total_tax"]
 
 
-def list_jurisdictions():
-    rules = get_rules()
+# Lists the federal government and every province and territory with its code,
+# name and source page, for one tax year.
+def list_jurisdictions(tax_year=None):
+    rules = get_rules(tax_year)
     return finish(
         {
             "jurisdictions": [
@@ -125,8 +140,9 @@ def list_jurisdictions():
     )
 
 
-def resolve_province(location):
-    rules = get_rules()
+# Turns a city, province name or code into a two-letter code.
+def resolve_province(location, tax_year=None):
+    rules = get_rules(tax_year)
     code = normalize_province(location, rules)
     return finish(
         {
@@ -139,8 +155,10 @@ def resolve_province(location):
     )
 
 
-def get_tax_brackets(jurisdiction):
-    rules = get_rules()
+# Returns the brackets (from, to, rate) of the federal government or one
+# province for one tax year, with the source page.
+def get_tax_brackets(jurisdiction, tax_year=None):
+    rules = get_rules(tax_year)
     key = jurisdiction.strip().lower() if isinstance(jurisdiction, str) else ""
     code = "federal" if key == "federal" else normalize_province(jurisdiction, rules)
     j = rules["jurisdictions"][code]
@@ -161,8 +179,9 @@ def get_tax_brackets(jurisdiction):
     )
 
 
-def calculator_limitations():
-    rules = get_rules()
+# Returns the lists of what the results include and what they do not.
+def calculator_limitations(tax_year=None):
+    rules = get_rules(tax_year)
     return finish(
         {
             "included": INCLUDED_IN_RESULTS,
@@ -173,8 +192,10 @@ def calculator_limitations():
     )
 
 
-def income_tax(income, province):
-    rules = get_rules()
+# Calculates federal plus provincial bracket tax (before credits) on an
+# income for one tax year, with the average rate.
+def income_tax(income, province, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     code = normalize_province(province, rules)
     result = calculate_tax(amount, code, rules)
@@ -183,8 +204,10 @@ def income_tax(income, province):
     return finish(result, "calculation", rules["tax_year"])
 
 
-def breakdown(income, province):
-    rules = get_rules()
+# Shows, bracket by bracket, how much income is taxed at each rate, federal
+# and provincial, and the totals.
+def breakdown(income, province, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     code = normalize_province(province, rules)
     federal = rules["jurisdictions"]["federal"]
@@ -210,8 +233,10 @@ def breakdown(income, province):
     )
 
 
-def tax_rates(income, province):
-    rules = get_rules()
+# Returns the average rate and the federal, provincial and combined marginal
+# rates at an income.
+def tax_rates(income, province, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     code = normalize_province(province, rules)
     federal = rules["jurisdictions"]["federal"]
@@ -237,8 +262,9 @@ def tax_rates(income, province):
     )
 
 
-def deduction_comparison(income, province, deduction):
-    rules = get_rules()
+# Compares tax with and without a deduction and returns the tax saved.
+def deduction_comparison(income, province, deduction, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     reduction = check_amount(deduction, "Deduction")
     if reduction > amount:
@@ -262,8 +288,10 @@ def deduction_comparison(income, province, deduction):
     )
 
 
-def additional_income(income, province, extra_income):
-    rules = get_rules()
+# Compares tax before and after extra income (a raise or bonus) and returns
+# the extra tax and the amount kept.
+def additional_income(income, province, extra_income, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     extra = check_amount(extra_income, "Additional income")
     code = normalize_province(province, rules)
@@ -288,8 +316,10 @@ def additional_income(income, province, extra_income):
     )
 
 
-def after_tax_income(income, province):
-    rules = get_rules()
+# Returns income minus bracket tax, per year, month and two weeks (an
+# approximation: no credits, CPP or EI).
+def after_tax_income(income, province, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     code = normalize_province(province, rules)
     result = calculate_tax(amount, code, rules)
@@ -311,10 +341,12 @@ def after_tax_income(income, province):
     )
 
 
-def income_needed(target_after_tax_income, province):
+# Works backwards (by halving the search range) to find the income that leaves
+# a target amount after bracket tax.
+def income_needed(target_after_tax_income, province, tax_year=None):
     import math
 
-    rules = get_rules()
+    rules = get_rules(tax_year)
     target = check_amount(target_after_tax_income, "Target")
     code = normalize_province(province, rules)
     if target == 0:
@@ -351,8 +383,9 @@ def income_needed(target_after_tax_income, province):
     )
 
 
-def next_threshold(income, province):
-    rules = get_rules()
+# Returns the next federal and provincial bracket limits above an income.
+def next_threshold(income, province, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     code = normalize_province(province, rules)
     federal = rules["jurisdictions"]["federal"]
@@ -371,8 +404,10 @@ def next_threshold(income, province):
     )
 
 
-def deduction_to_drop_bracket(income, province):
-    rules = get_rules()
+# Returns the deduction needed to stop any income being taxed at the current
+# federal and provincial bracket rates.
+def deduction_to_drop_bracket(income, province, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     code = normalize_province(province, rules)
     federal = rules["jurisdictions"]["federal"]
@@ -391,8 +426,10 @@ def deduction_to_drop_bracket(income, province):
     )
 
 
-def compare_provinces(income, provinces):
-    rules = get_rules()
+# Ranks provinces by bracket tax on the same income, with each one's
+# difference from the lowest.
+def compare_provinces(income, provinces, tax_year=None):
+    rules = get_rules(tax_year)
     amount = check_amount(income, "Income")
     if provinces:
         codes = []
@@ -436,6 +473,8 @@ def compare_provinces(income, provinces):
     )
 
 
+# Converts hourly, weekly, biweekly, semi-monthly or monthly pay into a yearly
+# amount. Uses no tax data, so it needs no tax year.
 def annualize(amount, period, hours_per_week, weeks_per_year):
     value = check_amount(amount, "Amount")
     key = period.strip().lower() if isinstance(period, str) else ""

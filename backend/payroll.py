@@ -1,6 +1,7 @@
 """
 This file calculates payroll contributions and self-employment amounts from the
-verified 2026 figures stored in data/tax_parameters_2026.json. For an employee
+verified figures stored in data/tax_parameters_<year>.json (an optional
+tax_year picks the year; default: the latest finalized year). For an employee
 outside Quebec it computes the CPP contribution (rate applied to earnings
 between the basic exemption and the year's maximum pensionable earnings), the
 second additional CPP contribution (CPP2, on earnings between the two ceilings)
@@ -31,6 +32,9 @@ QUEBEC_MISSING = [
 ]
 
 
+# Returns an employee's CPP (on earnings between the basic exemption and the
+# YMPE) and CPP2 (on earnings between the YMPE and the YAMPE), each capped at
+# its maximum.
 def _cpp_employee(earnings, cpp):
     pensionable = max(min(earnings, cpp["ympe"]) - cpp["basic_exemption"], 0.0)
     base = min(round(pensionable * cpp["employee_rate"], 2), cpp["employee_max"])
@@ -39,6 +43,8 @@ def _cpp_employee(earnings, cpp):
     return base, cpp2
 
 
+# Same as _cpp_employee, with the self-employed rates and maximums (the
+# employee and employer halves together).
 def _cpp_self_employed(earnings, cpp):
     pensionable = max(min(earnings, cpp["ympe"]) - cpp["basic_exemption"], 0.0)
     base = min(round(pensionable * cpp["self_employed_rate"], 2), cpp["self_employed_max"])
@@ -47,9 +53,11 @@ def _cpp_self_employed(earnings, cpp):
     return base, cpp2
 
 
-def employee_payroll_deductions(annual_employment_income, province):
-    rules = get_rules()
-    params = get_parameters()
+# Returns an employee's CPP, CPP2 and EI and the employer's matching amounts
+# for one tax year. For Quebec only EI is returned (QPP and QPIP are missing).
+def employee_payroll_deductions(annual_employment_income, province, tax_year=None):
+    rules = get_rules(tax_year)
+    params = get_parameters(tax_year)
     cpp, ei = params["cpp"], params["ei"]
     earnings = check_amount(annual_employment_income, "Employment income")
     code = normalize_province(province, rules)
@@ -92,9 +100,11 @@ def employee_payroll_deductions(annual_employment_income, province):
     )
 
 
-def self_employment_tax(gross_revenue, business_expenses, province):
-    rules = get_rules()
-    params = get_parameters()
+# Returns net business income, its bracket tax and the self-employed CPP and
+# CPP2 for one tax year.
+def self_employment_tax(gross_revenue, business_expenses, province, tax_year=None):
+    rules = get_rules(tax_year)
+    params = get_parameters(tax_year)
     cpp = params["cpp"]
     revenue = check_amount(gross_revenue, "Gross revenue")
     expenses = check_amount(business_expenses, "Business expenses")

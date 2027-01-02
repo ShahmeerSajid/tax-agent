@@ -54,10 +54,11 @@ def _stored_sources():
 
 
 # Returns the stored verified figures for one topic (rrsp, tfsa, cpp, ei,
-# capital_gains, ontario) or for all of them, exactly as stored, with the note.
-def verified_parameters(topic):
+# capital_gains, ontario) or for all of them, exactly as stored, with the note,
+# for one tax year (default: the current year).
+def verified_parameters(topic, tax_year=None):
     key = topic.strip().lower() if isinstance(topic, str) else ""
-    params = get_parameters()
+    params = get_parameters(tax_year)
     if key == "all":
         data = {t: params[t] for t in TOPICS}
     elif key in TOPICS:

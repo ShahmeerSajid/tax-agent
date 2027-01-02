@@ -1,80 +1,79 @@
 """
-This file lets the agent compare tax between different tax years. It reads
-from the Neon database, because the database is the only place that can hold
-the brackets of more than one year: list_available_years() asks which tax years
-have brackets stored, and compare_years() loads the rules of two years with
-the existing rules_db.load_rules_from_db(year), runs the normal calculator on
-each, and reports the difference in tax at the same income.
+This file lets the agent work across tax years. available_years() lists the
+years the app can answer for (each year has its own data files in data/, and a
+year made with the new_year command counts only once it is finalized), the
+draft years still being built, and the default year used when nobody names a
+year. compare_years() runs the same income through two years' data and reports
+both the bracket tax and the tax after the basic personal amount credit for
+each year, with the difference.
 
-We need this because "how did my tax change compared with last year" is a
-common question, but today the database holds only the 2026 brackets, so any
-comparison will honestly return an error that names the missing year instead
-of making something up. To make the tool useful you will later need to add the
-rules of earlier years to the database (a data file for each year and a loader
-that accepts it, since load_data.py currently loads only the 2026 file). Until
-then the tool also tells the agent which years are available. It needs
-DATABASE_URL in .env and does not use the JSON file.
+We need this because "how does my tax change next year" is a common question,
+and each year must come from its own verified data, never from memory. The
+years come from backend/years.py (the file names in data/), so adding a year
+needs no code change. A year without data, or still a draft, gives a clear
+error that names the years we do have, so the agent can tell the user instead
+of guessing.
 """
 
-import os
-
-import psycopg
-
-from backend.calculator import calculate_tax
-from backend.common import caveats, check_amount, check_year, finish, get_rules, normalize_province
-from backend.rules_db import load_rules_from_db
+from backend.common import check_amount, check_year, finish
+from backend.credits import tax_after_basic_personal_credit
+from backend.years import available_years as years_with_files
+from backend.years import default_year, is_draft
 
 
-
-
+# Lists the tax years with data: the ones the app can use, the ones still
+# being built (drafts, not usable yet), and the default year.
 def available_years():
-    url = os.environ.get("DATABASE_URL")
-    if not url:
-        raise ValueError("DATABASE_URL is not set, so stored tax years cannot be listed")
-    try:
-        with psycopg.connect(url) as conn:
-            rows = conn.execute("SELECT DISTINCT tax_year FROM brackets ORDER BY tax_year").fetchall()
-    except psycopg.Error:
-        raise ValueError("Could not read the stored tax years from the database")
-    years = [r[0] for r in rows]
-    return finish({"available_years": years}, "reference", get_rules()["tax_year"])
+    all_years = years_with_files("tax_rules")
+    ready = [y for y in all_years if not is_draft(y)]
+    drafts = [y for y in all_years if is_draft(y)]
+    return finish(
+        {
+            "available_years": ready,
+            "draft_years_not_available_yet": drafts,
+            "default_year": default_year(),
+        },
+        "reference",
+        default_year(),
+    )
 
 
-
-
+# Compares the same income in two tax years: bracket tax and tax after the
+# basic personal amount credit in each year, and how much each changes
+# (second year minus first). Raises ValueError for a year without data or a
+# draft year, naming the years that are available.
 def compare_years(income, province, year_a, year_b):
     amount = check_amount(income, "Income")
     first = check_year(year_a, "First year", 1990, 2100)
     second = check_year(year_b, "Second year", 1990, 2100)
-    code = normalize_province(province, get_rules())
-    if not os.environ.get("DATABASE_URL"):
-        raise ValueError("DATABASE_URL is not set, so stored tax years cannot be compared")
-
-    results = {}
-    for year in (first, second):
-        try:
-            rules = load_rules_from_db(year)
-        except (psycopg.Error, KeyError):
-            raise ValueError("Could not read tax rules from the database")
-        if "federal" not in rules["jurisdictions"] or code not in rules["jurisdictions"]:
-            stored = available_years()["available_years"]
-            raise ValueError(
-                f"No stored rules for {code} in tax year {year}. Stored tax years: {stored}. "
-                "Earlier years must be added to the database before they can be compared."
-            )
-        results[year] = calculate_tax(amount, code, rules)
-
-    a, b = results[first], results[second]
+    if first == second:
+        raise ValueError("Choose two different tax years")
+    a = tax_after_basic_personal_credit(amount, province, first)
+    b = tax_after_basic_personal_credit(amount, province, second)
     return finish(
         {
             "income": amount,
-            "province": code,
-            "year_a": {"year": first, "total_tax": a["total_tax"], "federal_tax": a["federal_tax"], "provincial_tax": a["provincial_tax"]},
-            "year_b": {"year": second, "total_tax": b["total_tax"], "federal_tax": b["federal_tax"], "provincial_tax": b["provincial_tax"]},
-            "difference_b_minus_a": round(b["total_tax"] - a["total_tax"], 2),
-            "caveats": caveats(code)
-            + ["Same income in both years; bracket tax before credits, using each year's stored brackets."],
-            "sources": sorted(set(a["sources"] + b["sources"])),
+            "province": a["province"],
+            "year_a": {
+                "year": first,
+                "bracket_tax_before_credits": a["total_tax_before_credit"],
+                "tax_after_basic_personal_credit": a["total_tax_after_basic_personal_credit"],
+            },
+            "year_b": {
+                "year": second,
+                "bracket_tax_before_credits": b["total_tax_before_credit"],
+                "tax_after_basic_personal_credit": b["total_tax_after_basic_personal_credit"],
+            },
+            "change_in_bracket_tax": round(b["total_tax_before_credit"] - a["total_tax_before_credit"], 2),
+            "change_in_tax_after_credit": round(
+                b["total_tax_after_basic_personal_credit"] - a["total_tax_after_basic_personal_credit"], 2
+            ),
+            "incomplete": a["incomplete"] or b["incomplete"],
+            "missing": a["missing"] + b["missing"],
+            "caveats": list(dict.fromkeys(a["caveats"] + b["caveats"]))
+            + ["Same income in both years; each year uses its own verified data."],
+            "notes": [a["notes"][0]],
+            "sources": list(dict.fromkeys(a["sources"] + b["sources"])),
         },
         "calculation",
         second,

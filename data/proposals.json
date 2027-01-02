@@ -5505,5 +5505,5328 @@
       "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
       "at": "2026-12-28T00:46:11+00:00"
     }
+  },
+  {
+    "id": "0b174aa4",
+    "status": "rejected",
+    "created_at": "2026-12-28T02:09:22+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2026,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "employment_credits.canada_employment_amount",
+    "kind": "amount",
+    "old": 1501,
+    "new": 750,
+    "history": [
+      {
+        "status": "new",
+        "at": "2026-12-28T02:09:22+00:00"
+      },
+      {
+        "status": "rejected",
+        "at": "2026-12-28T02:21:30+00:00",
+        "note": "Failed: second_read_matches, plausible_change"
+      }
+    ],
+    "verification": {
+      "status": "rejected",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2026",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "750 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "750 is on a line with 'Federal' in section 'Other rates and amounts for 2026'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": false,
+          "detail": "second read found 1501, not 750",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": false,
+          "detail": "amount moves 50%",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "41742a812ad9701bf1486562c4c5ea6530d7e1b87f4025303731d0cbd3c43e71",
+      "at": "2026-12-28T02:21:30+00:00"
+    }
+  },
+  {
+    "id": "50598e57",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_cpp_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "cpp.ympe",
+    "kind": "amount",
+    "old": 74600,
+    "new": 76700,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:57:59+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:28+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "76700 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "76700 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "fcad185d089d4409d3542ecf4d68913ed13f95f0fe5faf3bd0f4f7e062430da1",
+      "at": "2027-01-01T23:57:59+00:00"
+    }
+  },
+  {
+    "id": "2f5cbac4",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_cpp_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "cpp.basic_exemption",
+    "kind": "amount",
+    "old": 3500,
+    "new": 3500,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:57:59+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:57:59+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "3500 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "3500 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "fcad185d089d4409d3542ecf4d68913ed13f95f0fe5faf3bd0f4f7e062430da1",
+      "at": "2027-01-01T23:57:59+00:00"
+    }
+  },
+  {
+    "id": "680093c9",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_cpp_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "cpp.employee_rate",
+    "kind": "percent",
+    "old": 0.0595,
+    "new": 0.0575,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:57:59+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:29+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "5.75 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "5.75 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "fcad185d089d4409d3542ecf4d68913ed13f95f0fe5faf3bd0f4f7e062430da1",
+      "at": "2027-01-01T23:57:59+00:00"
+    }
+  },
+  {
+    "id": "923176e0",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_cpp_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "cpp.employee_max",
+    "kind": "amount",
+    "old": 4230.45,
+    "new": 4209,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:57:59+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:29+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "4209 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "4209 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "fcad185d089d4409d3542ecf4d68913ed13f95f0fe5faf3bd0f4f7e062430da1",
+      "at": "2027-01-01T23:57:59+00:00"
+    }
+  },
+  {
+    "id": "87002a0b",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_cpp_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "cpp.self_employed_max",
+    "kind": "amount",
+    "old": 8460.9,
+    "new": 8418,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:57:59+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:30+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "8418 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "8418 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "fcad185d089d4409d3542ecf4d68913ed13f95f0fe5faf3bd0f4f7e062430da1",
+      "at": "2027-01-01T23:57:59+00:00"
+    }
+  },
+  {
+    "id": "d73478c3",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_ei_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ei.max_insurable_earnings",
+    "kind": "amount",
+    "old": 68900,
+    "new": 70800,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:04+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:30+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "70800 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "70800 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "67d7463058e2eb0ea1b25111d6efed5d61200ac7d84dfbdb315f92748cbdbdbb",
+      "at": "2027-01-01T23:58:04+00:00"
+    }
+  },
+  {
+    "id": "13a94195",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_ei_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ei.rate_outside_quebec",
+    "kind": "percent",
+    "old": 0.0163,
+    "new": 0.0164,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:04+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:31+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "1.64 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "1.64 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "67d7463058e2eb0ea1b25111d6efed5d61200ac7d84dfbdb315f92748cbdbdbb",
+      "at": "2027-01-01T23:58:04+00:00"
+    }
+  },
+  {
+    "id": "bb21e4f5",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_ei_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ei.max_premium_outside_quebec",
+    "kind": "amount",
+    "old": 1123.07,
+    "new": 1161.12,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:04+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:31+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "1161.12 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "1161.12 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "67d7463058e2eb0ea1b25111d6efed5d61200ac7d84dfbdb315f92748cbdbdbb",
+      "at": "2027-01-01T23:58:04+00:00"
+    }
+  },
+  {
+    "id": "dfb3f9e5",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_ei_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ei.rate_quebec",
+    "kind": "percent",
+    "old": 0.013,
+    "new": 0.0129,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:04+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:32+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "1.29 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "1.29 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "67d7463058e2eb0ea1b25111d6efed5d61200ac7d84dfbdb315f92748cbdbdbb",
+      "at": "2027-01-01T23:58:04+00:00"
+    }
+  },
+  {
+    "id": "e0570fff",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_ei_rates",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ei.max_premium_quebec",
+    "kind": "amount",
+    "old": 895.7,
+    "new": 913.32,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:04+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:32+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "913.32 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "913.32 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "67d7463058e2eb0ea1b25111d6efed5d61200ac7d84dfbdb315f92748cbdbdbb",
+      "at": "2027-01-01T23:58:04+00:00"
+    }
+  },
+  {
+    "id": "2f2e9636",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_registered_plan_limits",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "rrsp.dollar_limit_by_year.2027",
+    "kind": "amount",
+    "old": 35390,
+    "new": 35390,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:11+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:11+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "35390 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "35390 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "aecfc3decd9b9badfd4a73dcd47ed5caa00a632d39acad01f0950693a31a0567",
+      "at": "2027-01-01T23:58:11+00:00"
+    }
+  },
+  {
+    "id": "9af9811d",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_registered_plan_limits",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "rrsp.dollar_limit_by_year.2028",
+    "kind": "amount",
+    "old": null,
+    "new": 36390,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:11+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:33+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "36390 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "36390 is on a line with '2028'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "new entry with no earlier value to compare",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "aecfc3decd9b9badfd4a73dcd47ed5caa00a632d39acad01f0950693a31a0567",
+      "at": "2027-01-01T23:58:11+00:00"
+    }
+  },
+  {
+    "id": "217e004f",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_registered_plan_limits",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "tfsa.annual_limit_by_year.2027",
+    "kind": "amount",
+    "old": null,
+    "new": 7500,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:11+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:33+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "7500 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "7500 is on a line with '2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "new entry with no earlier value to compare",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "aecfc3decd9b9badfd4a73dcd47ed5caa00a632d39acad01f0950693a31a0567",
+      "at": "2027-01-01T23:58:11+00:00"
+    }
+  },
+  {
+    "id": "25969a7f",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "federal.bpa_max",
+    "kind": "amount",
+    "old": 16452,
+    "new": 16879,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:34+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "16879 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "16879 is in section 'Federal Basic Personal Amount (BPAF) Formula'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:32+00:00"
+    }
+  },
+  {
+    "id": "4ee8f967",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "federal.bpa_min",
+    "kind": "amount",
+    "old": 14829,
+    "new": 15214,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:35+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "15214 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "15214 is in section 'Federal Basic Personal Amount (BPAF) Formula'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:32+00:00"
+    }
+  },
+  {
+    "id": "7fd354de",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "federal.phase_start_net_income",
+    "kind": "amount",
+    "old": 181440,
+    "new": 186157,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:35+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "186157 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "186157 is in section 'Federal Basic Personal Amount (BPAF) Formula'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:32+00:00"
+    }
+  },
+  {
+    "id": "7e4bb645",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "federal.phase_end_net_income",
+    "kind": "amount",
+    "old": 258482,
+    "new": 265203,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:36+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "265203 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "265203 is in section 'Federal Basic Personal Amount (BPAF) Formula'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:32+00:00"
+    }
+  },
+  {
+    "id": "43f198d4",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.MB.bpa",
+    "kind": "amount",
+    "old": 15780,
+    "new": 15780,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "15780 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "15780 is in section 'Manitoba Basic Personal Amount (BPAMB) Formula'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:32+00:00"
+    }
+  },
+  {
+    "id": "d81d16ae",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.MB.applied_up_to_net_income",
+    "kind": "amount",
+    "old": 200000,
+    "new": 200000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "200000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "200000 is in section 'Manitoba Basic Personal Amount (BPAMB) Formula'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:32+00:00"
+    }
+  },
+  {
+    "id": "ec99e7d0",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.MB.reduced_to_zero_between.0",
+    "kind": "amount",
+    "old": 200000,
+    "new": 200000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "200000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "200000 is in section 'Manitoba Basic Personal Amount (BPAMB) Formula'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:32+00:00"
+    }
+  },
+  {
+    "id": "cc030d73",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.MB.reduced_to_zero_between.1",
+    "kind": "amount",
+    "old": 400000,
+    "new": 400000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:32+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "400000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "400000 is in section 'Manitoba Basic Personal Amount (BPAMB) Formula'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:32+00:00"
+    }
+  },
+  {
+    "id": "54c44fd9",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "employment_credits.canada_employment_amount",
+    "kind": "amount",
+    "old": 1501,
+    "new": 1540,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:36+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "1540 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "1540 is on a line with 'Federal' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "68c2c870",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.AB.bpa",
+    "kind": "amount",
+    "old": 22769,
+    "new": 23225,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:37+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "23225 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "23225 is on a line with 'AB' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "2914be6a",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.BC.bpa",
+    "kind": "amount",
+    "old": 13216,
+    "new": 13216,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "13216 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "13216 is on a line with 'BC' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "1f36612a",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.NB.bpa",
+    "kind": "amount",
+    "old": 13664,
+    "new": 14019,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:38+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "14019 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "14019 is on a line with 'NB' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "1595ac80",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.NL.bpa",
+    "kind": "amount",
+    "old": 13094,
+    "new": 15495,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "flagged",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Failed: plausible_change"
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:39+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "flagged",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "15495 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "15495 is on a line with 'NL' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": false,
+          "detail": "amount moves 18%",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "21b7b1c1",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.NS.bpa",
+    "kind": "amount",
+    "old": 11932,
+    "new": 12350,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:39+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "12350 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "12350 is on a line with 'NS' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "e2a82657",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.NT.bpa",
+    "kind": "amount",
+    "old": 18198,
+    "new": 18672,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:40+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "18672 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "18672 is on a line with 'NT' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "eaf1aa12",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.NU.bpa",
+    "kind": "amount",
+    "old": 19659,
+    "new": 20170,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:40+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "20170 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "20170 is on a line with 'NU' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "3e70544c",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.ON.bpa",
+    "kind": "amount",
+    "old": 12989,
+    "new": 13261,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:41+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "13261 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "13261 is on a line with 'ON' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "b52f2bb3",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.PE.bpa",
+    "kind": "amount",
+    "old": 15000,
+    "new": 15000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "15000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "15000 is on a line with 'PE' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "19bdd128",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "provinces.SK.bpa",
+    "kind": "amount",
+    "old": 20381,
+    "new": 21411,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:42+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "21411 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "21411 is on a line with 'SK' in section 'Other rates and amounts for 2027'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "0239a5b1",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "employment_credits.cpp_base_rate",
+    "kind": "decimal",
+    "old": 0.0495,
+    "new": 0.0475,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:42+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.0475 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.0475 is on a line with 'CPP (Canada except QC)' in section 'Base Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "aa8c0412",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_credits",
+    "key": "employment_credits.cpp_first_additional_rate",
+    "kind": "decimal",
+    "old": 0.01,
+    "new": 0.01,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.01 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.01 is on a line with 'CPP (Canada except QC)' in section 'First additional Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "50155b2c",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "cpp.yampe",
+    "kind": "amount",
+    "old": 85000,
+    "new": 87400,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:43+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "87400 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "87400 is on a line with 'CPP (Canada except QC)' in section 'Second additional Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "2f7e8489",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "cpp.cpp2_employee_rate",
+    "kind": "decimal",
+    "old": 0.04,
+    "new": 0.04,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.04 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.04 is on a line with 'CPP (Canada except QC)' in section 'Second additional Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "8dc76469",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "cpp.cpp2_employee_max",
+    "kind": "amount",
+    "old": 416.0,
+    "new": 428,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:43+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "428 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "428 is on a line with 'CPP (Canada except QC)' in section 'Second additional Canada Pension Plan / Quebec Pension Plan 2027 rates and amounts'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "9acd3515",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.surtax.first_threshold",
+    "kind": "amount",
+    "old": 5818,
+    "new": 5940,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:44+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "5940 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "5940 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "e2a88e21",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.surtax.first_rate",
+    "kind": "decimal",
+    "old": 0.2,
+    "new": 0.2,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.2 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.2 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "97eeacd4",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.surtax.second_threshold",
+    "kind": "amount",
+    "old": 7446,
+    "new": 7603,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:44+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "7603 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "7603 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "fa238bd8",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.surtax.second_rate",
+    "kind": "decimal",
+    "old": 0.36,
+    "new": 0.36,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.36 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.36 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "3f6001be",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.tax_reduction.basic_amount",
+    "kind": "amount",
+    "old": 300,
+    "new": 306,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:45+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "306 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "306 is on a line with 'Y' in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "c9ab1c74",
+    "status": "approved",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.tax_reduction.amount_per_dependant",
+    "kind": "amount",
+    "old": 554,
+    "new": 566,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "approved",
+        "at": "2027-01-01T23:59:45+00:00",
+        "note": "Applied to the data file."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "566 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "566 is on a line with 'dependants' in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "118056e0",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.0.over",
+    "kind": "amount",
+    "old": 20000,
+    "new": 20000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "20000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "20000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "99c5c6f6",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.0.up_to",
+    "kind": "amount",
+    "old": 36000,
+    "new": 36000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "36000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "36000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "eb704a92",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.0.rate",
+    "kind": "decimal",
+    "old": 0.06,
+    "new": 0.06,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.06 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.06 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "3dc1e644",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.0.cap",
+    "kind": "amount",
+    "old": 300,
+    "new": 300,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "300 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "300 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "ae5018d4",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.1.over",
+    "kind": "amount",
+    "old": 36000,
+    "new": 36000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "36000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "36000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "a94dec61",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.1.up_to",
+    "kind": "amount",
+    "old": 48000,
+    "new": 48000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "48000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "48000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "0fd63cac",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.1.base",
+    "kind": "amount",
+    "old": 300,
+    "new": 300,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "300 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "300 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "3b9cb12d",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.1.rate",
+    "kind": "decimal",
+    "old": 0.06,
+    "new": 0.06,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.06 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.06 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "f30ae099",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.1.cap",
+    "kind": "amount",
+    "old": 450,
+    "new": 450,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "450 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "450 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "6b80078b",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.2.over",
+    "kind": "amount",
+    "old": 48000,
+    "new": 48000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "48000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "48000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "fbf58dc6",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.2.up_to",
+    "kind": "amount",
+    "old": 72000,
+    "new": 72000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "72000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "72000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "5f2a78a1",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.2.base",
+    "kind": "amount",
+    "old": 450,
+    "new": 450,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "450 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "450 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "c8df71b1",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.2.rate",
+    "kind": "decimal",
+    "old": 0.25,
+    "new": 0.25,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.25 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.25 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "dd5e1d06",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.2.cap",
+    "kind": "amount",
+    "old": 600,
+    "new": 600,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "600 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "600 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "d259917e",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.3.over",
+    "kind": "amount",
+    "old": 72000,
+    "new": 72000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "72000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "72000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "27ef85be",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.3.up_to",
+    "kind": "amount",
+    "old": 200000,
+    "new": 200000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "200000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "200000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "f43f6fbb",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.3.base",
+    "kind": "amount",
+    "old": 600,
+    "new": 600,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "600 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "600 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "951cde01",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.3.rate",
+    "kind": "decimal",
+    "old": 0.25,
+    "new": 0.25,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.25 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.25 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "ef47a948",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.3.cap",
+    "kind": "amount",
+    "old": 750,
+    "new": 750,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "750 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "750 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "fb696959",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.4.over",
+    "kind": "amount",
+    "old": 200000,
+    "new": 200000,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "200000 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "200000 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "b7b9689f",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.4.base",
+    "kind": "amount",
+    "old": 750,
+    "new": 750,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "750 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "750 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "af473c4e",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.4.rate",
+    "kind": "decimal",
+    "old": 0.25,
+    "new": 0.25,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "0.25 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "0.25 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
+  },
+  {
+    "id": "7356d24a",
+    "status": "confirmed",
+    "created_at": "2027-01-01T23:56:05+00:00",
+    "source_id": "cra_t4127_payroll_formulas",
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "tax_year": 2027,
+    "target": "parameter",
+    "file": "tax_parameters",
+    "key": "ontario.health_premium.4.cap",
+    "kind": "amount",
+    "old": 900,
+    "new": 900,
+    "confirm": true,
+    "history": [
+      {
+        "status": "new",
+        "at": "2027-01-01T23:56:05+00:00"
+      },
+      {
+        "status": "verified",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "All checks passed."
+      },
+      {
+        "status": "confirmed",
+        "at": "2027-01-01T23:58:33+00:00",
+        "note": "Unchanged value confirmed against the page."
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": [
+        {
+          "name": "source_in_allowlist",
+          "passed": true,
+          "detail": "source, address, year, file and field match sources.yaml",
+          "severity": "hard"
+        },
+        {
+          "name": "proposal_integrity",
+          "passed": true,
+          "detail": "new value is valid and differs from old",
+          "severity": "hard"
+        },
+        {
+          "name": "page_year",
+          "passed": true,
+          "detail": "page mentions 2027",
+          "severity": "hard"
+        },
+        {
+          "name": "numbers_on_page",
+          "passed": true,
+          "detail": "900 appears on the page",
+          "severity": "hard"
+        },
+        {
+          "name": "rows_in_section",
+          "passed": true,
+          "detail": "900 is in section 'Ontario'",
+          "severity": "hard"
+        },
+        {
+          "name": "second_read_matches",
+          "passed": true,
+          "detail": "second independent read found the same value",
+          "severity": "hard"
+        },
+        {
+          "name": "plausible_change",
+          "passed": true,
+          "detail": "change size is within normal yearly limits",
+          "severity": "soft"
+        }
+      ],
+      "page_sha256": "6076a1562b1f2f780843d1784d77fc985bf048a82259fc09d34407298fda56a7",
+      "at": "2027-01-01T23:58:33+00:00"
+    }
   }
 ]

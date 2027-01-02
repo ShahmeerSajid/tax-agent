@@ -11,7 +11,8 @@ produces no tax and does not reduce other income in this tool.
 
 We need this because the gain is taxed at the person's marginal rates, not a
 flat rate, and an AI model would otherwise guess the percentage. The inclusion
-rate is read from data/tax_parameters_2026.json together with its official
+rate is read from data/tax_parameters_<year>.json (an optional tax_year picks
+the year) together with its official
 sources and a note about the cancelled proposal to raise it, so the rate is
 never typed into a prompt. The result is a calculation on the numbers the user
 gave, but it leaves out the principal residence exemption, the lifetime
@@ -24,9 +25,12 @@ from backend.calculator import calculate_tax
 from backend.common import caveats, check_amount, finish, get_parameters, get_rules, normalize_province
 
 
-def capital_gains_tax(income, province, capital_gains, capital_losses):
-    rules = get_rules()
-    params = get_parameters()["capital_gains"]
+# Calculates the extra tax caused by net capital gains for one tax year: the
+# taxable part (gain times the inclusion rate) is added to other income and the
+# difference in bracket tax is returned.
+def capital_gains_tax(income, province, capital_gains, capital_losses, tax_year=None):
+    rules = get_rules(tax_year)
+    params = get_parameters(tax_year)["capital_gains"]
     other_income = check_amount(income, "Other taxable income")
     gains = check_amount(capital_gains, "Capital gains")
     losses = check_amount(capital_losses, "Capital losses")

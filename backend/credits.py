@@ -20,7 +20,8 @@ its own credits), and for Manitoba incomes above 200,000 the provincial BPA is
 not applied; both cases are reported in the result. For Ontario, both
 functions also add the surtax and Health Premium and subtract the Ontario tax
 reduction (see ontario.py). Other credits (age, tuition, medical, donations
-and so on) are still not included, and the result says so.
+and so on) are still not included, and the result says so. Both main
+functions take an optional tax_year (default: the latest finalized year).
 """
 
 import json
@@ -117,10 +118,10 @@ def _remaining_caveats(code):
 # Tax on a taxable income after only the basic personal amount credit,
 # federal and provincial. Returns the tax before and after the credit, the
 # amounts used, and whether the provincial credit was skipped (incomplete).
-def tax_after_basic_personal_credit(income, province):
-    rules = get_rules()
-    params = get_parameters()
-    credits = load_credits()
+def tax_after_basic_personal_credit(income, province, tax_year=None):
+    rules = get_rules(tax_year)
+    params = get_parameters(tax_year)
+    credits = load_credits(year=tax_year)
     amount = check_amount(income, "Income")
     code = normalize_province(province, rules)
     tax = calculate_tax(amount, code, rules)
@@ -194,10 +195,10 @@ def _employee_contributions(salary, params, employment):
 # federal and provincial level, the final tax and the take-home pay. It also
 # returns ready-made totals (cpp_total, total_deductions) so Gemini can quote
 # them instead of adding numbers itself.
-def employment_income_tax(employment_income, province):
-    rules = get_rules()
-    params = get_parameters()
-    credits = load_credits()
+def employment_income_tax(employment_income, province, tax_year=None):
+    rules = get_rules(tax_year)
+    params = get_parameters(tax_year)
+    credits = load_credits(year=tax_year)
     employment = credits["employment_credits"]
     salary = check_amount(employment_income, "Employment income")
     code = normalize_province(province, rules)

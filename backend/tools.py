@@ -103,7 +103,7 @@ def list_jurisdictions() -> dict:
     Inputs: none.
     Returns: result_type "reference", the tax year and a list of
     {code, name, source_url}.
-    Limits: only the tax year loaded in the rules (2026).
+    Limits: uses the default (current) tax year's list.
     Instructions: do not list jurisdictions from memory."""
     return _run(core_tax.list_jurisdictions)
 
@@ -129,10 +129,10 @@ def resolve_province(location: str) -> dict:
 
 
 
-# Return the 2026 income tax brackets of the federal government or one province.
+# Return the income tax brackets of the federal government or one province.
 @tool
-def get_tax_brackets(jurisdiction: str) -> dict:
-    """Return the 2026 income tax brackets of the federal government or one province.
+def get_tax_brackets(jurisdiction: str, tax_year: int | None = None) -> dict:
+    """Return the income tax brackets of the federal government or one province.
 
     Purpose: shows each bracket's lower limit, upper limit and rate with the
     official source URL.
@@ -142,8 +142,11 @@ def get_tax_brackets(jurisdiction: str) -> dict:
     Returns: result_type "reference", brackets as {from, to, rate,
     rate_percent} (to is null for the top bracket), caveats and sources.
     Limits: brackets only; credits and surtaxes are not part of this list.
-    Instructions: quote only the numbers returned and cite the source URL."""
-    return _run(core_tax.get_tax_brackets, jurisdiction)
+    Instructions: quote only the numbers returned and cite the source URL.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.get_tax_brackets, jurisdiction, tax_year)
 
 
 
@@ -169,10 +172,10 @@ def get_calculator_limitations() -> dict:
 
 
 
-# Return verified 2026 figures: RRSP, TFSA, CPP, EI, capital gains and Ontario rules.
+# Return verified figures for a tax year: RRSP, TFSA, CPP, EI, capital gains and Ontario rules.
 @tool
-def get_verified_tax_parameters(topic: str) -> dict:
-    """Return verified 2026 figures: RRSP, TFSA, CPP, EI, capital gains and Ontario rules.
+def get_verified_tax_parameters(topic: str, tax_year: int | None = None) -> dict:
+    """Return verified figures for a tax year: RRSP, TFSA, CPP, EI, capital gains and Ontario rules.
 
     Purpose: the only allowed source for limits, ceilings, premium rates, the
     capital gains inclusion rate and the TFSA tax treatment (growth and
@@ -186,8 +189,11 @@ def get_verified_tax_parameters(topic: str) -> dict:
     Limits: only the figures stored in the project; anything else is not
     available.
     Instructions: quote only what is returned and cite its source URLs. If a
-    figure is not returned, say it is not available."""
-    return _run(reference.verified_parameters, topic)
+    figure is not returned, say it is not available.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(reference.verified_parameters, topic, tax_year)
 
 
 
@@ -216,10 +222,10 @@ def verify_official_source(url: str) -> dict:
 
 
 
-# Calculate 2026 federal plus provincial income tax before credits.
+# Calculate federal plus provincial income tax before credits.
 @tool
-def calculate_income_tax(income: float, province: str) -> dict:
-    """Calculate 2026 federal plus provincial income tax before credits.
+def calculate_income_tax(income: float, province: str, tax_year: int | None = None) -> dict:
+    """Calculate federal plus provincial income tax before credits.
 
     Purpose: the main tax calculator. Applies marginal brackets to an annual
     taxable income.
@@ -232,17 +238,20 @@ def calculate_income_tax(income: float, province: str) -> dict:
     no CPP or EI, no Ontario surtax or Health Premium, no Quebec abatement.
     Instructions: always use this tool for any tax amount; never estimate tax
     yourself. Tell the user the result is before credits and not a tax return,
-    and cite the sources."""
-    return _run(core_tax.income_tax, income, province)
+    and cite the sources.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.income_tax, income, province, tax_year)
 
 
 
 
 
-# Calculate 2026 federal plus provincial tax after the basic personal amount credit.
+# Calculate federal plus provincial tax after the basic personal amount credit.
 @tool
-def calculate_tax_after_basic_personal_credit(income: float, province: str) -> dict:
-    """Calculate 2026 federal plus provincial tax after the basic personal amount credit.
+def calculate_tax_after_basic_personal_credit(income: float, province: str, tax_year: int | None = None) -> dict:
+    """Calculate federal plus provincial tax after the basic personal amount credit.
 
     Purpose: takes the bracket tax and subtracts the basic personal amount (BPA)
     credit (BPA times the lowest bracket rate), federal and provincial, never
@@ -259,14 +268,17 @@ def calculate_tax_after_basic_personal_credit(income: float, province: str) -> d
     when a value is 0. If incomplete is true (Quebec, Manitoba above 200,000),
     say the provincial credit was not applied. Say other credits are not
     included. For a salary from a job, use calculate_employee_income_tax
-    instead."""
-    return _run(credits.tax_after_basic_personal_credit, income, province)
+    instead.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(credits.tax_after_basic_personal_credit, income, province, tax_year)
 
 
-# Calculate 2026 income tax, CPP, EI and take-home pay for an employee's salary.
+# Calculate income tax, CPP, EI and take-home pay for an employee's salary.
 @tool
-def calculate_employee_income_tax(employment_income: float, province: str) -> dict:
-    """Calculate 2026 income tax, CPP, EI and take-home pay for an employee's salary.
+def calculate_employee_income_tax(employment_income: float, province: str, tax_year: int | None = None) -> dict:
+    """Calculate income tax, CPP, EI and take-home pay for an employee's salary.
 
     Purpose: the most complete answer for someone paid a salary. It works out
     CPP, CPP2 and EI, deducts the enhanced CPP part from income, then applies
@@ -290,13 +302,16 @@ def calculate_employee_income_tax(employment_income: float, province: str) -> di
     when a value is 0. Say it assumes
     one employer for the full year and no other income or deductions, and that
     other credits are not included. If
-    the tool returns an error for Quebec, say Quebec is not supported yet."""
-    return _run(credits.employment_income_tax, employment_income, province)
+    the tool returns an error for Quebec, say Quebec is not supported yet.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(credits.employment_income_tax, employment_income, province, tax_year)
 
 
 # Show how the tax is built up bracket by bracket, federal and provincial.
 @tool
-def get_tax_breakdown_by_bracket(income: float, province: str) -> dict:
+def get_tax_breakdown_by_bracket(income: float, province: str, tax_year: int | None = None) -> dict:
     """Show how the tax is built up bracket by bracket, federal and provincial.
 
     Purpose: explains how much income falls in each bracket, at what rate, and
@@ -308,8 +323,11 @@ def get_tax_breakdown_by_bracket(income: float, province: str) -> dict:
     provincial tax, each tax total and the overall total.
     Limits: same as calculate_income_tax; rows can differ from a total by a
     cent because of rounding.
-    Instructions: use the totals returned; do not add the rows yourself."""
-    return _run(core_tax.breakdown, income, province)
+    Instructions: use the totals returned; do not add the rows yourself.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.breakdown, income, province, tax_year)
 
 
 
@@ -318,7 +336,7 @@ def get_tax_breakdown_by_bracket(income: float, province: str) -> dict:
 
 # Return the average tax rate and the marginal rates at an income.
 @tool
-def get_tax_rates(income: float, province: str) -> dict:
+def get_tax_rates(income: float, province: str, tax_year: int | None = None) -> dict:
     """Return the average tax rate and the marginal rates at an income.
 
     Purpose: shows the average (effective) rate and the marginal rate, which is
@@ -331,8 +349,11 @@ def get_tax_rates(income: float, province: str) -> dict:
     Limits: the combined marginal rate adds the two bracket rates only; the
     Ontario surtax and the Quebec abatement are not modelled, so the true
     marginal rate in those provinces differs (the caveats say so).
-    Instructions: report rates as returned and mention any caveat."""
-    return _run(core_tax.tax_rates, income, province)
+    Instructions: report rates as returned and mention any caveat.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.tax_rates, income, province, tax_year)
 
 
 
@@ -340,7 +361,7 @@ def get_tax_rates(income: float, province: str) -> dict:
 
 # Tell how many dollars of income remain before the next bracket starts.
 @tool
-def get_next_bracket_threshold(income: float, province: str) -> dict:
+def get_next_bracket_threshold(income: float, province: str, tax_year: int | None = None) -> dict:
     """Tell how many dollars of income remain before the next bracket starts.
 
     Purpose: shows the next federal and provincial bracket threshold, how far
@@ -350,8 +371,11 @@ def get_next_bracket_threshold(income: float, province: str) -> dict:
     Returns: result_type "calculation" with federal_next_bracket and
     provincial_next_bracket; null means already in the top bracket.
     Limits: brackets only.
-    Instructions: use the returned numbers; do not subtract yourself."""
-    return _run(core_tax.next_threshold, income, province)
+    Instructions: use the returned numbers; do not subtract yourself.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.next_threshold, income, province, tax_year)
 
 
 
@@ -360,7 +384,7 @@ def get_next_bracket_threshold(income: float, province: str) -> dict:
 
 # Find how large a deduction must be so no income is taxed in the current bracket.
 @tool
-def calculate_deduction_to_drop_bracket(income: float, province: str) -> dict:
+def calculate_deduction_to_drop_bracket(income: float, province: str, tax_year: int | None = None) -> dict:
     """Find how large a deduction must be so no income is taxed in the current bracket.
 
     Purpose: for each of federal and provincial tax, returns the amount of
@@ -374,8 +398,11 @@ def calculate_deduction_to_drop_bracket(income: float, province: str) -> dict:
     Limits: assumes the deduction reduces taxable income dollar for dollar; the
     user's actual deduction room (such as RRSP room) is not checked here.
     Instructions: if the deduction is an RRSP contribution, also check room
-    with calculate_rrsp_deduction_limit or ask the user for their room."""
-    return _run(core_tax.deduction_to_drop_bracket, income, province)
+    with calculate_rrsp_deduction_limit or ask the user for their room.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.deduction_to_drop_bracket, income, province, tax_year)
 
 
 
@@ -383,7 +410,7 @@ def calculate_deduction_to_drop_bracket(income: float, province: str) -> dict:
 
 # Compare total income tax at the same income across provinces, ranked low to high.
 @tool
-def compare_provinces(income: float, provinces: list[str] | None = None) -> dict:
+def compare_provinces(income: float, provinces: list[str] | None = None, tax_year: int | None = None) -> dict:
     """Compare total income tax at the same income across provinces, ranked low to high.
 
     Purpose: shows where the same income is taxed least, with each province's
@@ -397,8 +424,11 @@ def compare_provinces(income: float, provinces: list[str] | None = None) -> dict
     Limits: bracket tax before credits. Quebec is not reliable because its
     federal abatement is not applied; provincial credits are not applied.
     Instructions: point out the caveats; do not say a province is 'cheapest to
-    live in', only that its bracket tax is lowest."""
-    return _run(core_tax.compare_provinces, income, provinces)
+    live in', only that its bracket tax is lowest.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.compare_provinces, income, provinces, tax_year)
 
 
 
@@ -431,7 +461,7 @@ def annualize_income(
 
 # Compare tax with and without a deduction, and report the tax saved.
 @tool
-def compare_tax_with_deduction(income: float, province: str, deduction: float) -> dict:
+def compare_tax_with_deduction(income: float, province: str, deduction: float, tax_year: int | None = None) -> dict:
     """Compare tax with and without a deduction, and report the tax saved.
 
     Purpose: shows how much a deduction lowers federal plus provincial tax.
@@ -442,8 +472,11 @@ def compare_tax_with_deduction(income: float, province: str, deduction: float) -
     Returns: result_type "calculation", tax_without_deduction,
     tax_with_deduction and tax_saved.
     Limits: assumes the deduction is allowed in full; eligibility is not checked.
-    Instructions: never estimate the savings yourself."""
-    return _run(core_tax.deduction_comparison, income, province, deduction)
+    Instructions: never estimate the savings yourself.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.deduction_comparison, income, province, deduction, tax_year)
 
 
 
@@ -451,7 +484,8 @@ def compare_tax_with_deduction(income: float, province: str, deduction: float) -
 
 @tool
 def calculate_tax_on_additional_income(
-    income: float, province: str, additional_income: float
+    income: float, province: str, additional_income: float,
+    tax_year: int | None = None,
 ) -> dict:
     """Work out the extra tax on a raise, bonus or side income and how much is kept.
 
@@ -463,8 +497,11 @@ def calculate_tax_on_additional_income(
     Returns: result_type "calculation" with tax_before, tax_after, extra_tax,
     amount_kept and the tax rate on the additional income.
     Limits: bracket tax only; CPP, EI and credits are not applied.
-    Instructions: say 'before CPP, EI and credits' when reporting what is kept."""
-    return _run(core_tax.additional_income, income, province, additional_income)
+    Instructions: say 'before CPP, EI and credits' when reporting what is kept.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.additional_income, income, province, additional_income, tax_year)
 
 
 
@@ -474,7 +511,7 @@ def calculate_tax_on_additional_income(
 
 # Return income minus bracket tax per year, month and two weeks.
 @tool
-def calculate_after_tax_income(income: float, province: str) -> dict:
+def calculate_after_tax_income(income: float, province: str, tax_year: int | None = None) -> dict:
     """Return income minus bracket tax per year, month and two weeks.
 
     Purpose: a rough 'what is left after income tax' figure.
@@ -485,8 +522,11 @@ def calculate_after_tax_income(income: float, province: str) -> dict:
     and biweekly after-tax income.
     Limits: not real take-home pay. CPP, EI, credits and other deductions are
     not applied. For payroll amounts use calculate_employee_payroll_deductions.
-    Instructions: always call it an approximation."""
-    return _run(core_tax.after_tax_income, income, province)
+    Instructions: always call it an approximation.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.after_tax_income, income, province, tax_year)
 
 
 
@@ -495,7 +535,7 @@ def calculate_after_tax_income(income: float, province: str) -> dict:
 
 # Find the yearly income needed to be left with a target amount after bracket tax.
 @tool
-def calculate_income_needed_for_target(target_after_tax_income: float, province: str) -> dict:
+def calculate_income_needed_for_target(target_after_tax_income: float, province: str, tax_year: int | None = None) -> dict:
     """Find the yearly income needed to be left with a target amount after bracket tax.
 
     Purpose: works backwards from a wanted after-tax amount using the same
@@ -505,8 +545,11 @@ def calculate_income_needed_for_target(target_after_tax_income: float, province:
     Returns: result_type "formula_estimate" with income_needed, the tax at that
     income and the resulting after-tax income.
     Limits: same approximation as calculate_after_tax_income.
-    Instructions: call it an approximation; do not solve it yourself."""
-    return _run(core_tax.income_needed, target_after_tax_income, province)
+    Instructions: call it an approximation; do not solve it yourself.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(core_tax.income_needed, target_after_tax_income, province, tax_year)
 
 
 
@@ -516,7 +559,8 @@ def calculate_income_needed_for_target(target_after_tax_income: float, province:
 
 @tool
 def simulate_tax_scenarios(
-    province: str, base_income: float, scenarios: list[Scenario]
+    province: str, base_income: float, scenarios: list[Scenario],
+    tax_year: int | None = None,
 ) -> dict:
     """Run several what-if scenarios side by side and compare each with a base case.
 
@@ -530,14 +574,17 @@ def simulate_tax_scenarios(
     scenario, taxable income, federal, provincial and total tax, average rate
     and tax_change_vs_base.
     Limits: bracket tax before credits; deductions are assumed allowed.
-    Instructions: copy numbers from the result; do not compute differences."""
-    return _run(simulate_scenarios, province, base_income, scenarios)
+    Instructions: copy numbers from the result; do not compute differences.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(simulate_scenarios, province, base_income, scenarios, tax_year)
 
 
 @tool
 def calculate_rrsp_deduction_limit(
     prior_year_earned_income: float,
-    limit_year: int = 2026,
+    limit_year: int | None = None,
     unused_room_carried_forward: float = 0.0,
     pension_adjustment: float = 0.0,
     pension_adjustment_reversal: float = 0.0,
@@ -550,7 +597,7 @@ def calculate_rrsp_deduction_limit(
     net past service pension adjustment, plus any pension adjustment reversal.
     Use when: the user asks how much RRSP room they have or will have.
     Inputs: prior_year_earned_income (CRA earned income of the year before
-    limit_year), limit_year (2024 to 2027, default 2026), and optional
+    limit_year), limit_year (a year that has a stored limit; default: the current tax year), and optional
     unused_room_carried_forward, pension_adjustment,
     pension_adjustment_reversal and net_past_service_pension_adjustment, all
     from the user's Notice of Assessment or T4 slips.
@@ -578,6 +625,7 @@ def calculate_rrsp_contribution_tax_savings(
     province: str,
     contribution: float,
     available_rrsp_room: float | None = None,
+    tax_year: int | None = None,
 ) -> dict:
     """Calculate the income tax saved by an RRSP contribution, checked against room.
 
@@ -593,20 +641,24 @@ def calculate_rrsp_contribution_tax_savings(
     Limits: does not know the user's real room unless provided; an excess over
     room is flagged only, with no penalty calculated; tax is bracket tax before
     credits.
-    Instructions: ask for the room if it was not given; never invent it."""
+    Instructions: ask for the room if it was not given; never invent it.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
     return _run(
         savings_accounts.rrsp_contribution_tax_savings,
         income,
         province,
         contribution,
         available_rrsp_room,
+        tax_year,
     )
 
 
 @tool
 def calculate_tfsa_contribution_room(
     first_eligible_year: int,
-    as_of_year: int = 2026,
+    as_of_year: int | None = None,
     contributions_to_date: float = 0.0,
     withdrawals_before_as_of_year: float = 0.0,
 ) -> dict:
@@ -617,7 +669,7 @@ def calculate_tfsa_contribution_room(
     Use when: the user asks how much TFSA room they have.
     Inputs: first_eligible_year (the year they turned 18 or became a Canadian
     resident, if later than 2009; years before 2009 count as 2009), as_of_year
-    (default 2026), contributions_to_date (total contributed) and
+    (default: the current tax year), contributions_to_date (total contributed) and
     withdrawals_before_as_of_year (total withdrawn in earlier calendar years).
     Returns: result_type "formula_estimate" with cumulative_limit,
     available_room, the annual limit and notes; a negative room is flagged as a
@@ -640,6 +692,7 @@ def calculate_capital_gains_tax(
     province: str,
     capital_gains: float,
     capital_losses: float = 0.0,
+    tax_year: int | None = None,
 ) -> dict:
     """Calculate the extra income tax caused by capital gains.
 
@@ -656,17 +709,21 @@ def calculate_capital_gains_tax(
     The inclusion rate comes from verified parameters and its note says to
     confirm the current rate with the CRA.
     Instructions: mention the exclusions and the note; do not use any rate of
-    your own."""
-    return _run(capital_gains_tax, income, province, capital_gains, capital_losses)
+    your own.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(capital_gains_tax, income, province, capital_gains, capital_losses, tax_year)
 
 
 @tool
 def calculate_employee_payroll_deductions(
-    annual_employment_income: float, province: str
+    annual_employment_income: float, province: str,
+    tax_year: int | None = None,
 ) -> dict:
     """Calculate employee CPP, CPP2 and EI amounts and the employer's matching side.
 
-    Purpose: applies the verified 2026 contribution rates, ceilings and
+    Purpose: applies the verified contribution rates, ceilings and
     maximums to employment income.
     Use when: the user asks what CPP or EI is deducted from their pay.
     Inputs: annual_employment_income (dollars) and province.
@@ -676,13 +733,17 @@ def calculate_employee_payroll_deductions(
     Quebec only EI is returned; QPP and QPIP are missing and the result is
     marked incomplete. Income tax is not included.
     Instructions: if incomplete is true, say which parts are missing and do not
-    estimate them."""
-    return _run(payroll.employee_payroll_deductions, annual_employment_income, province)
+    estimate them.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(payroll.employee_payroll_deductions, annual_employment_income, province, tax_year)
 
 
 @tool
 def calculate_self_employment_tax_and_cpp(
-    gross_revenue: float, business_expenses: float, province: str
+    gross_revenue: float, business_expenses: float, province: str,
+    tax_year: int | None = None,
 ) -> dict:
     """Calculate net business income, its income tax and self-employed CPP.
 
@@ -701,26 +762,30 @@ def calculate_self_employment_tax_and_cpp(
     calculated for Quebec CPP (QPP is missing; the result is marked
     incomplete).
     Instructions: never judge whether an expense is deductible; tell the user
-    to check CRA guidance or a professional."""
+    to check CRA guidance or a professional.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
     return _run(
-        payroll.self_employment_tax, gross_revenue, business_expenses, province
+        payroll.self_employment_tax, gross_revenue, business_expenses, province,
+        tax_year,
     )
 
 
-# List the tax years that have brackets stored in the database.
+# List the tax years the assistant can answer for, the draft years not available yet, and the default year.
 @tool
 def list_available_tax_years() -> dict:
-    """List the tax years that have brackets stored in the database.
+    """List the tax years the assistant can answer for, the draft years not available yet, and the default year.
 
-    Purpose: tells the agent which years can be compared.
-    Use when: the user asks about a tax year other than 2026, or before
-    comparing years.
+    Purpose: tells the agent which tax years have verified data.
+    Use when: the user asks about a specific tax year, asks which years are
+    covered, or before comparing years.
     Inputs: none.
-    Returns: result_type "reference" with available_years.
-    Limits: needs DATABASE_URL and the Neon database; today only 2026 is
-    loaded, and prior-year data is a missing dependency.
-    Instructions: if a year is not listed, say it is not available; never use
-    rates from memory for other years."""
+    Returns: result_type "reference" with available_years,
+    draft_years_not_available_yet and default_year.
+    Limits: a draft year is still being checked and cannot be used yet.
+    Instructions: if a year is not available, say so and name the available
+    years; never use rates from memory for other years."""
     return _run(tax_years.available_years)
 
 
@@ -728,18 +793,20 @@ def list_available_tax_years() -> dict:
 def compare_tax_between_years(
     income: float, province: str, year_a: int, year_b: int
 ) -> dict:
-    """Compare the tax on the same income in two tax years using stored brackets.
+    """Compare the tax on the same income in two tax years, each with its own verified data.
 
-    Purpose: shows how bracket changes alter tax between years.
-    Use when: the user asks how their tax changed from one year to another.
-    Inputs: income (annual, dollars), province, year_a and year_b.
-    Returns: result_type "calculation" with each year's federal, provincial and
-    total tax and the difference (year_b minus year_a).
-    Limits: works only for years stored in the database. If a year is missing it
-    returns an error naming the stored years. Bracket tax before credits.
-    Instructions: if it returns an error, tell the user which years are
-    available and that earlier years are not loaded yet. Never fill the gap
-    from memory."""
+    Purpose: shows how a year's changes (brackets, basic personal amounts,
+    Ontario figures) alter tax at the same income.
+    Use when: the user asks how their tax changes from one year to another.
+    Inputs: income (annual taxable income, dollars), province, year_a and
+    year_b (two different years).
+    Returns: result_type "calculation" with, for each year, the bracket tax
+    and the tax after the basic personal amount credit, and the change in
+    each (year_b minus year_a), plus incomplete, missing, caveats and sources.
+    Limits: only years with verified data; a draft year gives an error. Other
+    credits are not included.
+    Instructions: quote the change fields; never subtract yourself. If it
+    returns an error, tell the user which years are available."""
     return _run(tax_years.compare_years, income, province, year_a, year_b)
 
 

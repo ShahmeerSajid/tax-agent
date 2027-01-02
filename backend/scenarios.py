@@ -5,7 +5,8 @@ raise or a lost job, positive or negative) and an optional deduction (such as
 an RRSP contribution). For every scenario the function works out the taxable
 income, runs the same federal plus provincial bracket calculation as every other
 tool, and reports the total tax and how much more or less tax it is than the
-base case.
+base case. An optional tax_year picks the year (default: the latest finalized
+year).
 
 We need this because people rarely ask one question: they ask "what if I get a
 raise and also contribute to my RRSP" or "what if I earn less next year", and
@@ -36,8 +37,10 @@ class Scenario(BaseModel):
     )
 
 
-def simulate_scenarios(province, base_income, scenarios):
-    rules = get_rules()
+# Runs up to 10 what-if scenarios (income change and deduction) for one tax
+# year and compares each one's bracket tax with the base income.
+def simulate_scenarios(province, base_income, scenarios, tax_year=None):
+    rules = get_rules(tax_year)
     base = check_amount(base_income, "Base income")
     code = normalize_province(province, rules)
     if not scenarios:
