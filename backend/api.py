@@ -33,6 +33,7 @@ import os
 import uuid
 from collections import OrderedDict
 from threading import Lock
+from urllib.parse import unquote
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -127,7 +128,8 @@ def save_session(session_id, history):
 
 # Works out who is calling. Returns None for a guest, or the user's Google id,
 # email and name when the request carries the right X-Internal-Key. A wrong key,
-# or user headers without a key, is refused with 401.
+# or user headers without a key, is refused with 401. The name arrives
+# URL-encoded (so names with accents fit in a header) and is decoded here.
 def current_user(request: Request):
     expected = os.getenv("INTERNAL_API_KEY", "")
     sent_key = request.headers.get("x-internal-key")
@@ -139,7 +141,8 @@ def current_user(request: Request):
     email = request.headers.get("x-user-email")
     if not sub or not email:
         raise HTTPException(status_code=401, detail="Missing user details")
-    return {"sub": sub, "email": email, "name": request.headers.get("x-user-name")}
+    name = unquote(request.headers.get("x-user-name") or "") or None
+    return {"sub": sub, "email": email, "name": name}
 
 
 # Like current_user, but guests are refused: used by the saved-chat endpoints.
@@ -183,6 +186,20 @@ def run_assistant(history, question):
 def health():
     from backend.years import default_year
     return {"status": "ok", "default_tax_year": default_year()}
+
+
+# Lists the tax years the app can answer for, the draft years that are not
+# ready yet, and the default year. The website's tax year picker uses this, so
+# only finalized years can be chosen.
+@app.get("/tax-years")
+def tax_years_list():
+    from backend.tax_years import available_years
+    data = available_years()
+    return {
+        "available_years": data["available_years"],
+        "draft_years": data["draft_years_not_available_yet"],
+        "default_year": data["default_year"],
+    }
 
 
 # The chat endpoint. Guests: history from server memory, as before. Signed-in

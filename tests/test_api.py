@@ -66,3 +66,10 @@ def test_forget(client):
     client.delete(f"/chat/{sid}")
     again = client.post("/chat", json={"message": "hi", "session_id": sid}).json()
     assert again["session_id"] != sid and again["answer"] == "seen 0"
+
+
+# /tax-years lists usable years, draft years and a default that is usable.
+def test_tax_years(client):
+    body = client.get("/tax-years").json()
+    assert body["default_year"] in body["available_years"]
+    assert not set(body["available_years"]) & set(body["draft_years"])

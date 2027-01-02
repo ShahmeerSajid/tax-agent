@@ -1,26 +1,53 @@
+/*
+ * Ratios design foundations: the colours, font and basic rules every page
+ * uses, so the whole app looks the same. Tailwind turns each --color-* below
+ * into classes: --color-brand gives bg-brand, text-brand, border-brand, and so
+ * on. Change a colour here and it changes everywhere.
+ */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand: #047857;       /* emerald green: buttons, highlights */
+  --color-brand-dark: #065f46;  /* green text and button hover */
+  --color-brand-soft: #ecfdf5;  /* light green backgrounds */
+  --color-brand-line: #c6ebdc;  /* light green borders */
+  --color-ink: #0a2540;         /* dark navy: headings and main text */
+  --color-body: #425466;        /* slate: normal paragraph text */
+  --color-muted: #596779;       /* secondary text and labels */
+  --color-faint: #697386;       /* the quietest text that still reads well */
+  --color-line: #e3e8ee;        /* card and input borders */
+  --color-line-soft: #edf0f3;   /* dividers inside cards */
+  --color-canvas: #f6f9fc;      /* off-white sidebar and soft panels */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A clear green outline when someone moves around with the keyboard. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* People who turn on "reduce motion" in their system settings see no animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
