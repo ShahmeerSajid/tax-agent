@@ -11,10 +11,11 @@ import type { ReactNode } from "react";
 // The pieces we format inside a line, tried in this order: a named link,
 // bold, code, italic, then a plain web address. Bold may hold italic inside
 // it ("**What is *not* included:**"), and italic may hold bold ("*Note: the
-// minimum age is **18**.*"). Italic must not start or end with a
-// space, so "2 * 3 * 4" stays plain text.
+// minimum age is **18**.*"). An italic part only ends at a single star, never
+// at the first star of a bold "**", so bold inside italic stays whole.
+// Italic must not start or end with a space, so "2 * 3 * 4" stays plain text.
 const INLINE =
-  /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*(?:[^*]|\*(?!\*))+?\*\*|`[^`]+`|\*[^*\s](?:[^*]|\*\*[^*]+\*\*)*?[^*\s]\*|\*[^*\s]\*|https?:\/\/[^\s)]+)/g;
+  /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*(?:[^*]|\*(?!\*))+?\*\*|`[^`]+`|\*[^*\s](?:[^*]|\*\*[^*]+\*\*)*?[^*\s]\*(?!\*)|\*[^*\s]\*(?!\*)|https?:\/\/[^\s)]+)/g;
 
 const LINK_STYLE = "break-words font-medium text-brand underline-offset-2 hover:text-brand-dark hover:underline";
 

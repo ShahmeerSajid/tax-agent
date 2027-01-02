@@ -70,31 +70,46 @@ def ontario_additions(basic_ontario_tax, taxable_income, ontario):
 
 
 # Works out the Ontario Health Premium on its own, for the
-# calculate_ontario_health_premium tool: it reads the stored bands for the tax
-# year, finds the band and returns the premium with the band that was used,
+# calculate_ontario_health_premium tool. The amount can be a taxable income or
+# a salary. For a salary, the taxable income is taken from the full employee
+# calculation in credits.py (salary minus the enhanced CPP deduction), so the
+# premium uses the same taxable income as a full salary answer. It then finds
+# the stored band for the tax year and returns the premium with the band used,
 # so the AI never has to do this arithmetic itself.
-def health_premium_result(taxable_income, tax_year=None):
+def health_premium_result(amount, is_salary=False, tax_year=None):
     from backend.common import get_parameters
+    from backend.credits import employment_income_tax
 
-    if not isinstance(taxable_income, (int, float)) or taxable_income < 0:
-        raise ValueError("taxable_income must be a number of at least 0")
+    if not isinstance(amount, (int, float)) or amount < 0:
+        raise ValueError("The income must be a number of at least 0")
     params = get_parameters(tax_year)
     ontario = params["ontario"]
     bands = ontario["health_premium"]
+    result = {"result_type": "calculation", "tax_year": params["tax_year"], "province": "ON"}
+    notes = ["The Health Premium is based on taxable income. No premium is charged on taxable income of $20,000 or less."]
+    if is_salary:
+        employee = employment_income_tax(amount, "ON", tax_year)
+        taxable_income = employee["taxable_income"]
+        result["employment_income"] = float(amount)
+        result["enhanced_cpp_deduction"] = employee["contributions"]["enhanced_cpp_deduction"]
+        notes.append(
+            "For a salary, taxable income is the salary minus the enhanced CPP deduction, "
+            "assuming one employer for the full year and no other income or deductions."
+        )
+    else:
+        taxable_income = float(amount)
     premium = ontario_health_premium(taxable_income, bands)
     band = next(
         (b for b in bands if taxable_income > b["over"] and (b["up_to"] is None or taxable_income <= b["up_to"])),
         None,
     )
-    return {
-        "result_type": "calculation",
-        "tax_year": params["tax_year"],
-        "province": "ON",
-        "taxable_income": float(taxable_income),
-        "health_premium": premium,
-        "band_used": band,
-        "notes": [
-            "The Health Premium is based on taxable income. No premium is charged on taxable income of $20,000 or less.",
-        ],
-        "sources": ontario["source_urls"],
-    }
+    result.update(
+        {
+            "taxable_income": taxable_income,
+            "health_premium": premium,
+            "band_used": band,
+            "notes": notes,
+            "sources": ontario["source_urls"],
+        }
+    )
+    return result

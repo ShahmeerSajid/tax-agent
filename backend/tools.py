@@ -248,25 +248,30 @@ def list_official_sources(topic: str | None = None) -> dict:
     return _run(reference.list_sources, topic)
 
 
-# Calculate the Ontario Health Premium for one taxable income.
+# Calculate the Ontario Health Premium for a taxable income or a salary.
 @tool
-def calculate_ontario_health_premium(taxable_income: float, tax_year: int | None = None) -> dict:
-    """Calculate the Ontario Health Premium for a taxable income.
+def calculate_ontario_health_premium(income: float, income_is_salary: bool, tax_year: int | None = None) -> dict:
+    """Calculate the Ontario Health Premium for a taxable income or a salary.
 
     Purpose: the premium on its own, worked out from the stored bands.
-    Use when: the user asks what Health Premium they pay on an income in
-    Ontario. For a full Ontario tax answer on a salary, use
-    calculate_employee_income_tax instead (it already includes the premium).
-    Inputs: taxable_income (annual, dollars). If the user gives a salary,
-    use it and say the premium is based on taxable income.
-    Returns: result_type "calculation" with health_premium, band_used (the
-    band's start, end, base, rate and cap), notes and sources.
-    Instructions: quote health_premium exactly. Never work the premium out
-    yourself from the bands.
+    Use when: the user asks only about the Ontario Health Premium. If they also
+    want their tax or take-home pay, use calculate_employee_income_tax instead
+    (it already includes the premium).
+    Inputs: income (annual, dollars) and income_is_salary: true when the user
+    gives a salary or pay from a job (the tool then takes off the enhanced CPP
+    deduction to find taxable income), false when they give a taxable income
+    or an income that is not from a job. If it is unclear and the answer
+    depends on it, ask.
+    Returns: result_type "calculation" with taxable_income, health_premium,
+    band_used, notes and sources (and, for a salary, employment_income and
+    enhanced_cpp_deduction).
+    Instructions: quote health_premium and taxable_income exactly. For a
+    salary, say the premium uses taxable income, not the salary. Never work
+    the premium out yourself from the bands.
     tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
     out for the default (current) year; if the tool says a year is not
     available or still a draft, tell the user and name the available years."""
-    return _run(ontario.health_premium_result, taxable_income, tax_year)
+    return _run(ontario.health_premium_result, income, income_is_salary, tax_year)
 
 
 # Calculate federal plus provincial income tax before credits.
