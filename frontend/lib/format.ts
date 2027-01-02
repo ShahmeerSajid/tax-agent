@@ -60,6 +60,8 @@ const TOOL_LABELS: Record<string, string> = {
   resolve_province: "Province lookup",
   get_calculator_limitations: "What the calculator covers",
   verify_official_source: "Source check",
+  list_official_sources: "Official source list",
+  calculate_ontario_health_premium: "Ontario Health Premium",
   annualize_income: "Pay period converter",
 };
 
@@ -84,6 +86,29 @@ const ARG_LABELS: Record<string, string> = {
   jurisdiction: "Jurisdiction",
   location: "Location",
   topic: "Topic",
+  ympe: "Maximum pensionable earnings",
+  yampe: "Second earnings ceiling (CPP2)",
+  basic_exemption: "Basic exemption",
+  employee_rate: "Employee contribution rate",
+  employee_max: "Maximum employee contribution",
+  self_employed_rate: "Self-employed contribution rate",
+  self_employed_max: "Maximum self-employed contribution",
+  cpp2_employee_rate: "CPP2 employee rate",
+  cpp2_employee_max: "Maximum CPP2 employee contribution",
+  cpp2_self_employed_rate: "CPP2 self-employed rate",
+  cpp2_self_employed_max: "Maximum CPP2 self-employed contribution",
+  max_insurable_earnings: "Maximum insurable earnings",
+  rate_outside_quebec: "Premium rate (outside Quebec)",
+  rate_quebec: "Premium rate (Quebec)",
+  max_premium_outside_quebec: "Maximum premium (outside Quebec)",
+  max_premium_quebec: "Maximum premium (Quebec)",
+  employer_multiplier: "Employer pays (times the employee amount)",
+  earned_income_rate: "Share of earned income",
+  inclusion_rate: "Inclusion rate",
+  cpp_max_employer_contribution: "Maximum CPP",
+  cpp2_max_employer_contribution: "Maximum CPP2",
+  ei_max_employer_premium_outside_quebec: "Maximum EI premium (outside Quebec)",
+  ei_max_employer_premium_quebec: "Maximum EI premium (Quebec)",
   url: "Source address",
   take_home_pay: "Take-home pay",
   total_income_tax: "Total income tax",
@@ -98,22 +123,44 @@ const ARG_LABELS: Record<string, string> = {
 
 // Words in a value's name that mean it is money, such as "employment_income",
 // "capital_gains" or "take_home_pay". Counts of hours, weeks or years are not.
-const MONEY_WORDS = /income|amount|salary|contribution|deduction|gain|loss|room|withdrawal|pension|target|limit|adjustment|reversal|tax|pay|premium|surtax|reduction|credit|saving|cpp|ei\b/;
-const NOT_MONEY = /hours|weeks|year|rate|count/;
+const MONEY_WORDS = /income|amount|max|ympe|yampe|threshold|base|cap\b|exemption|earnings|salary|contribution|deduction|gain|loss|room|withdrawal|pension|target|limit|adjustment|reversal|tax|pay|premium|surtax|reduction|credit|saving|cpp|ei\b/;
+const NOT_MONEY = /hours|weeks|year|rate|count|multiplier/;
 
 // A readable name for a tool input, e.g. "hours_per_week" → "Hours per week".
+// A key like "cpp.ympe" (a figure inside a topic) gets the topic in front:
+// "CPP · Maximum pensionable earnings".
 export function argLabel(key: string): string {
+  const dot = /^[a-z0-9_]+\./.test(key) ? key.indexOf(".") : -1;
+  if (dot > 0) return `${key.slice(0, dot).replace(/_/g, " ").toUpperCase()} · ${argLabel(key.slice(dot + 1))}`;
   if (ARG_LABELS[key]) return ARG_LABELS[key];
   const words = key.replace(/_/g, " ").replace(/\b(rrsp|tfsa|cpp|ei|qpp)\b/g, (w) => w.toUpperCase());
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+// True for a web address, which is shown exactly as it is (never capitalised).
+export function isLink(value: unknown): value is string {
+  return typeof value === "string" && /^https?:\/\/\S+$/.test(value);
+}
+
+// Plain words for the status codes the source check returns.
+const STATUS_LABELS: Record<string, string> = {
+  stored_source: "Stored official source",
+  official_domain_not_stored: "Official government site, but not a stored source",
+  not_official: "Not an official source",
+};
+
 // A readable value for a tool input or output: rates as percentages
 // (0.2297 → "22.97%"), money as dollars, other numbers with separators,
 // yes/no for true/false, lists joined with commas, and a province code shown
-// with its name (e.g. "ON" → "Ontario (ON)"). It only changes how the value
-// looks.
+// with its name (e.g. "ON" → "Ontario (ON)"), web addresses unchanged and
+// status codes in plain words. It only changes how the value looks.
 export function argValue(key: string, value: unknown): string {
+  if (/^[a-z0-9_]+\./.test(key)) return argValue(key.slice(key.indexOf(".") + 1), value);
+  if (key === "topic" && typeof value === "string") {
+    if (value === "all") return "All topics";
+    const words = value.replace(/_/g, " ").replace(/\b(rrsp|tfsa|cpp|ei)\b/g, (w) => w.toUpperCase());
+    return words.charAt(0).toUpperCase() + words.slice(1);
+  }
   if (value === null || value === undefined || value === "") return "—";
   if (typeof value === "boolean") return value ? "Yes" : "No";
   if (typeof value === "number") {
@@ -125,7 +172,10 @@ export function argValue(key: string, value: unknown): string {
     if (["province", "provinces", "jurisdiction"].includes(key) && PROVINCES[value.toUpperCase()]) {
       return `${PROVINCES[value.toUpperCase()]} (${value.toUpperCase()})`;
     }
-    return value.charAt(0).toUpperCase() + value.slice(1);
+    if (isLink(value)) return value;
+    if (STATUS_LABELS[value]) return STATUS_LABELS[value];
+    const words = value.includes(" ") ? value : value.replace(/_/g, " ");
+    return words.charAt(0).toUpperCase() + words.slice(1);
   }
   if (Array.isArray(value)) return value.map((item) => argValue(key, item)).join(", ");
   return JSON.stringify(value);

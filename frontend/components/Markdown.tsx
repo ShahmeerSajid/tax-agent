@@ -10,10 +10,11 @@ import type { ReactNode } from "react";
 
 // The pieces we format inside a line, tried in this order: a named link,
 // bold, code, italic, then a plain web address. Bold may hold italic inside
-// it ("**What is *not* included:**"). Italic must not start or end with a
+// it ("**What is *not* included:**"), and italic may hold bold ("*Note: the
+// minimum age is **18**.*"). Italic must not start or end with a
 // space, so "2 * 3 * 4" stays plain text.
 const INLINE =
-  /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*(?:[^*]|\*(?!\*))+?\*\*|`[^`]+`|\*[^*\s](?:[^*]*[^*\s])?\*|https?:\/\/[^\s)]+)/g;
+  /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*(?:[^*]|\*(?!\*))+?\*\*|`[^`]+`|\*[^*\s](?:[^*]|\*\*[^*]+\*\*)*?[^*\s]\*|\*[^*\s]\*|https?:\/\/[^\s)]+)/g;
 
 const LINK_STYLE = "break-words font-medium text-brand underline-offset-2 hover:text-brand-dark hover:underline";
 
@@ -27,8 +28,8 @@ function link(href: string, label: string, key: number) {
 }
 
 // Formats one line: named links, bold, code, italic and plain links;
-// everything else stays plain text. The text inside bold is formatted again,
-// so italic inside bold works.
+// everything else stays plain text. The text inside bold and italic is
+// formatted again, so one can sit inside the other.
 function inline(text: string): ReactNode[] {
   return text.split(INLINE).map((part, index) => {
     const named = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
@@ -42,7 +43,7 @@ function inline(text: string): ReactNode[] {
       return <code key={index} className="rounded-md bg-[#F3F5F8] px-1.5 py-0.5 font-mono text-[13px]">{part.slice(1, -1)}</code>;
     }
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
-      return <em key={index} className="italic">{part.slice(1, -1)}</em>;
+      return <em key={index} className="italic">{inline(part.slice(1, -1))}</em>;
     }
     if (/^https?:\/\//.test(part)) {
       return link(part, part, index);

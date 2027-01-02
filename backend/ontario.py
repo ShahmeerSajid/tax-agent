@@ -67,3 +67,34 @@ def ontario_additions(basic_ontario_tax, taxable_income, ontario):
         "health_premium": premium,
         "ontario_tax": ontario_tax,
     }
+
+
+# Works out the Ontario Health Premium on its own, for the
+# calculate_ontario_health_premium tool: it reads the stored bands for the tax
+# year, finds the band and returns the premium with the band that was used,
+# so the AI never has to do this arithmetic itself.
+def health_premium_result(taxable_income, tax_year=None):
+    from backend.common import get_parameters
+
+    if not isinstance(taxable_income, (int, float)) or taxable_income < 0:
+        raise ValueError("taxable_income must be a number of at least 0")
+    params = get_parameters(tax_year)
+    ontario = params["ontario"]
+    bands = ontario["health_premium"]
+    premium = ontario_health_premium(taxable_income, bands)
+    band = next(
+        (b for b in bands if taxable_income > b["over"] and (b["up_to"] is None or taxable_income <= b["up_to"])),
+        None,
+    )
+    return {
+        "result_type": "calculation",
+        "tax_year": params["tax_year"],
+        "province": "ON",
+        "taxable_income": float(taxable_income),
+        "health_premium": premium,
+        "band_used": band,
+        "notes": [
+            "The Health Premium is based on taxable income. No premium is charged on taxable income of $20,000 or less.",
+        ],
+        "sources": ontario["source_urls"],
+    }

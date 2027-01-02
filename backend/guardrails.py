@@ -26,7 +26,7 @@ import re
 
 MAX_QUESTION_CHARS = 2000
 MAX_TOOL_CALLS = 8
-DOLLAR_TOLERANCE = 1.0
+DOLLAR_TOLERANCE = 0.5
 SMALL_TOLERANCE = 0.051
 
 BLOCKED_ANSWER = (
@@ -86,7 +86,7 @@ def _allowed_numbers(sources):
 
 
 # Checks if one number from the answer matches an allowed number. Amounts of
-# 100 or more may differ by up to 1 (so $17,712 matches 17712.26 after
+# 100 or more may differ by up to 0.50 (so $17,712 matches 17712.26 after
 # rounding); smaller values such as percentages may differ by about 0.05.
 def _is_supported(value, allowed):
     tolerance = DOLLAR_TOLERANCE if value >= 100 else SMALL_TOLERANCE

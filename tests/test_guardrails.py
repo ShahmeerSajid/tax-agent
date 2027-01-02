@@ -63,3 +63,10 @@ def test_failing_answer_blocked():
 # tool's 17,712.26. The check must catch it.
 def test_digit_typo_blocked():
     assert check_answer("You pay $17,112.26.", [TOOL], [USER])
+
+
+# A real mistake from testing: the AI wrote a Health Premium of $555 when no
+# tool returned it, and it slipped through because a tool happened to return
+# 554 (the Ontario amount per dependant). A $1 difference must now be caught.
+def test_one_dollar_off_blocked():
+    assert check_answer("Your premium is $555.00.", ['{"amount_per_dependant": 554}'], [])

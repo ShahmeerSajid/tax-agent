@@ -12,7 +12,7 @@
  */
 
 import type { ToolCall } from "@/lib/chat";
-import { argLabel, argValue, orderFields, resultTypeLabel, toolLabel } from "@/lib/format";
+import { argLabel, argValue, isLink, money, orderFields, resultTypeLabel, toolLabel } from "@/lib/format";
 
 const EMPLOYEE_METHOD =
   "Federal and provincial bracket rates are applied to taxable income (salary minus the enhanced CPP deduction). Non-refundable credits are then subtracted at the lowest bracket rate, and Ontario's surtax, tax reduction and Health Premium are applied where they apply. CPP, CPP2 and EI use the published rates and annual maximums for the tax year.";
@@ -74,14 +74,22 @@ function NumberCheck({ checks }: { checks: string[] }) {
 }
 
 // Labelled rows (a name on the left, a value on the right), used for a
-// step's inputs and its results.
+// step's inputs and its results. A web address is shown as a link.
 function Rows({ entries }: { entries: [string, unknown][] }) {
   return (
     <dl className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-6 gap-y-1 text-[13px]">
       {entries.map(([key, value]) => (
         <div key={key} className="contents">
           <dt className="text-muted">{argLabel(key)}</dt>
-          <dd className="break-words font-medium text-ink tabular-nums">{argValue(key, value)}</dd>
+          <dd className="break-words font-medium text-ink tabular-nums">
+            {isLink(value) ? (
+              <a href={value} target="_blank" rel="noopener noreferrer" className="break-all font-normal text-brand hover:underline">
+                {value}
+              </a>
+            ) : (
+              argValue(key, value)
+            )}
+          </dd>
         </div>
       ))}
     </dl>
@@ -90,7 +98,70 @@ function Rows({ entries }: { entries: [string, unknown][] }) {
 
 // Fields of a result that are not shown as results: they are described in
 // the step's summary line or elsewhere on the page.
-const HIDDEN_RESULT_FIELDS = new Set(["result_type", "tax_year", "incomplete", "error"]);
+const HIDDEN_RESULT_FIELDS = new Set(["result_type", "tax_year", "incomplete", "error", "name"]);
+
+// The verified-figures step returns its numbers grouped by topic inside
+// "parameters" ({ cpp: { ympe: 74600, ... } }), sometimes one level deeper
+// ({ ontario: { surtax: { first_threshold: 5818 } } }) or as a list of bands
+// (the Ontario Health Premium). This lists each number as its own row, named
+// like "cpp.ympe" or "ontario.surtax.first_threshold", and each band as one
+// readable line, so the figures show under Results. The employer's maximums
+// ("employer_maximums") are listed the same way.
+function parameterFields(result: Record<string, unknown>): [string, unknown][] {
+  const groups = { ...(result.parameters as object), employer: result.employer_maximums };
+  const rows: [string, unknown][] = [];
+  const walk = (path: string, value: unknown, depth: number) => {
+    if (typeof value === "number") {
+      rows.push([path, value]);
+    } else if (Array.isArray(value)) {
+      value.forEach((item, index) => {
+        if (item && typeof item === "object") rows.push([`${path} ${index + 1}`, describeBand(item as Record<string, unknown>)]);
+      });
+    } else if (value && typeof value === "object" && depth < 2) {
+      for (const [key, inner] of Object.entries(value as Record<string, unknown>)) walk(`${path}.${key}`, inner, depth + 1);
+    }
+  };
+  for (const [topic, values] of Object.entries(groups)) walk(topic, values, 0);
+  return rows;
+}
+
+// One band of a banded rule as a short line, for example
+// "Over $20,000 up to $36,000 · base $0 · rate 6% · cap $300".
+function describeBand(band: Record<string, unknown>): string {
+  const dollars = (value: unknown) => `$${Number(value).toLocaleString("en-CA")}`;
+  const parts: string[] = [];
+  if (typeof band.over === "number") {
+    parts.push(band.up_to == null ? `Over ${dollars(band.over)}` : `Over ${dollars(band.over)} up to ${dollars(band.up_to)}`);
+  }
+  if (typeof band.base === "number") parts.push(`base ${dollars(band.base)}`);
+  if (typeof band.rate === "number") parts.push(`rate ${Number((band.rate * 100).toFixed(2))}%`);
+  if (typeof band.cap === "number") parts.push(`cap ${dollars(band.cap)}`);
+  return parts.join(" · ");
+}
+
+// Tax brackets come back as a list ({ from, to, rate, tax? }), at the top of
+// the result or inside "federal" and "provincial". This turns each bracket
+// into one row, for example "Federal bracket 2 ($58,523 to $117,045)" →
+// "20.5%, tax $6,452.78". The label is built here, already readable.
+function bracketFields(result: Record<string, unknown>): [string, unknown][] {
+  const dollars = (value: unknown) => `$${Number(value).toLocaleString("en-CA")}`;
+  const groups: [string, unknown][] = [
+    ["", result.brackets],
+    ["Federal ", (result.federal as Record<string, unknown> | undefined)?.brackets],
+    ["Provincial ", (result.provincial as Record<string, unknown> | undefined)?.brackets],
+  ];
+  return groups.flatMap(([prefix, list]) =>
+    Array.isArray(list)
+      ? list.map((row: Record<string, unknown>, index): [string, unknown] => {
+          const range = row.to == null ? `over ${dollars(row.from)}` : `${dollars(row.from)} to ${dollars(row.to)}`;
+          const rate = `${Number((Number(row.rate) * 100).toFixed(2))}%`;
+          const tax = typeof row.tax === "number" ? `, tax ${money(row.tax)}` : "";
+          const label = `${prefix}bracket ${index + 1} (${range})`;
+          return [label.charAt(0).toUpperCase() + label.slice(1), rate + tax];
+        })
+      : [],
+  );
+}
 
 // One calculation step: its friendly name, a summary line (kind of result,
 // tax year, number of official sources, complete or not), what went in, and
@@ -99,13 +170,17 @@ function Step({ call, number }: { call: ToolCall; number: number }) {
   const result = (call.result ?? {}) as Record<string, unknown>;
   const error = typeof result.error === "string" ? result.error : null;
   const inputs = orderFields(Object.entries(call.args ?? {}));
-  const outputs = orderFields(
-    Object.entries(result).filter(
-      ([key, value]) =>
-        !HIDDEN_RESULT_FIELDS.has(key) &&
-        (typeof value === "number" || (typeof value === "string" && value.length <= 80)),
+  const outputs = [
+    ...orderFields(
+      Object.entries(result).filter(
+        ([key, value]) =>
+          !HIDDEN_RESULT_FIELDS.has(key) &&
+          (typeof value === "number" || (typeof value === "string" && value.length <= 80)),
+      ),
     ),
-  );
+    ...parameterFields(result),
+    ...bracketFields(result),
+  ];
   const sources = texts(result, "sources").length;
   const summary = [
     resultTypeLabel(result.result_type),

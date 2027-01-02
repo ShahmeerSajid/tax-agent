@@ -72,7 +72,7 @@ get_calculator_limitations as missing dependencies.
 
 from langchain.tools import tool
 
-from backend import core_tax, credits, payroll, reference, savings_accounts, tax_years
+from backend import core_tax, credits, ontario, payroll, reference, savings_accounts, tax_years
 from backend.capital_gains import capital_gains_tax
 from backend.scenarios import Scenario, simulate_scenarios
 
@@ -186,6 +186,10 @@ def get_verified_tax_parameters(topic: str, tax_year: int | None = None) -> dict
     Inputs: topic, one of 'rrsp', 'tfsa', 'cpp', 'ei', 'capital_gains',
     'ontario' (surtax thresholds, tax reduction, Health Premium bands), 'all'.
     Returns: result_type "reference" with the stored parameters and a note.
+    For cpp, ei or all it also returns employer_maximums: the employer's
+    yearly maximum CPP, CPP2 and EI (outside Quebec and in Quebec). For an
+    employer question, quote these; never multiply by the employer multiplier
+    yourself.
     Limits: only the figures stored in the project; anything else is not
     available.
     Instructions: quote only what is returned and cite its source URLs. If a
@@ -220,6 +224,49 @@ def verify_official_source(url: str) -> dict:
 
 
 
+
+
+# List the official pages the project's figures come from.
+@tool
+def list_official_sources(topic: str | None = None) -> dict:
+    """List the official government pages that the stored tax figures come from.
+
+    Purpose: gives real, stored links, so no link ever has to be recalled.
+    Use when: the user asks for tax links, official sources, or where the
+    figures come from.
+    Inputs: topic (optional), a word that keeps only matching pages, such as
+    'brackets', 'cpp', 'ei', 'rrsp', 'tfsa', 'credits', or a province code
+    like 'ON'. Leave it out to list every page. For a general request such
+    as 'give me tax links', always leave it out; use a topic only when the
+    user names one.
+    Returns: result_type "reference", count, sources (the links) and pages
+    (each link with what it was used for, such as 'brackets:ON' or
+    'parameters:ei').
+    Instructions: give only these links, each with a short plain description
+    of what it covers, based on used_for. Never add a link that is not in
+    this list."""
+    return _run(reference.list_sources, topic)
+
+
+# Calculate the Ontario Health Premium for one taxable income.
+@tool
+def calculate_ontario_health_premium(taxable_income: float, tax_year: int | None = None) -> dict:
+    """Calculate the Ontario Health Premium for a taxable income.
+
+    Purpose: the premium on its own, worked out from the stored bands.
+    Use when: the user asks what Health Premium they pay on an income in
+    Ontario. For a full Ontario tax answer on a salary, use
+    calculate_employee_income_tax instead (it already includes the premium).
+    Inputs: taxable_income (annual, dollars). If the user gives a salary,
+    use it and say the premium is based on taxable income.
+    Returns: result_type "calculation" with health_premium, band_used (the
+    band's start, end, base, rate and cap), notes and sources.
+    Instructions: quote health_premium exactly. Never work the premium out
+    yourself from the bands.
+    tax_year (optional): the tax year to use, such as 2026 or 2027. Leave it
+    out for the default (current) year; if the tool says a year is not
+    available or still a draft, tell the user and name the available years."""
+    return _run(ontario.health_premium_result, taxable_income, tax_year)
 
 
 # Calculate federal plus provincial income tax before credits.
@@ -817,6 +864,7 @@ LOOKUP_TOOLS = [
     get_calculator_limitations,
     get_verified_tax_parameters,
     verify_official_source,
+    list_official_sources,
 ]
 
 CORE_TAX_TOOLS = [
@@ -846,6 +894,7 @@ SAVINGS_TOOLS = [
 ]
 
 INCOME_TOOLS = [
+    calculate_ontario_health_premium,
     calculate_capital_gains_tax,
     calculate_employee_payroll_deductions,
     calculate_self_employment_tax_and_cpp,

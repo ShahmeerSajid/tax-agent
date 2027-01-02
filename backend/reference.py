@@ -32,30 +32,81 @@ def _normalize(url):
     return f"{parsed.scheme}://{parsed.netloc.lower()}{parsed.path.rstrip('/')}"
 
 
-# Builds a lookup of every source link stored in our data files (brackets,
-# parameters and credits) and what each link was used for.
-def _stored_sources():
-    labels = {}
+# Collects every source link stored in our data files (brackets, parameters
+# and credits). Returns a dict keyed by the link in standard form; each entry
+# holds the link exactly as stored and what it was used for.
+def _source_entries():
+    entries = {}
+
+    def add(url, label):
+        entry = entries.setdefault(_normalize(url), {"url": url.strip(), "used_for": []})
+        entry["used_for"].append(label)
+
     rules = get_rules()
     for code, j in rules["jurisdictions"].items():
-        labels.setdefault(_normalize(j["source_url"]), []).append(f"brackets:{code}")
+        add(j["source_url"], f"brackets:{code}")
     params = get_parameters()
     for topic in TOPICS:
         for url in params[topic]["source_urls"]:
-            labels.setdefault(_normalize(url), []).append(f"parameters:{topic}")
+            add(url, f"parameters:{topic}")
     from backend.credits import load_credits
 
     credits = load_credits()
     for url in credits["federal"]["source_urls"]:
-        labels.setdefault(_normalize(url), []).append("credits:federal")
+        add(url, "credits:federal")
     for code, entry in credits["provinces"].items():
-        labels.setdefault(_normalize(entry["source_url"]), []).append(f"credits:{code}")
-    return labels
+        add(entry["source_url"], f"credits:{code}")
+    return entries
+
+
+# Builds a lookup of every stored source link (in standard form) and what
+# each link was used for.
+def _stored_sources():
+    return {key: entry["used_for"] for key, entry in _source_entries().items()}
+
+
+# Lists every official page the project's figures were read from, each with
+# what it was used for, so the AI can give real links instead of recalling
+# them. An optional topic word (such as "ei", "brackets" or "ON") keeps only
+# the matching pages.
+def list_sources(topic=None):
+    word = topic.strip().lower() if isinstance(topic, str) and topic.strip() else None
+    sources = [
+        {"url": entry["url"], "used_for": entry["used_for"]}
+        for entry in _source_entries().values()
+        if word is None or any(word in label.lower() for label in entry["used_for"])
+    ]
+    return {
+        "result_type": "reference",
+        "count": len(sources),
+        "sources": [item["url"] for item in sources],
+        "pages": sources,
+        "note": "These are the official pages the stored figures were read from. Only these can be cited.",
+    }
+
+
+# Works out the employer's yearly maximums from the stored figures, so the AI
+# never has to multiply. The employer pays the same CPP and CPP2 as the
+# employee, and 1.4 times the employee's EI premium (the stored
+# employer_multiplier). Only the topics asked for are included.
+def employer_maximums(data):
+    employer = {}
+    if "cpp" in data:
+        cpp = data["cpp"]
+        employer["cpp_max_employer_contribution"] = cpp["employee_max"]
+        employer["cpp2_max_employer_contribution"] = cpp["cpp2_employee_max"]
+    if "ei" in data:
+        ei = data["ei"]
+        multiplier = ei["employer_multiplier"]
+        employer["ei_max_employer_premium_outside_quebec"] = round(ei["max_premium_outside_quebec"] * multiplier, 2)
+        employer["ei_max_employer_premium_quebec"] = round(ei["max_premium_quebec"] * multiplier, 2)
+    return employer
 
 
 # Returns the stored verified figures for one topic (rrsp, tfsa, cpp, ei,
 # capital_gains, ontario) or for all of them, exactly as stored, with the note,
-# for one tax year (default: the current year).
+# for one tax year (default: the current year). For CPP and EI it also returns
+# the employer's yearly maximums, worked out in Python by employer_maximums.
 def verified_parameters(topic, tax_year=None):
     key = topic.strip().lower() if isinstance(topic, str) else ""
     params = get_parameters(tax_year)
@@ -65,12 +116,20 @@ def verified_parameters(topic, tax_year=None):
         data = {key: params[key]}
     else:
         raise ValueError("Topic must be one of: rrsp, tfsa, cpp, ei, capital_gains, ontario, all")
-    return {
+    result = {
         "result_type": "reference",
         "tax_year": params["tax_year"],
         "parameters": data,
         "note": params["note"],
     }
+    employer = employer_maximums(data)
+    if employer:
+        result["employer_maximums"] = employer
+        result["employer_note"] = (
+            "Employer maximums are worked out from the stored figures: the employer pays the same "
+            "CPP and CPP2 as the employee, and the EI premium times the employer multiplier."
+        )
+    return result
 
 
 # Checks one link: is it on an official government domain, and is it one of
