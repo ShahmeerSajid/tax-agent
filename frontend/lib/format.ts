@@ -141,3 +141,51 @@ const RESULT_TYPES: Record<string, string> = {
 export function resultTypeLabel(kind: unknown): string | null {
   return typeof kind === "string" ? RESULT_TYPES[kind] ?? kind : null;
 }
+
+// The order in which inputs and results are listed: where the person lives
+// first, then take-home pay, then income, then the taxes (total, federal,
+// provincial), then rates. Anything not listed keeps its place after these.
+// Saved chats come back from the database with their fields in a different
+// order, so this keeps every chat looking the same.
+const FIELD_ORDER = [
+  "province",
+  "provinces",
+  "jurisdiction",
+  "location",
+  "take_home_pay",
+  "after_tax_income",
+  "employment_income",
+  "income",
+  "annual_income",
+  "amount",
+  "period",
+  "hours_per_week",
+  "weeks_per_year",
+  "taxable_income",
+  "total_income_tax",
+  "total_tax",
+  "total_tax_after_basic_personal_credit",
+  "total_tax_before_credit",
+  "federal_tax_before_credits",
+  "federal_tax",
+  "provincial_tax_before_credits",
+  "provincial_tax",
+  "total_deductions",
+  "average_rate",
+  "federal_marginal_rate",
+  "provincial_marginal_rate",
+  "combined_marginal_rate",
+  "tax_year",
+];
+
+// Puts [name, value] pairs into FIELD_ORDER; unlisted names keep their order at the end.
+export function orderFields(entries: [string, unknown][]): [string, unknown][] {
+  const rank = (key: string) => {
+    const index = FIELD_ORDER.indexOf(key);
+    return index === -1 ? FIELD_ORDER.length : index;
+  };
+  return entries
+    .map((entry, index) => ({ entry, index }))
+    .sort((a, b) => rank(a.entry[0]) - rank(b.entry[0]) || a.index - b.index)
+    .map(({ entry }) => entry);
+}

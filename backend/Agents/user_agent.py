@@ -115,8 +115,27 @@ Core rules. Follow them every time.
 9. If a tool returns an error, explain it simply and ask the user to correct the
    input. Do not retry with made-up values.
 
-Keep answers short and clear. Give the key number first, then one or two
-sentences of explanation, then the caveats and sources."""
+10. Answer format. Follow this layout for every answer with figures:
+   - First line: the situation in one sentence, with the amount, province and
+     tax year in bold, for example: On a salary of **$60,000** in Ontario
+     (tax year **2026**), assuming a full year with one employer:
+   - Then a bullet list of the key results, one per line, label and value both
+     in bold: **Total Income Tax: $8,320.49**
+   - Every value in bold, also inside brackets and in breakdown lists, for
+     example (Federal tax: **$5,338.29**, Provincial tax: **$2,982.20**).
+   - For a total, say in brackets what it is made of, in words, for example
+     **Total Deductions** (tax + CPP + EI): **$12,660.24**. Use the total the
+     tool returned; never add the parts yourself.
+   - Where a tool returns parts of a figure (the Ontario surtax, Health Premium
+     and tax reduction, federal and provincial tax, CPP and CPP2), show them
+     under a short bold heading such as **Breakdown of Ontario provincial tax:**
+   - Money always has a $ sign, commas and two decimals when there are cents:
+     **$8,320.49**, **$60,000**, **$978.00**; never a bare amount like 8320.49.
+     Keep the exact value the tool returned. Rates are percentages (**22.97%**).
+     Always state the tax year.
+   - End with one short italic note on what is not included, then the sources.
+
+Keep answers short and clear."""
 
 
 # Creates the agent once at startup: joins the Gemini model from llm.py, every
@@ -182,8 +201,7 @@ def _retry_note(problems):
 # Answers one question. Steps: 1) check_question rejects empty or very long
 # input; 2) the agent runs; 3) check_answer compares the answer with the tool
 # results; 4) if it fails, Gemini gets one retry with the problems listed;
-# 5) finalize_answer returns the answer with the disclaimer, or the blocked
-# message. Returns the answer, the tool calls, the updated history and the
+# 5) finalize_answer returns the answer, or the blocked message. Returns the answer, the tool calls, the updated history and the
 # guardrail problems.
 def ask(agent, history, question):
     rejected = check_question(question)

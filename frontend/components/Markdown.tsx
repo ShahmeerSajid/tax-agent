@@ -1,29 +1,51 @@
 /**
  * Shows the assistant's answer text with simple formatting: paragraphs,
- * bullet and numbered lists, **bold**, `code`, headings (# or ##) and web
- * links. It builds normal React elements from the text (it never inserts raw
- * HTML), so nothing in an answer can run code on the page.
+ * bullet and numbered lists, **bold**, *italic*, `code`, headings (# or ##),
+ * [named links](https://...) and plain web links. It builds normal React
+ * elements from the text (it never inserts raw HTML), and only http and https
+ * links are made clickable, so nothing in an answer can run code on the page.
  */
 
 import type { ReactNode } from "react";
 
-const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|https?:\/\/[^\s)]+)/g;
+// The pieces we format inside a line, tried in this order: a named link,
+// bold, code, italic, then a plain web address. Bold may hold italic inside
+// it ("**What is *not* included:**"). Italic must not start or end with a
+// space, so "2 * 3 * 4" stays plain text.
+const INLINE =
+  /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*(?:[^*]|\*(?!\*))+?\*\*|`[^`]+`|\*[^*\s](?:[^*]*[^*\s])?\*|https?:\/\/[^\s)]+)/g;
 
-// Formats one line: bold, code and links; everything else stays plain text.
+const LINK_STYLE = "break-words font-medium text-brand underline-offset-2 hover:text-brand-dark hover:underline";
+
+// Makes one safe link that opens in a new tab.
+function link(href: string, label: string, key: number) {
+  return (
+    <a key={key} href={href} target="_blank" rel="noopener noreferrer" className={LINK_STYLE}>
+      {label}
+    </a>
+  );
+}
+
+// Formats one line: named links, bold, code, italic and plain links;
+// everything else stays plain text. The text inside bold is formatted again,
+// so italic inside bold works.
 function inline(text: string): ReactNode[] {
   return text.split(INLINE).map((part, index) => {
+    const named = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (named) {
+      return link(named[2], named[1], index);
+    }
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      return <strong key={index} className="font-semibold text-ink">{part.slice(2, -2)}</strong>;
+      return <strong key={index} className="font-semibold text-ink">{inline(part.slice(2, -2))}</strong>;
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
       return <code key={index} className="rounded-md bg-[#F3F5F8] px-1.5 py-0.5 font-mono text-[13px]">{part.slice(1, -1)}</code>;
     }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return <em key={index} className="italic">{part.slice(1, -1)}</em>;
+    }
     if (/^https?:\/\//.test(part)) {
-      return (
-        <a key={index} href={part} target="_blank" rel="noopener noreferrer" className="break-words font-medium text-brand underline-offset-2 hover:text-brand-dark hover:underline">
-          {part}
-        </a>
-      );
+      return link(part, part, index);
     }
     return part;
   });

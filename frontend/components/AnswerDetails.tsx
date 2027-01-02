@@ -1,7 +1,6 @@
 /**
- * The transparency section under an answer: "Calculation method" (friendly
- * names of the calculators used), then sections you can open and close:
- * Calculation assumptions, Official sources, Calculation methodology (for
+ * The transparency section under an answer, as sections you can open and
+ * close: Calculation assumptions, Official sources, Calculation methodology (for
  * salary calculations) and Technical details: the automatic number check,
  * then each calculation step in order, with its friendly name, what kind of
  * result it gave, its tax year and sources, what went in ("Employment
@@ -13,7 +12,7 @@
  */
 
 import type { ToolCall } from "@/lib/chat";
-import { argLabel, argValue, resultTypeLabel, toolLabel } from "@/lib/format";
+import { argLabel, argValue, orderFields, resultTypeLabel, toolLabel } from "@/lib/format";
 
 const EMPLOYEE_METHOD =
   "Federal and provincial bracket rates are applied to taxable income (salary minus the enhanced CPP deduction). Non-refundable credits are then subtracted at the lowest bracket rate, and Ontario's surtax, tax reduction and Health Premium are applied where they apply. CPP, CPP2 and EI use the published rates and annual maximums for the tax year.";
@@ -99,11 +98,13 @@ const HIDDEN_RESULT_FIELDS = new Set(["result_type", "tax_year", "incomplete", "
 function Step({ call, number }: { call: ToolCall; number: number }) {
   const result = (call.result ?? {}) as Record<string, unknown>;
   const error = typeof result.error === "string" ? result.error : null;
-  const inputs = Object.entries(call.args ?? {});
-  const outputs = Object.entries(result).filter(
-    ([key, value]) =>
-      !HIDDEN_RESULT_FIELDS.has(key) &&
-      (typeof value === "number" || (typeof value === "string" && value.length <= 80)),
+  const inputs = orderFields(Object.entries(call.args ?? {}));
+  const outputs = orderFields(
+    Object.entries(result).filter(
+      ([key, value]) =>
+        !HIDDEN_RESULT_FIELDS.has(key) &&
+        (typeof value === "number" || (typeof value === "string" && value.length <= 80)),
+    ),
   );
   const sources = texts(result, "sources").length;
   const summary = [
@@ -149,20 +150,15 @@ function Step({ call, number }: { call: ToolCall; number: number }) {
 export function AnswerDetails({ calls, checks }: { calls: ToolCall[]; checks?: string[] }) {
   if (calls.length === 0) return null;
 
-  const methods = [...new Set(calls.map((call) => toolLabel(call.name)))];
   const assumptions = [...new Set(calls.flatMap((c) => [...texts(c.result, "notes"), ...texts(c.result, "caveats"), ...texts(c.result, "missing")]))];
   const sources = [...new Set(calls.flatMap((c) => texts(c.result, "sources")))];
   const salaryCalculation = calls.some((call) => call.name === "calculate_employee_income_tax");
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="self-start rounded-md bg-white/90 py-1 pr-2.5 text-[13px] text-body">
-        <span className="font-semibold text-ink">Calculation method:</span> {methods.join(", ")}
-      </p>
-
       <div className="overflow-hidden rounded-xl border border-line bg-white">
         {assumptions.length > 0 && (
-          <Section title="Calculation assumptions" open>
+          <Section title="Calculation assumptions">
             <ul className="list-disc space-y-1 pl-4">
               {assumptions.map((text) => <li key={text}>{text}</li>)}
             </ul>

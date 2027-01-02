@@ -8,8 +8,8 @@ import { useState } from "react";
  *   title, then the chats grouped into Today, Previous 7 days and Older.
  *   Click one to open it; the bin button deletes it (after a confirmation).
  *   Guests see a short note about signing in instead.
- * - Explore tax topics: six topics; clicking one puts an example question
- *   into the question box.
+ * - Explore tax topics: eight topics, each with a one-line description;
+ *   clicking one puts an example question into the question box.
  * - Built for accuracy: how the numbers are made.
  *
  * It is hidden on small screens, where the conversation needs the room.
@@ -27,12 +27,14 @@ type Props = {
 };
 
 const TOPICS = [
-  { label: "Income & take-home pay", question: "What will I take home on a $75,000 salary in British Columbia?", icon: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18" /><path d="M16 14.5h2" /></> },
-  { label: "Tax rates & brackets", question: "What are my marginal and average tax rates on $85,000 in Ontario?", icon: <><path d="M19 5 5 19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></> },
-  { label: "RRSP & TFSA", question: "How much TFSA contribution room am I eligible for?", icon: <><path d="M12 2 2 7l10 5 10-5-10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></> },
-  { label: "CPP & EI contributions", question: "How much CPP and EI will I pay on a $70,000 salary?", icon: <><path d="M3 21h18" /><path d="M6 17v-6" /><path d="M10 17v-6" /><path d="M14 17v-6" /><path d="M18 17v-6" /><path d="M12 3 20 8H4z" /></> },
-  { label: "Capital gains", question: "How much tax will I pay on a $10,000 capital gain if I earn $80,000 in Alberta?", icon: <><path d="M22 7 13.5 15.5 8.5 10.5 2 17" /><path d="M16 7h6v6" /></> },
-  { label: "Provincial & annual comparisons", question: "Which province has the lowest income tax on a $120,000 salary?", icon: <><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></> },
+  { label: "Income & take-home pay", description: "Tax, CPP and EI on a salary, and what you keep.", question: "What will I take home on a $75,000 salary in British Columbia?", icon: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18" /><path d="M16 14.5h2" /></> },
+  { label: "Tax rates & brackets", description: "Your marginal and average rates, and the next bracket.", question: "What are my marginal and average tax rates on $85,000 in Ontario?", icon: <><path d="M19 5 5 19" /><circle cx="6.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="17.5" r="2.5" /></> },
+  { label: "RRSP & TFSA", description: "Contribution room, and how much an RRSP saves you.", question: "How much TFSA contribution room am I eligible for?", icon: <><path d="M12 2 2 7l10 5 10-5-10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></> },
+  { label: "CPP & EI contributions", description: "What you and your employer pay each year.", question: "How much CPP and EI will I pay on a $70,000 salary?", icon: <><path d="M3 21h18" /><path d="M6 17v-6" /><path d="M10 17v-6" /><path d="M14 17v-6" /><path d="M18 17v-6" /><path d="M12 3 20 8H4z" /></> },
+  { label: "Capital gains", description: "Tax on investment gains, after any losses.", question: "How much tax will I pay on a $10,000 capital gain if I earn $80,000 in Alberta?", icon: <><path d="M22 7 13.5 15.5 8.5 10.5 2 17" /><path d="M16 7h6v6" /></> },
+  { label: "Provincial & annual comparisons", description: "Compare provinces or tax years side by side.", question: "Which province has the lowest income tax on a $120,000 salary?", icon: <><path d="M8 3 4 7l4 4" /><path d="M4 7h16" /><path d="m16 21 4-4-4-4" /><path d="M20 17H4" /></> },
+  { label: "Self-employment", description: "Tax and CPP on business or freelance income.", question: "I earn $60,000 from self-employment in Alberta. How much tax and CPP will I pay?", icon: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M3 13h18" /></> },
+  { label: "Hourly & pay-period income", description: "Turn hourly or monthly pay into a yearly figure.", question: "I earn $28 an hour, 37.5 hours a week in Ontario. What do I take home in a year?", icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></> },
 ];
 
 // Puts saved chats into Today, Previous 7 days and Older, by when each was
@@ -136,12 +138,15 @@ export function Sidebar({ signedIn, chats, activeId, onOpen, onDelete, onTopic }
             key={topic.label}
             type="button"
             onClick={() => onTopic(topic.question)}
-            className="flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 text-left text-sm text-body transition hover:bg-[#EDF1F5]"
+            className="group flex min-h-11 items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition hover:bg-[#EDF1F5]"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#697386" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 flex-none text-faint transition group-hover:text-brand">
               {topic.icon}
             </svg>
-            {topic.label}
+            <span className="flex flex-col gap-0.5">
+              <span className="text-sm font-medium text-ink">{topic.label}</span>
+              <span className="text-[12.5px] leading-snug text-muted">{topic.description}</span>
+            </span>
           </button>
         ))}
       </nav>

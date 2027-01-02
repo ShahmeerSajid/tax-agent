@@ -6,7 +6,7 @@ and invented numbers or links are caught. Run them with pytest
 tests/test_guardrails.py.
 """
 
-from backend.guardrails import BLOCKED_ANSWER, DISCLAIMER, check_answer, check_question, finalize_answer
+from backend.guardrails import BLOCKED_ANSWER, check_answer, check_question, finalize_answer
 
 # A fake tool result and user question shared by the tests below. The tool
 # result looks like what calculate_tax_after_basic_personal_credit returns.
@@ -49,9 +49,14 @@ def test_invented_link_blocked():
     assert check_answer("See https://example.com/tax", [TOOL], [USER])
 
 
-# An answer that passes must end with the disclaimer.
-def test_disclaimer_added():
-    assert finalize_answer("ok", []).endswith(DISCLAIMER)
+# An answer that passes is shown unchanged (the website shows the notice).
+def test_passing_answer_unchanged():
+    assert finalize_answer("ok", []) == "ok"
+
+
+# An answer with problems is replaced by the safe message.
+def test_failing_answer_blocked():
+    assert finalize_answer("You pay $1.", ["Number not found"]) == BLOCKED_ANSWER
 
 
 # The exact mistake Gemini made in testing: it wrote 17,112.26 instead of the

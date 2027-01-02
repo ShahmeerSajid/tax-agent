@@ -9,8 +9,9 @@ that a tool returned or that the user typed (small rounding is allowed, and a
 rate of 0.2297 matches "22.97%"). Every link in the reply must appear in a tool
 result. The number of tool calls is capped. If any check fails, the reply is
 withheld and replaced with a safe message, and the problems are returned so you
-can see exactly what was caught. Every reply that passes gets a short
-disclaimer.
+can see exactly what was caught. The "general information, not tax advice"
+notice is shown once by the website under the question box, so it is not
+added to every reply.
 
 We need this because the prompt only asks Gemini to behave. A tax assistant
 that shows a made-up number or a made-up citation is the worst failure, and a
@@ -28,7 +29,6 @@ MAX_TOOL_CALLS = 8
 DOLLAR_TOLERANCE = 1.0
 SMALL_TOLERANCE = 0.051
 
-DISCLAIMER = "General information only, not tax advice. Check with the CRA or a tax professional."
 BLOCKED_ANSWER = (
     "I could not verify every figure or link in my answer against the calculator "
     "results, so I did not show it. Please ask again or rephrase the question."
@@ -122,11 +122,8 @@ def check_answer(answer, tool_results, user_texts, tool_call_count=0):
 
 
 # Decides what the user sees. If there are problems, the answer is replaced
-# with BLOCKED_ANSWER. Otherwise the answer is returned with the disclaimer
-# added at the end (only once).
+# with BLOCKED_ANSWER. Otherwise the answer is shown as it is.
 def finalize_answer(answer, problems):
     if problems:
         return BLOCKED_ANSWER
-    if DISCLAIMER in answer:
-        return answer
-    return f"{answer}\n\n{DISCLAIMER}"
+    return answer
