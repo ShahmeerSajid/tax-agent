@@ -70,16 +70,19 @@ app.add_middleware(
 
 
 # What the website sends: the question, plus the session_id (guests) or the
-# conversation_id (signed-in users) from the previous answer; none for a new chat.
+# conversation_id (signed-in users) from the previous answer (none for a new
+# chat), and the tax year chosen in the year picker (optional).
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=MAX_QUESTION_LENGTH)
     session_id: str | None = None
     conversation_id: uuid.UUID | None = None
+    tax_year: int | None = Field(default=None, ge=1990, le=2100)
 
 
 # What the website gets back: the answer (disclaimer included), the id to send
 # next time (session_id for guests, conversation_id for signed-in users), the
-# tools called (name and inputs), guardrail notes, and whether it was saved.
+# tools called (name, inputs and result), guardrail notes, and whether it was
+# saved.
 class ChatResponse(BaseModel):
     answer: str
     session_id: str | None = None
@@ -169,14 +172,26 @@ def tax_year_of(tool_calls):
     return default_year()
 
 
-# Runs one question through the assistant and keeps only the name and inputs
-# of each tool call. Any failure gives a short 503 message with no details.
+# Adds the tax year chosen in the website's year picker to the question the
+# assistant reads, when it is not the default year (the assistant already uses
+# the default year when none is named). The saved question stays as typed.
+def with_year(question, tax_year):
+    from backend.years import default_year
+    if tax_year is None or tax_year == default_year():
+        return question
+    return f"(Tax year selected in the app: {tax_year}) {question}"
+
+
+# Runs one question through the assistant and keeps the name, inputs and
+# result of each tool call (the result holds the calculator's exact numbers,
+# which the website shows in the result card). Any failure gives a short 503
+# message with no details.
 def run_assistant(history, question):
     try:
         answer, tool_calls, new_history, problems = user_agent.ask(get_agent(), history, question)
     except Exception:
         raise HTTPException(status_code=503, detail=UNAVAILABLE)
-    calls = [{"name": c.get("name"), "args": c.get("args", {})} for c in tool_calls]
+    calls = [{"name": c.get("name"), "args": c.get("args", {}), "result": c.get("result")} for c in tool_calls]
     return answer, calls, new_history, problems
 
 
@@ -212,7 +227,7 @@ def chat(request: ChatRequest, user=Depends(current_user)):
     question = request.message.strip()
     if user is None:
         session_id, history = get_session(request.session_id)
-        answer, calls, new_history, problems = run_assistant(history, question)
+        answer, calls, new_history, problems = run_assistant(history, with_year(question, request.tax_year))
         save_session(session_id, new_history)
         return ChatResponse(answer=answer, session_id=session_id, tool_calls=calls, guardrail_notes=problems)
 
@@ -231,7 +246,7 @@ def chat(request: ChatRequest, user=Depends(current_user)):
     except Exception:
         raise HTTPException(status_code=503, detail=HISTORY_UNAVAILABLE)
 
-    answer, calls, _, problems = run_assistant(history, question)
+    answer, calls, _, problems = run_assistant(history, with_year(question, request.tax_year))
 
     saved = False
     try:

@@ -3,9 +3,9 @@
  * FastAPI's /chat through forward() (lib/backend.ts), which adds the secret key
  * and who is signed in. The answer comes back unchanged.
  *
- * Only the three expected fields are passed on (message, and session_id or
- * conversation_id to continue a chat), the question is checked for length,
- * and requests from other websites are refused.
+ * Only the expected fields are passed on (message; session_id or
+ * conversation_id to continue a chat; tax_year from the year picker), the
+ * question is checked for length, and requests from other websites are refused.
  */
 
 import { forward, fromOtherSite } from "@/lib/backend";
@@ -39,6 +39,7 @@ export async function POST(request: Request) {
       message,
       session_id: typeof body.session_id === "string" ? body.session_id : null,
       conversation_id: typeof body.conversation_id === "string" ? body.conversation_id : null,
+      tax_year: Number.isInteger(body.tax_year) ? body.tax_year : null,
     }),
   });
 }

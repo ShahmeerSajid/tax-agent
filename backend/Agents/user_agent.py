@@ -25,6 +25,8 @@ stops the loop from running forever. Run it with python -m backend.user_agent
 and chat with it in the terminal.
 """
 
+import json
+
 from langchain.agents import create_agent
 from langchain.messages import AIMessage
 
@@ -128,10 +130,22 @@ def build_agent():
     )
 
 
-# Sends the messages to the agent and lets it run its loop (Gemini picks tools,
-# LangChain runs them, Gemini writes the answer). Returns the full message
-# list, the final answer text, the tool calls made in this run, and the text
-# of every tool result in the conversation (used by the guardrails).
+# Turns a tool's result back into data. LangChain stores each tool's result
+# as JSON text; this reads it back into a dictionary. Returns None if the text
+# is not JSON.
+def tool_result_data(content):
+    try:
+        return json.loads(content) if isinstance(content, str) else content
+    except (TypeError, ValueError):
+        return None
+
+
+# Sends the messages to the agent and lets it run its loop (Gemini picks
+# tools, LangChain runs them, Gemini writes the answer). Returns: all messages,
+# the final reply, this turn's tool calls (each with the tool's own result
+# attached under "result", matched by the call's id, so the website can show
+# the calculator's exact numbers), and the text of every tool result (for the
+# guardrails).
 def _run_agent(agent, messages):
     result = agent.invoke(
         {"messages": messages},
@@ -139,10 +153,15 @@ def _run_agent(agent, messages):
     )
     all_messages = result["messages"]
     new_messages = all_messages[len(messages):]
+    outputs = {
+        m.tool_call_id: tool_result_data(m.content)
+        for m in new_messages
+        if getattr(m, "type", "") == "tool"
+    }
     tool_calls = []
     for message in new_messages:
         if isinstance(message, AIMessage) and message.tool_calls:
-            tool_calls.extend(message.tool_calls)
+            tool_calls.extend(dict(call, result=outputs.get(call.get("id"))) for call in message.tool_calls)
     tool_results = [str(m.content) for m in all_messages if getattr(m, "type", "") == "tool"]
     return all_messages, new_messages[-1].text, tool_calls, tool_results
 

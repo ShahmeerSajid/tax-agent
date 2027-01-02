@@ -10,6 +10,10 @@
  * The Google provider reads AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET from
  * .env.local by itself, so no keys appear in this code.
  *
+ * Our own branded page at /signin is used instead of Auth.js's plain one,
+ * both for signing in and for showing sign-in problems (such as a Google
+ * account that is not on the test users list yet).
+ *
  * Other files import from here:
  *   handlers  – the /api/auth/... pages Google sends people back to
  *   auth()    – "who is signed in?" on the server
@@ -22,6 +26,7 @@ import Google from "next-auth/providers/google";
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [Google],
   session: { strategy: "jwt" },
+  pages: { signIn: "/signin", error: "/signin" },
   callbacks: {
     // Runs whenever the sign-in cookie is created or read. Right after a
     // Google sign-in, `account` is filled in: we copy Google's permanent id
